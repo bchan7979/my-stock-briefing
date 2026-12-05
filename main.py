@@ -1,50 +1,87 @@
 import json
 import os
 from datetime import datetime, timedelta, timezone
+import FinanceDataReader as fdr
 from google import genai
 from google.genai import types
+import pandas as pd
 import yfinance as yf
 
-# 분석할 국내 대표 후보 종목 (원하시는 종목코드로 수정 가능)
-CANDIDATE_TICKERS = {
-    "005930.KS": "삼성전자",
-    "000660.KS": "SK하이닉스",
-    "373220.KS": "LG에너지솔루션",
-    "207940.KS": "삼성바이오로직스",
-    "005380.KS": "현대차",
-    "105560.KS": "KB금융",
-    "035420.KS": "NAVER",
-    "247540.KQ": "에코프로비엠",
-}
+
+def screen_all_krx_candidates() -> list[dict]:
+    """코스피·코스닥 전 종목을 스캔해 1차 유망 후보 20개를 압축합니다."""
+    df = fdr.StockListing("KRX")
+    df = df[df["Market"].isin(["KOSPI", "KOSDAQ"])].copy()
+
+    # 스팩 및 우선주(코드 끝자리 0이 아닌 종목) 제외
+    df = df[~df["Name"].str.contains("스팩", na=False)]
+    df = df[df["Code"].str.endswith("0")]
+
+    for col in ["Close", "ChagesRatio", "Volume", "Amount", "Marcap"]:
+        df[col] = pd.to_numeric(df[col], errors="coerce")
+
+    df = df.dropna(subset=["Close", "ChagesRatio", "Amount", "Marcap"])
+
+    # 유동성·안정성 기본 필터: 시총 1,500억 이상 & 일 거래대금 50억 이상
+    base = df[(df["Marcap"] >= 150_000_000_000) & (df["Amount"] >= 5_000_000_000)].copy()
+
+    # 트랙 A (모멘텀·수급 주도주): 거래대금 상위권 중 당일 상승세(+0.5% ~ +15%) 종목 10개
+    momentum = (
+        base[(base["ChagesRatio"] >= 0.5) & (base["ChagesRatio"] <= 15.0)]
+        .sort_values(by="Amount", ascending=False)
+        .head(10)
+    )
+
+    # 트랙 B (우량·가치/역발상): 시총 상위 80위 우량주 중 눌림목(-4% ~ +1%) 또는 거래대금 상위 10개
+    quality = (
+        base.sort_values(by="Marcap", ascending=False)
+        .head(80)
+        .query("-4.5 <= ChagesRatio <= 1.5")
+        .sort_values(by="Amount", ascending=False)
+        .head(10)
+    )
+
+    selected = pd.concat([momentum, quality]).drop_duplicates(subset=["Code"]).head(20)
+    return selected.to_dict(orient="records")
 
 
-def fetch_market_snapshot(tickers: dict) -> list[dict]:
-    snapshots = []
-    for ticker, name in tickers.items():
+def enrich_candidates(candidates: list[dict]) -> list[dict]:
+    """선별된 20개 후보의 이동평균선·거래량 배수·재무지표를 결합합니다."""
+    start_date = (datetime.now() - timedelta(days=45)).strftime("%Y-%m-%d")
+    enriched = []
+
+    for row in candidates:
+        code = str(row["Code"]).zfill(6)
+        name = row["Name"]
+        market = row["Market"]
         try:
-            stock = yf.Ticker(ticker)
-            hist = stock.history(period="1mo")
-            if hist.empty or len(hist) < 2:
+            hist = fdr.DataReader(code, start_date)
+            if hist.empty or len(hist) < 5:
                 continue
 
             closes = hist["Close"].dropna()
             volumes = hist["Volume"].dropna()
             latest_close = float(closes.iloc[-1])
-            prev_close = float(closes.iloc[-2])
-            change_pct = round(((latest_close - prev_close) / prev_close) * 100, 2)
+            ma5 = round(float(closes.tail(5).mean()), 0)
+            ma20 = round(float(closes.tail(20).mean()), 0) if len(closes) >= 20 else ma5
+            avg_vol_5d = float(volumes.tail(5).mean())
+            vol_ratio = round(float(volumes.iloc[-1]) / avg_vol_5d, 2) if avg_vol_5d > 0 else 1.0
 
-            ma5 = round(float(closes.tail(5).mean()), 0) if len(closes) >= 5 else round(latest_close, 0)
-            ma20 = round(float(closes.tail(20).mean()), 0) if len(closes) >= 20 else round(latest_close, 0)
-            avg_vol_5d = int(volumes.tail(5).mean()) if len(volumes) >= 5 else int(volumes.iloc[-1])
-            last_vol = int(volumes.iloc[-1])
-            vol_ratio = round(last_vol / avg_vol_5d, 2) if avg_vol_5d > 0 else 1.0
+            yf_ticker = f"{code}.KS" if market == "KOSPI" else f"{code}.KQ"
+            info = {}
+            try:
+                info = yf.Ticker(yf_ticker).info or {}
+            except Exception:
+                info = {}
 
-            info = stock.info or {}
-            snapshots.append({
-                "ticker": ticker,
+            enriched.append({
+                "ticker": yf_ticker,
+                "market": market,
                 "name": name,
                 "close": round(latest_close, 0),
-                "change_pct": change_pct,
+                "change_pct": round(float(row["ChagesRatio"]), 2),
+                "marcap_eok": round(float(row["Marcap"]) / 100_000_000, 0),
+                "amount_eok": round(float(row["Amount"]) / 100_000_000, 0),
                 "ma5": ma5,
                 "ma20": ma20,
                 "vol_ratio_vs_5d": vol_ratio,
@@ -53,8 +90,9 @@ def fetch_market_snapshot(tickers: dict) -> list[dict]:
                 "return_on_equity": info.get("returnOnEquity"),
             })
         except Exception as e:
-            print(f"[경고] {name}({ticker}) 조회 실패: {e}")
-    return snapshots
+            print(f"[경고] {name}({code}) 상세 데이터 조회 실패: {e}")
+
+    return enriched
 
 
 def analyze_with_gemini(snapshots: list[dict], session_label: str) -> list[dict]:
@@ -65,26 +103,26 @@ def analyze_with_gemini(snapshots: list[dict], session_label: str) -> list[dict]
     client = genai.Client(api_key=api_key)
 
     prompt = f"""
-당신은 5명의 전설적인 투자가 관점을 통합 분석하는 한국 주식 브리핑 엔진입니다.
+당신은 코스피·코스닥 전 종목에서 1차 스크리닝된 핵심 후보군을 5명의 전설적인 투자가 관점으로 통합 평가하는 한국 주식 브리핑 엔진입니다.
 기준 시점/세션: {session_label}
 
 5대 투자가 평가 기준:
 1. buffett (워렌 버핏): 경제적 해자, ROE 등 자본효율성, 장기 복리 관점
 2. lynch (피터 린치): 성장성과 이익 모멘텀, 합리적 밸류에이션 관점
 3. graham (벤저민 그레이엄): PBR·PER 등 수치 기반 안전마진과 하방 방어
-4. kostolany (앙드레 코스톨라니): 유동성·시장 심리와 대중과 반대되는 역발상 시각
-5. livermore (제시 리버모어): 이동평균선 추세, 거래량 돌파, 손절·대응 원칙
+4. kostolany (앙드레 코스톨라니): 유동성(거래대금)·시장 심리와 대중과 반대되는 역발상 시각
+5. livermore (제시 리버모어): 5일·20일 이동평균선 추세, 거래량 돌파, 손절·대응 원칙
 
-아래 후보 종목 데이터를 바탕으로 상위 4개 종목을 선별해 반드시 아래 JSON 형식 그대로만 응답하세요. 키 이름을 절대 변경하지 마세요.
+아래 후보 데이터(코스피/코스닥 혼합) 중 수익 확률과 손익비가 가장 뛰어난 상위 6개 종목을 선별해 반드시 아래 JSON 형식 그대로만 응답하세요.
 
 {{
   "stocks": [
     {{
       "ticker": "005930.KS",
-      "name": "삼성전자",
+      "name": "삼성전자 (KOSPI)",
       "close": 58000,
       "change_pct": 1.2,
-      "summary": "종목 핵심 요약 한 줄",
+      "summary": "선별 이유와 현재 차트·수급 핵심 요약 한 줄",
       "scores": {{
         "buffett": {{"score": 82, "comment": "워렌 버핏 관점의 구체적 코멘트"}},
         "lynch": {{"score": 78, "comment": "피터 린치 관점의 구체적 코멘트"}},
@@ -118,7 +156,8 @@ def main():
     now_kst = datetime.now(kst)
     session_label = "장전 브리핑" if now_kst.hour < 12 else "장후 리뷰"
 
-    snapshots = fetch_market_snapshot(CANDIDATE_TICKERS)
+    candidates = screen_all_krx_candidates()
+    snapshots = enrich_candidates(candidates)
     if not snapshots:
         raise RuntimeError("수집된 시세 데이터가 없습니다.")
 
@@ -127,14 +166,14 @@ def main():
     output = {
         "updated_at_kst": now_kst.strftime("%Y-%m-%d %H:%M:%S"),
         "session": session_label,
-        "disclaimer": "본 결과는 참고용 AI 분석이며 투자 판단과 책임은 투자자 본인에게 있습니다.",
+        "disclaimer": "코스피·코스닥 전 종목 1차 필터링 후 5대 투자가 기준으로 선별한 참고용 AI 분석입니다.",
         "recommendations": stocks,
     }
 
     with open("briefing.json", "w", encoding="utf-8") as f:
         json.dump(output, f, ensure_ascii=False, indent=2)
 
-    print("briefing.json 생성 완료!")
+    print(f"전 종목 스캔 완료! 최종 {len(stocks)}개 종목 생성")
 
 
 if __name__ == "__main__":
