@@ -24,7 +24,7 @@ jobs:
           python-version: "3.11"
 
       - name: Install dependencies
-        run: pip install google-genai yfinance
+        run: pip install google-genai yfinance finance-datareader pandas
 
       - name: Run briefing script
         env:
