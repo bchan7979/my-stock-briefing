@@ -1,184 +1,790 @@
 {
-  "updated_at_kst": "2026-12-05 21:01:26",
+  "updated_at_kst": "2026-12-05 21:55:57",
   "session": "장후 리뷰",
   "disclaimer": "코스피·코스닥 전 종목 1차 필터링 후 5대 투자가 기준으로 선별한 참고용 AI 분석입니다.",
   "recommendations": [
     {
       "ticker": "263860.KQ",
+      "market": "KOSDAQ",
       "name": "지니언스 (KOSDAQ)",
       "close": 54800,
       "change_pct": 9.79,
-      "summary": "높은 ROE와 강력한 거래대금 유입을 동반하며 단기 이평선 정배열을 확정 지은 보안장비 대장주",
+      "marcap_eok": 4939.0,
+      "amount_eok": 3581.0,
+      "ma5": 49920.0,
+      "ma20": 38280.0,
+      "vol_ratio_vs_5d": 1.55,
+      "trailing_pe": null,
+      "price_to_book": null,
+      "return_on_equity": 0.19153,
+      "history": [
+        {
+          "date": "2026-11-16",
+          "close": 34750.0,
+          "change_pct": 0.0,
+          "volume": 3957669
+        },
+        {
+          "date": "2026-11-17",
+          "close": 36600.0,
+          "change_pct": 5.32,
+          "volume": 4065768
+        },
+        {
+          "date": "2026-11-18",
+          "close": 35950.0,
+          "change_pct": -1.78,
+          "volume": 5713759
+        },
+        {
+          "date": "2026-11-19",
+          "close": 38550.0,
+          "change_pct": 7.23,
+          "volume": 2817257
+        },
+        {
+          "date": "2026-11-20",
+          "close": 34400.0,
+          "change_pct": -10.77,
+          "volume": 2007520
+        },
+        {
+          "date": "2026-11-23",
+          "close": 35600.0,
+          "change_pct": 3.49,
+          "volume": 1965874
+        },
+        {
+          "date": "2026-11-24",
+          "close": 34500.0,
+          "change_pct": -3.09,
+          "volume": 1679533
+        },
+        {
+          "date": "2026-11-25",
+          "close": 41750.0,
+          "change_pct": 21.01,
+          "volume": 9715727
+        },
+        {
+          "date": "2026-11-26",
+          "close": 40100.0,
+          "change_pct": -3.95,
+          "volume": 3070818
+        },
+        {
+          "date": "2026-11-27",
+          "close": 40850.0,
+          "change_pct": 1.87,
+          "volume": 2468508
+        },
+        {
+          "date": "2026-11-30",
+          "close": 48400.0,
+          "change_pct": 18.48,
+          "volume": 5360302
+        },
+        {
+          "date": "2026-12-01",
+          "close": 47450.0,
+          "change_pct": -1.96,
+          "volume": 2908970
+        },
+        {
+          "date": "2026-12-02",
+          "close": 47050.0,
+          "change_pct": -0.84,
+          "volume": 1982993
+        },
+        {
+          "date": "2026-12-03",
+          "close": 51900.0,
+          "change_pct": 10.31,
+          "volume": 3991995
+        },
+        {
+          "date": "2026-12-04",
+          "close": 54800.0,
+          "change_pct": 5.59,
+          "volume": 6399077
+        }
+      ],
+      "summary": "높은 ROE와 강력한 거래대금 동반 상방 돌파 흐름",
       "scores": {
         "buffett": {
           "score": 88,
-          "comment": "ROE가 약 19.15%로 자본 효율성이 뛰어나며 우수한 비즈니스 모델 보유"
+          "comment": "ROE가 19%를 상회하며 자본배치 효율성이 우수함"
         },
         "lynch": {
-          "score": 92,
-          "comment": "사이버 보안 섹터의 성장 모멘텀과 탁월한 이익 창출력 결합"
+          "score": 90,
+          "comment": "보안 섹터의 성장성과 거래대금 유입이 돋보이는 모멘텀 주식"
         },
         "graham": {
-          "score": 75,
-          "comment": "주가가 단기 급등하여 전통적 가치 대비 안전마진은 다소 축소됨"
+          "score": 72,
+          "comment": "단기 급등으로 안전마진 측면에서는 다소 아쉬움"
         },
         "kostolany": {
           "score": 85,
-          "comment": "대규모 거래대금(3,581억 원)이 유입되며 투자자들의 심리가 강하게 밀집됨"
+          "comment": "대규모 거래대금(3581억)이 몰리며 대중의 관심이 집중되는 국면"
         },
         "livermore": {
           "score": 95,
-          "comment": "5일선과 20일선을 강하게 돌파하며 완벽한 상승 추세 진입"
+          "comment": "5일선과 20일선을 완벽히 이격하며 거래량과 함께 신고가 랠리 진행 중"
         }
       },
       "stop_loss": "20일 이동평균선(38,280원) 이탈 시 비중 축소 및 손절 대응"
     },
     {
-      "ticker": "018260.KS",
-      "name": "삼성에스디에스 (KOSPI)",
-      "close": 239500,
-      "change_pct": 2.37,
-      "summary": "우량한 대형 IT 서비스 기업으로 거래량 증가와 함께 안정적인 5일선 우상향 흐름 시현",
-      "scores": {
-        "buffett": {
-          "score": 82,
-          "comment": "안정적인 현금 창출력과 우량한 대기업 기반의 경제적 해자 보유"
-        },
-        "lynch": {
-          "score": 80,
-          "comment": "디지털 전환 수요에 따른 꾸준한 실적 성장 기대"
-        },
-        "graham": {
-          "score": 84,
-          "comment": "대형 우량주로서 재무 구조가 탄탄하여 하방 방어력이 좋음"
-        },
-        "kostolany": {
-          "score": 78,
-          "comment": "시장 참여자들의 관심이 서서히 집중되며 거래대금 2,527억 원 기록"
-        },
-        "livermore": {
-          "score": 85,
-          "comment": "직전 고점 권역을 돌파하며 5일선 지지를 받는 건강한 추세"
-        }
-      },
-      "stop_loss": "20일 이동평균선(214,850원) 이탈 시 비중 축소 및 손절 대응"
-    },
-    {
       "ticker": "089970.KQ",
+      "market": "KOSDAQ",
       "name": "브이엠 (KOSDAQ)",
       "close": 42100,
       "change_pct": 4.98,
-      "summary": "30%를 상회하는 압도적인 ROE와 함께 활발한 거래대금이 유입되는 고수익 성장주",
+      "marcap_eok": 10927.0,
+      "amount_eok": 989.0,
+      "ma5": 39740.0,
+      "ma20": 37382.0,
+      "vol_ratio_vs_5d": 2.11,
+      "trailing_pe": null,
+      "price_to_book": null,
+      "return_on_equity": 0.31632,
+      "history": [
+        {
+          "date": "2026-11-16",
+          "close": 36750.0,
+          "change_pct": 0.0,
+          "volume": 405069
+        },
+        {
+          "date": "2026-11-17",
+          "close": 35400.0,
+          "change_pct": -3.67,
+          "volume": 310541
+        },
+        {
+          "date": "2026-11-18",
+          "close": 37500.0,
+          "change_pct": 5.93,
+          "volume": 348968
+        },
+        {
+          "date": "2026-11-19",
+          "close": 41300.0,
+          "change_pct": 10.13,
+          "volume": 422919
+        },
+        {
+          "date": "2026-11-20",
+          "close": 36900.0,
+          "change_pct": -10.65,
+          "volume": 373200
+        },
+        {
+          "date": "2026-11-23",
+          "close": 37550.0,
+          "change_pct": 1.76,
+          "volume": 485009
+        },
+        {
+          "date": "2026-11-24",
+          "close": 36400.0,
+          "change_pct": -3.06,
+          "volume": 298502
+        },
+        {
+          "date": "2026-11-25",
+          "close": 32900.0,
+          "change_pct": -9.62,
+          "volume": 468537
+        },
+        {
+          "date": "2026-11-26",
+          "close": 33850.0,
+          "change_pct": 2.89,
+          "volume": 314711
+        },
+        {
+          "date": "2026-11-27",
+          "close": 35800.0,
+          "change_pct": 5.76,
+          "volume": 542141
+        },
+        {
+          "date": "2026-11-30",
+          "close": 38800.0,
+          "change_pct": 8.38,
+          "volume": 325363
+        },
+        {
+          "date": "2026-12-01",
+          "close": 40000.0,
+          "change_pct": 3.09,
+          "volume": 368226
+        },
+        {
+          "date": "2026-12-02",
+          "close": 38500.0,
+          "change_pct": -3.75,
+          "volume": 1896545
+        },
+        {
+          "date": "2026-12-03",
+          "close": 39300.0,
+          "change_pct": 2.08,
+          "volume": 531280
+        },
+        {
+          "date": "2026-12-04",
+          "close": 42100.0,
+          "change_pct": 7.12,
+          "volume": 2273412
+        }
+      ],
+      "summary": "압도적인 ROE와 안정적인 우상향 트렌드",
       "scores": {
         "buffett": {
-          "score": 94,
-          "comment": "ROE가 31.63%에 달해 자본을 매우 효율적으로 활용하여 이익을 창출"
+          "score": 92,
+          "comment": "31%를 넘는 최상위권 ROE로 해자를 입증하는 기업"
         },
         "lynch": {
-          "score": 90,
-          "comment": "고성장 국면에 진입한 기업으로 이익 모멘텀이 매우 강력함"
+          "score": 85,
+          "comment": "탁월한 수익성을 바탕으로 지속적인 이익 성장이 기대됨"
         },
         "graham": {
-          "score": 76,
-          "comment": "성장성에 초점이 맞춰져 있어 자산가치 대비 프리미엄 존재"
+          "score": 75,
+          "comment": "이익 창출력이 탄탄해 하방 경직성을 확보함"
         },
         "kostolany": {
-          "score": 82,
-          "comment": "거래대금 989억 원으로 시장의 긍정적 심리가 반영되는 중"
+          "score": 80,
+          "comment": "꾸준한 거래대금 유입으로 점진적 상승 심리 반영"
         },
         "livermore": {
           "score": 88,
-          "comment": "단기 이평선 정배열 상태에서 거래량을 동반한 우상향 추세 지속"
+          "comment": "5일선(39,740원) 위에서 안정적인 정배열 추세 유지"
         }
       },
       "stop_loss": "20일 이동평균선(37,382원) 이탈 시 비중 축소 및 손절 대응"
     },
     {
       "ticker": "028050.KS",
+      "market": "KOSPI",
       "name": "삼성E&A (KOSPI)",
       "close": 67100,
       "change_pct": 0.76,
-      "summary": "견조한 ROE 수치와 20일선 위에서의 안정적인 안착을 보여주는 대형 엔지니어링 주",
+      "marcap_eok": 129752.0,
+      "amount_eok": 2055.0,
+      "ma5": 63320.0,
+      "ma20": 62630.0,
+      "vol_ratio_vs_5d": 1.4,
+      "trailing_pe": null,
+      "price_to_book": null,
+      "return_on_equity": 0.16658,
+      "history": [
+        {
+          "date": "2026-11-16",
+          "close": 68900.0,
+          "change_pct": 0.0,
+          "volume": 2144651
+        },
+        {
+          "date": "2026-11-17",
+          "close": 67600.0,
+          "change_pct": -1.89,
+          "volume": 2338242
+        },
+        {
+          "date": "2026-11-18",
+          "close": 64000.0,
+          "change_pct": -5.33,
+          "volume": 4469863
+        },
+        {
+          "date": "2026-11-19",
+          "close": 63400.0,
+          "change_pct": -0.94,
+          "volume": 1872197
+        },
+        {
+          "date": "2026-11-20",
+          "close": 58800.0,
+          "change_pct": -7.26,
+          "volume": 2107707
+        },
+        {
+          "date": "2026-11-23",
+          "close": 55700.0,
+          "change_pct": -5.27,
+          "volume": 4318765
+        },
+        {
+          "date": "2026-11-24",
+          "close": 57900.0,
+          "change_pct": 3.95,
+          "volume": 2388898
+        },
+        {
+          "date": "2026-11-25",
+          "close": 58100.0,
+          "change_pct": 0.35,
+          "volume": 1429369
+        },
+        {
+          "date": "2026-11-26",
+          "close": 56900.0,
+          "change_pct": -2.07,
+          "volume": 1455776
+        },
+        {
+          "date": "2026-11-27",
+          "close": 58600.0,
+          "change_pct": 2.99,
+          "volume": 1472200
+        },
+        {
+          "date": "2026-11-30",
+          "close": 61400.0,
+          "change_pct": 4.78,
+          "volume": 1388802
+        },
+        {
+          "date": "2026-12-01",
+          "close": 60900.0,
+          "change_pct": -0.81,
+          "volume": 1757035
+        },
+        {
+          "date": "2026-12-02",
+          "close": 61600.0,
+          "change_pct": 1.15,
+          "volume": 1306808
+        },
+        {
+          "date": "2026-12-03",
+          "close": 65600.0,
+          "change_pct": 6.49,
+          "volume": 3373323
+        },
+        {
+          "date": "2026-12-04",
+          "close": 67100.0,
+          "change_pct": 2.29,
+          "volume": 3045641
+        }
+      ],
+      "summary": "우수한 자본효율성과 견조한 20일선 지지 기반 반등",
       "scores": {
         "buffett": {
           "score": 85,
-          "comment": "16.6% 이상의 ROE를 기록하며 안정적인 자본 배분 능력 입증"
+          "comment": "16%대의 높은 ROE로 자본을 효율적으로 활용하는 기업"
         },
         "lynch": {
-          "score": 79,
-          "comment": "플랜트 업황 개선에 따른 턴어라운드 및 수주 모멘텀 유효"
+          "score": 80,
+          "comment": "글로벌 수주 모멘텀과 합리적인 밸류에이션 구간"
         },
         "graham": {
-          "score": 82,
-          "comment": "탄탄한 실적을 바탕으로 한 합리적인 밸류에이션 구간"
+          "score": 78,
+          "comment": "탄탄한 실적을 바탕으로 한 적정 안전마진 보유"
         },
         "kostolany": {
-          "score": 76,
-          "comment": "차분한 거래대금 속에서 대중의 공포감이 없는 편안한 구간"
+          "score": 75,
+          "comment": "소강상태 속에서도 기관/외인의 저가 매수 심리 유입"
         },
         "livermore": {
-          "score": 80,
-          "comment": "완만한 20일선 우상향 추세 속에서 안정적인 홀딩 영역"
+          "score": 82,
+          "comment": "단기 조정 후 5일선 회복 및 완만한 우상향 추세 전환"
         }
       },
       "stop_loss": "20일 이동평균선(62,630원) 이탈 시 비중 축소 및 손절 대응"
     },
     {
       "ticker": "203650.KQ",
+      "market": "KOSDAQ",
       "name": "드림시큐리티 (KOSDAQ)",
       "close": 3545,
       "change_pct": 4.05,
-      "summary": "막대한 거래대금(1,921억 원)과 함께 5일선 급등세를 연출하며 폭발적인 탄력을 보인 보안주",
+      "marcap_eok": 3661.0,
+      "amount_eok": 1921.0,
+      "ma5": 3130.0,
+      "ma20": 2311.0,
+      "vol_ratio_vs_5d": 1.55,
+      "trailing_pe": null,
+      "price_to_book": null,
+      "return_on_equity": 0.06082,
+      "history": [
+        {
+          "date": "2026-11-16",
+          "close": 2000.0,
+          "change_pct": 0.0,
+          "volume": 823868
+        },
+        {
+          "date": "2026-11-17",
+          "close": 1912.0,
+          "change_pct": -4.4,
+          "volume": 675309
+        },
+        {
+          "date": "2026-11-18",
+          "close": 2050.0,
+          "change_pct": 7.22,
+          "volume": 1694447
+        },
+        {
+          "date": "2026-11-19",
+          "close": 2095.0,
+          "change_pct": 2.2,
+          "volume": 829362
+        },
+        {
+          "date": "2026-11-20",
+          "close": 1930.0,
+          "change_pct": -7.88,
+          "volume": 848165
+        },
+        {
+          "date": "2026-11-23",
+          "close": 1899.0,
+          "change_pct": -1.61,
+          "volume": 663400
+        },
+        {
+          "date": "2026-11-24",
+          "close": 1906.0,
+          "change_pct": 0.37,
+          "volume": 535034
+        },
+        {
+          "date": "2026-11-25",
+          "close": 2015.0,
+          "change_pct": 5.72,
+          "volume": 5735197
+        },
+        {
+          "date": "2026-11-26",
+          "close": 2085.0,
+          "change_pct": 3.47,
+          "volume": 1715713
+        },
+        {
+          "date": "2026-11-27",
+          "close": 2255.0,
+          "change_pct": 8.15,
+          "volume": 3722707
+        },
+        {
+          "date": "2026-11-30",
+          "close": 2820.0,
+          "change_pct": 25.06,
+          "volume": 27315785
+        },
+        {
+          "date": "2026-12-01",
+          "close": 2945.0,
+          "change_pct": 4.43,
+          "volume": 22357988
+        },
+        {
+          "date": "2026-12-02",
+          "close": 2740.0,
+          "change_pct": -6.96,
+          "volume": 6992935
+        },
+        {
+          "date": "2026-12-03",
+          "close": 3600.0,
+          "change_pct": 31.39,
+          "volume": 57940415
+        },
+        {
+          "date": "2026-12-04",
+          "close": 3545.0,
+          "change_pct": -1.53,
+          "volume": 51284979
+        }
+      ],
+      "summary": "거래대금 집중과 단기 이동평균선 상향 돌파",
       "scores": {
         "buffett": {
           "score": 70,
-          "comment": "수익성 지표는 평이하나 테마 및 업황의 수혜를 받는 구조"
+          "comment": "수익성 지표는 평이하나 테마 내 입지가 견고함"
         },
         "lynch": {
-          "score": 84,
-          "comment": "소형주 특유의 빠른 순환매와 정책적 모멘텀 수혜 기대"
+          "score": 82,
+          "comment": "보안 관련 디지털전환 수혜로 가파른 이익 성장 기대"
         },
         "graham": {
           "score": 74,
-          "comment": "테마성 수급이 유입되어 단기 변동성 확대 주의 필요"
+          "comment": "저가 주식 특유의 가벼움으로 하방 방어력 존재"
         },
         "kostolany": {
-          "score": 90,
-          "comment": "풍부한 유동성과 대중의 관심이 집중되며 활발한 매매 심리 형성"
+          "score": 86,
+          "comment": "1900억 원이 넘는 대규모 거래대금으로 대중적 주목 확보"
         },
         "livermore": {
-          "score": 92,
-          "comment": "직전 횡보 구간을 상향 돌파하며 거래량이 급증하는 전형적인 추세 매매 국면"
+          "score": 90,
+          "comment": "거래량 급증과 함께 5일선(3,130원)을 강하게 치고 나가는 국면"
         }
       },
       "stop_loss": "20일 이동평균선(2,311원) 이탈 시 비중 축소 및 손절 대응"
     },
     {
+      "ticker": "005830.KS",
+      "market": "KOSPI",
+      "name": "DB손해보험 (KOSPI)",
+      "close": 163600,
+      "change_pct": 1.42,
+      "marcap_eok": 107748.0,
+      "amount_eok": 481.0,
+      "ma5": 162860.0,
+      "ma20": 165415.0,
+      "vol_ratio_vs_5d": 1.09,
+      "trailing_pe": null,
+      "price_to_book": null,
+      "return_on_equity": 0.16537,
+      "history": [
+        {
+          "date": "2026-11-16",
+          "close": 173100.0,
+          "change_pct": 0.0,
+          "volume": 185447
+        },
+        {
+          "date": "2026-11-17",
+          "close": 165600.0,
+          "change_pct": -4.33,
+          "volume": 212631
+        },
+        {
+          "date": "2026-11-18",
+          "close": 168100.0,
+          "change_pct": 1.51,
+          "volume": 126049
+        },
+        {
+          "date": "2026-11-19",
+          "close": 168900.0,
+          "change_pct": 0.48,
+          "volume": 127646
+        },
+        {
+          "date": "2026-11-20",
+          "close": 164500.0,
+          "change_pct": -2.61,
+          "volume": 132669
+        },
+        {
+          "date": "2026-11-23",
+          "close": 159300.0,
+          "change_pct": -3.16,
+          "volume": 181330
+        },
+        {
+          "date": "2026-11-24",
+          "close": 163700.0,
+          "change_pct": 2.76,
+          "volume": 148518
+        },
+        {
+          "date": "2026-11-25",
+          "close": 166000.0,
+          "change_pct": 1.41,
+          "volume": 114100
+        },
+        {
+          "date": "2026-11-26",
+          "close": 164900.0,
+          "change_pct": -0.66,
+          "volume": 114516
+        },
+        {
+          "date": "2026-11-27",
+          "close": 161200.0,
+          "change_pct": -2.24,
+          "volume": 169648
+        },
+        {
+          "date": "2026-11-30",
+          "close": 162700.0,
+          "change_pct": 0.93,
+          "volume": 358281
+        },
+        {
+          "date": "2026-12-01",
+          "close": 163900.0,
+          "change_pct": 0.74,
+          "volume": 209503
+        },
+        {
+          "date": "2026-12-02",
+          "close": 162500.0,
+          "change_pct": -0.85,
+          "volume": 255964
+        },
+        {
+          "date": "2026-12-03",
+          "close": 161600.0,
+          "change_pct": -0.55,
+          "volume": 229789
+        },
+        {
+          "date": "2026-12-04",
+          "close": 163600.0,
+          "change_pct": 1.24,
+          "volume": 295317
+        }
+      ],
+      "summary": "안정적인 자본효율성과 밸류업 모멘텀 보유",
+      "scores": {
+        "buffett": {
+          "score": 87,
+          "comment": "16%를 상회하는 안정적 ROE와 우수한 현금창출력"
+        },
+        "lynch": {
+          "score": 75,
+          "comment": "안정적인 금융주로서 꾸준한 배당과 완만한 성장"
+        },
+        "graham": {
+          "score": 89,
+          "comment": "우량한 자산가치 대비 저평가 매력 및 안전마진 확보"
+        },
+        "kostolany": {
+          "score": 72,
+          "comment": "시장 소외주에서 점차 기관 매수세가 유입되는 흐름"
+        },
+        "livermore": {
+          "score": 78,
+          "comment": "20일선 부근에서 지지를 받으며 박스권 상단 돌파 시도"
+        }
+      },
+      "stop_loss": "20일 이동평균선(165,415원) 하향 이탈 시 비중 축소"
+    },
+    {
       "ticker": "092870.KQ",
+      "market": "KOSDAQ",
       "name": "엑시콘 (KOSDAQ)",
       "close": 65900,
       "change_pct": 2.56,
-      "summary": "반도체 테스트 장비 모멘텀을 바탕으로 20일선 기준 강력한 반등 파동을 이어가는 종목",
+      "marcap_eok": 8353.0,
+      "amount_eok": 912.0,
+      "ma5": 62760.0,
+      "ma20": 55432.0,
+      "vol_ratio_vs_5d": 2.28,
+      "trailing_pe": null,
+      "price_to_book": null,
+      "return_on_equity": null,
+      "history": [
+        {
+          "date": "2026-11-16",
+          "close": 55500.0,
+          "change_pct": 0.0,
+          "volume": 466797
+        },
+        {
+          "date": "2026-11-17",
+          "close": 50500.0,
+          "change_pct": -9.01,
+          "volume": 489846
+        },
+        {
+          "date": "2026-11-18",
+          "close": 55500.0,
+          "change_pct": 9.9,
+          "volume": 663806
+        },
+        {
+          "date": "2026-11-19",
+          "close": 54000.0,
+          "change_pct": -2.7,
+          "volume": 358424
+        },
+        {
+          "date": "2026-11-20",
+          "close": 49950.0,
+          "change_pct": -7.5,
+          "volume": 370654
+        },
+        {
+          "date": "2026-11-23",
+          "close": 52300.0,
+          "change_pct": 4.7,
+          "volume": 460030
+        },
+        {
+          "date": "2026-11-24",
+          "close": 50800.0,
+          "change_pct": -2.87,
+          "volume": 429350
+        },
+        {
+          "date": "2026-11-25",
+          "close": 47400.0,
+          "change_pct": -6.69,
+          "volume": 439163
+        },
+        {
+          "date": "2026-11-26",
+          "close": 49500.0,
+          "change_pct": 4.43,
+          "volume": 302055
+        },
+        {
+          "date": "2026-11-27",
+          "close": 52600.0,
+          "change_pct": 6.26,
+          "volume": 356311
+        },
+        {
+          "date": "2026-11-30",
+          "close": 62000.0,
+          "change_pct": 17.87,
+          "volume": 529646
+        },
+        {
+          "date": "2026-12-01",
+          "close": 62700.0,
+          "change_pct": 1.13,
+          "volume": 376143
+        },
+        {
+          "date": "2026-12-02",
+          "close": 60600.0,
+          "change_pct": -3.35,
+          "volume": 322336
+        },
+        {
+          "date": "2026-12-03",
+          "close": 62600.0,
+          "change_pct": 3.3,
+          "volume": 363488
+        },
+        {
+          "date": "2026-12-04",
+          "close": 65900.0,
+          "change_pct": 5.27,
+          "volume": 1336122
+        }
+      ],
+      "summary": "반도체 장비 모멘텀과 거래량 증가에 따른 상승 추세",
       "scores": {
         "buffett": {
           "score": 75,
-          "comment": "반도체 사이클 개선에 발맞추어 실적 개선 가능성 존재"
+          "comment": "반도체 업황 개선에 따른 턴어라운드 기대감"
         },
         "lynch": {
-          "score": 86,
-          "comment": "반도체 업황 턴어라운드에 따른 가파른 이익 성장 잠재력"
+          "score": 88,
+          "comment": "IT 하드웨어 고성장 국면에서 높은 이익 레버리지 예상"
         },
         "graham": {
-          "score": 72,
-          "comment": "성장 주도주 특성상 변동성에 대비한 보수적 리스크 관리 필요"
+          "score": 70,
+          "comment": "변동성이 큰 장비주 특성상 안전마진은 보통 수준"
         },
         "kostolany": {
-          "score": 80,
-          "comment": "기관 및 개인의 관심이 교차하며 활발한 거래대금 수급 유지"
+          "score": 82,
+          "comment": "활발한 거래대금(912억) 유입으로 시장 참여자들의 관심 집중"
         },
         "livermore": {
-          "score": 87,
-          "comment": "5일선과 20일선 이격도를 좁히며 재차 상승 파동을 준비하는 차트 패턴"
+          "score": 89,
+          "comment": "거래량 비율이 2.2배를 넘어서며 5일선 위 강한 상승 추세 지속"
         }
       },
       "stop_loss": "20일 이동평균선(55,432원) 이탈 시 비중 축소 및 손절 대응"
