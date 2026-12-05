@@ -5,30 +5,59 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>5대 전설의 투자가 AI 국내주식 브리핑</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen font-sans">
-  <div class="max-w-7xl mx-auto px-4 py-4">
-    <!-- 컴팩트 상단 헤더 -->
-    <header class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-3">
-      <div class="flex flex-wrap items-center gap-3">
-        <span id="session-badge" class="px-2.5 py-0.5 text-xs font-bold rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">로딩 중...</span>
-        <h1 class="text-lg md:text-xl font-bold tracking-tight">5대 전설의 투자가 AI 종목 브리핑</h1>
-        <span id="updated-time" class="text-xs text-slate-400"></span>
-        <span id="disclaimer-text" class="hidden xl:inline text-xs text-slate-500 border-l border-slate-800 pl-3"></span>
+<body class="bg-slate-950 text-slate-100 min-h-screen font-sans antialiased">
+  <div class="max-w-[1440px] mx-auto px-2.5 sm:px-4 py-2.5 sm:py-3">
+    <!-- 컴팩트 헤더 -->
+    <header class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800/90 pb-2">
+      <div class="flex flex-wrap items-center gap-2 min-w-0">
+        <span id="session-badge" class="px-2 py-0.5 text-[11px] font-bold rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">로딩</span>
+        <h1 class="text-sm sm:text-lg font-bold tracking-tight truncate">5대 투자가 AI 종목 브리핑</h1>
+        <span id="updated-time" class="text-[11px] text-slate-400"></span>
       </div>
-      <div class="flex items-center gap-2">
-        <button onclick="toggleAllDetails()" id="toggle-all-btn" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-xs font-medium text-slate-300 border border-slate-700 transition">
-          전체 코멘트 펼치기
-        </button>
-        <button onclick="loadBriefing()" class="px-3 py-1.5 rounded-lg bg-emerald-600/20 hover:bg-emerald-600/30 text-xs font-semibold text-emerald-300 border border-emerald-500/30 transition">
+      <div class="flex items-center gap-1.5">
+        <button onclick="loadBriefing()" class="px-2.5 py-1 rounded bg-emerald-600/20 hover:bg-emerald-600/30 text-[11px] font-semibold text-emerald-300 border border-emerald-500/30 transition">
           새로고침
         </button>
       </div>
     </header>
 
-    <!-- 3열 x 2행 컴팩트 그리드 -->
-    <main id="cards-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5 mt-4">
+    <!-- 종목 카드 그리드 (모바일 2열, 데스크톱 3열) -->
+    <main id="cards-container" class="grid grid-cols-2 lg:grid-cols-3 gap-2 sm:gap-2.5 mt-2.5">
     </main>
+  </div>
+
+  <!-- 종목 상세 모달 (5대 코멘트 / 기본정보 / 차트 / 일자별 시세) -->
+  <div id="detail-modal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-4" onclick="closeModalOnBackdrop(event)">
+    <div class="w-full max-w-3xl max-h-[90vh] bg-slate-900 border border-slate-700/90 rounded-t-2xl sm:rounded-2xl flex flex-col overflow-hidden shadow-2xl">
+      <!-- 모달 상단 -->
+      <div class="flex items-center justify-between px-4 py-3 border-b border-slate-800 bg-slate-900/95">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 text-xs text-slate-400 font-mono">
+            <span id="modal-ticker"></span>
+            <span id="modal-price" class="font-bold text-slate-100"></span>
+            <span id="modal-change" class="font-semibold"></span>
+          </div>
+          <h2 id="modal-title" class="text-base sm:text-lg font-bold text-white truncate"></h2>
+        </div>
+        <button onclick="closeModal()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-300">
+          닫기 ✕
+        </button>
+      </div>
+
+      <!-- 탭 메뉴 -->
+      <div class="grid grid-cols-4 border-b border-slate-800 bg-slate-950/60 text-xs font-semibold">
+        <button id="tab-investors" onclick="switchTab('investors')" class="py-2.5 text-emerald-400 border-b-2 border-emerald-400">5대 분석</button>
+        <button id="tab-info" onclick="switchTab('info')" class="py-2.5 text-slate-400 hover:text-slate-200">기본정보</button>
+        <button id="tab-chart" onclick="switchTab('chart')" class="py-2.5 text-slate-400 hover:text-slate-200">차트</button>
+        <button id="tab-daily" onclick="switchTab('daily')" class="py-2.5 text-slate-400 hover:text-slate-200">일자별 시세</button>
+      </div>
+
+      <!-- 모달 본문 -->
+      <div id="modal-body" class="p-3.5 sm:p-4 overflow-y-auto space-y-3 text-xs">
+      </div>
+    </div>
   </div>
 
   <script>
@@ -40,7 +69,10 @@
       { key: "livermore", short: "리버모어", full: "제시 리버모어 (추세·손절)" }
     ];
 
-    let allExpanded = false;
+    let stocksCache = [];
+    let activeStockIndex = 0;
+    let activeTab = "investors";
+    let priceChartInstance = null;
 
     function scoreColor(score) {
       const n = Number(score);
@@ -65,37 +97,10 @@
       return INVESTORS.map(inv => {
         const val = scores[inv.key];
         if (val && typeof val === "object") {
-          return {
-            ...inv,
-            score: val.score ?? val.rating ?? "-",
-            comment: val.comment ?? val.reason ?? val.summary ?? ""
-          };
+          return { ...inv, score: val.score ?? val.rating ?? "-", comment: val.comment ?? val.reason ?? "" };
         }
-        return {
-          ...inv,
-          score: typeof val === "number" ? val : "-",
-          comment: (item.comments && item.comments[inv.key]) || ""
-        };
+        return { ...inv, score: typeof val === "number" ? val : "-", comment: (item.comments && item.comments[inv.key]) || "" };
       });
-    }
-
-    function toggleCard(idx) {
-      const el = document.getElementById(`detail-${idx}`);
-      const btn = document.getElementById(`btn-${idx}`);
-      if (!el) return;
-      const isHidden = el.classList.contains("hidden");
-      el.classList.toggle("hidden");
-      if (btn) btn.textContent = isHidden ? "접기 ▲" : "상세 코멘트 ▼";
-    }
-
-    function toggleAllDetails() {
-      allExpanded = !allExpanded;
-      document.querySelectorAll("[id^='detail-']").forEach((el, idx) => {
-        el.classList.toggle("hidden", !allExpanded);
-        const btn = document.getElementById(`btn-${idx}`);
-        if (btn) btn.textContent = allExpanded ? "접기 ▲" : "상세 코멘트 ▼";
-      });
-      document.getElementById("toggle-all-btn").textContent = allExpanded ? "전체 코멘트 접기" : "전체 코멘트 펼치기";
     }
 
     async function loadBriefing() {
@@ -105,90 +110,217 @@
         if (!res.ok) throw new Error("briefing.json을 불러올 수 없습니다.");
         const data = await res.json();
 
-        document.getElementById("session-badge").textContent = data.session || "AI 브리핑";
-        document.getElementById("updated-time").textContent = "업데이트: " + (data.updated_at_kst || "-");
-        document.getElementById("disclaimer-text").textContent = data.disclaimer || "";
+        document.getElementById("session-badge").textContent = data.session || "브리핑";
+        document.getElementById("updated-time").textContent = data.updated_at_kst || "";
 
-        const stocks = extractStocks(data);
-        if (!stocks.length) {
-          container.innerHTML = `<div class="col-span-3 p-4 rounded-xl bg-slate-900 border border-slate-800 text-xs text-slate-300">표시할 종목 데이터가 없습니다.</div>`;
+        stocksCache = extractStocks(data);
+        if (!stocksCache.length) {
+          container.innerHTML = `<div class="col-span-full p-4 rounded-xl bg-slate-900 border border-slate-800 text-xs text-slate-300">표시할 종목 데이터가 없습니다.</div>`;
           return;
         }
 
-        container.innerHTML = stocks.map((stock, idx) => {
-          const name = stock.name || stock.stock_name || `종목 ${idx + 1}`;
-          const ticker = stock.ticker || stock.code || "";
+        container.innerHTML = stocksCache.map((stock, idx) => {
+          const name = stock.name || `종목 ${idx + 1}`;
           const closePrice = stock.close ? Number(stock.close).toLocaleString() + "원" : "";
-          const changePct = typeof stock.change_pct === "number"
-            ? `${stock.change_pct > 0 ? "+" : ""}${stock.change_pct}%`
-            : "";
-          const changeColor = stock.change_pct > 0 ? "text-rose-400" : (stock.change_pct < 0 ? "text-sky-400" : "text-slate-400");
-          const stopLoss = stock.stop_loss || "-";
-          const summary = stock.summary || "";
+          const chg = typeof stock.change_pct === "number" ? `${stock.change_pct > 0 ? "+" : ""}${stock.change_pct}%` : "";
+          const chgClass = stock.change_pct > 0 ? "text-rose-400" : (stock.change_pct < 0 ? "text-sky-400" : "text-slate-400");
           const investors = normalizeScores(stock);
-
           const validScores = investors.map(i => Number(i.score)).filter(n => !isNaN(n));
-          const avgScore = validScores.length
-            ? Math.round(validScores.reduce((a, b) => a + b, 0) / validScores.length)
-            : "-";
+          const avgScore = validScores.length ? Math.round(validScores.reduce((a, b) => a + b, 0) / validScores.length) : "-";
 
           return `
-            <article class="rounded-xl bg-slate-900 border border-slate-800 p-4 flex flex-col justify-between shadow-md hover:border-slate-700 transition">
+            <article onclick="openModal(${idx})" class="cursor-pointer rounded-xl bg-slate-900/95 border border-slate-800 hover:border-emerald-500/50 p-2.5 sm:p-3 flex flex-col justify-between transition">
               <div>
-                <!-- 종목명 & 종합 점수 -->
-                <div class="flex items-start justify-between gap-2">
+                <div class="flex items-start justify-between gap-1.5">
                   <div class="min-w-0">
-                    <div class="flex items-center gap-1.5 text-[11px] font-mono text-slate-400">
-                      <span>${ticker}</span>
-                      ${closePrice ? `<span>· ${closePrice}</span>` : ""}
-                      ${changePct ? `<span class="${changeColor} font-semibold">(${changePct})</span>` : ""}
+                    <div class="flex items-center gap-1 text-[10px] font-mono text-slate-400 truncate">
+                      <span>${closePrice}</span>
+                      ${chg ? `<span class="${chgClass} font-semibold">${chg}</span>` : ""}
                     </div>
-                    <h2 class="text-base font-bold text-white truncate mt-0.5">${name}</h2>
+                    <h2 class="text-xs sm:text-sm font-bold text-white truncate">${name}</h2>
                   </div>
                   <div class="text-right shrink-0">
-                    <span class="text-[10px] text-slate-400 block leading-none">종합</span>
-                    <span class="text-xl font-extrabold text-emerald-400 leading-tight">${avgScore}<span class="text-xs font-normal text-slate-400">점</span></span>
+                    <span class="text-sm sm:text-base font-extrabold text-emerald-400">${avgScore}<span class="text-[10px] font-normal text-slate-400">점</span></span>
                   </div>
                 </div>
 
-                <!-- 한 줄 핵심 요약 -->
-                ${summary ? `<p class="mt-2 text-xs text-slate-300 leading-snug line-clamp-2">${summary}</p>` : ""}
+                ${stock.summary ? `<p class="mt-1.5 text-[11px] text-slate-300 leading-tight line-clamp-2">${stock.summary}</p>` : ""}
 
-                <!-- 5대 대가 점수 가로 5칸 요약 바 -->
-                <div class="grid grid-cols-5 gap-1 mt-3">
+                <div class="grid grid-cols-5 gap-1 mt-2">
                   ${investors.map(inv => `
-                    <div class="rounded-lg bg-slate-950/90 border border-slate-800/90 py-1.5 px-1 text-center">
-                      <span class="block text-[10px] text-slate-400 truncate">${inv.short}</span>
-                      <span class="block text-xs font-bold ${scoreColor(inv.score)} mt-0.5">${inv.score}</span>
-                    </div>
-                  `).join("")}
-                </div>
-
-                <!-- 접이식 상세 코멘트 (클릭 시 열림) -->
-                <div id="detail-${idx}" class="hidden mt-3 space-y-1.5 border-t border-slate-800/80 pt-2.5">
-                  ${investors.map(inv => `
-                    <div class="text-[11px] leading-snug">
-                      <span class="font-semibold text-slate-200">${inv.full}:</span>
-                      <span class="text-slate-400">${inv.comment || "-"}</span>
+                    <div class="rounded bg-slate-950 border border-slate-800/80 py-1 px-0.5 text-center">
+                      <span class="block text-[9px] text-slate-400 truncate">${inv.short}</span>
+                      <span class="block text-[11px] font-bold ${scoreColor(inv.score)}">${inv.score}</span>
                     </div>
                   `).join("")}
                 </div>
               </div>
 
-              <!-- 하단 손절 기준 & 상세 토글 버튼 -->
-              <div class="mt-3 pt-2.5 border-t border-slate-800/80 flex items-center justify-between gap-2 text-[11px]">
-                <span class="text-rose-300/90 truncate" title="${stopLoss}">
-                  <strong class="font-semibold">손절:</strong> ${stopLoss}
-                </span>
-                <button id="btn-${idx}" onclick="toggleCard(${idx})" class="shrink-0 text-slate-400 hover:text-white font-medium">
-                  상세 코멘트 ▼
-                </button>
+              <div class="mt-2 pt-1.5 border-t border-slate-800/80 flex items-center justify-between gap-1 text-[10px]">
+                <span class="text-rose-300/90 truncate" title="${stock.stop_loss || ""}">손절: ${stock.stop_loss || "-"}</span>
+                <span class="text-emerald-400 shrink-0 font-medium">상세·차트 ›</span>
               </div>
             </article>
           `;
         }).join("");
       } catch (err) {
-        container.innerHTML = `<div class="col-span-3 p-4 rounded-xl bg-rose-950/40 border border-rose-800 text-xs text-rose-200">데이터 로드 오류: ${err.message}</div>`;
+        container.innerHTML = `<div class="col-span-full p-4 rounded-xl bg-rose-950/40 border border-rose-800 text-xs text-rose-200">오류: ${err.message}</div>`;
+      }
+    }
+
+    function openModal(idx) {
+      activeStockIndex = idx;
+      const stock = stocksCache[idx];
+      if (!stock) return;
+
+      document.getElementById("modal-ticker").textContent = stock.ticker || "";
+      document.getElementById("modal-price").textContent = stock.close ? Number(stock.close).toLocaleString() + "원" : "";
+      const chgEl = document.getElementById("modal-change");
+      chgEl.textContent = typeof stock.change_pct === "number" ? `(${stock.change_pct > 0 ? "+" : ""}${stock.change_pct}%)` : "";
+      chgEl.className = `font-semibold ${stock.change_pct > 0 ? "text-rose-400" : (stock.change_pct < 0 ? "text-sky-400" : "text-slate-400")}`;
+      document.getElementById("modal-title").textContent = stock.name || "";
+
+      document.getElementById("detail-modal").classList.remove("hidden");
+      switchTab("investors");
+    }
+
+    function closeModal() {
+      document.getElementById("detail-modal").classList.add("hidden");
+      if (priceChartInstance) {
+        priceChartInstance.destroy();
+        priceChartInstance = null;
+      }
+    }
+
+    function closeModalOnBackdrop(e) {
+      if (e.target.id === "detail-modal") closeModal();
+    }
+
+    function switchTab(tab) {
+      activeTab = tab;
+      ["investors", "info", "chart", "daily"].forEach(t => {
+        const btn = document.getElementById(`tab-${t}`);
+        const selected = t === tab;
+        btn.className = selected
+          ? "py-2.5 text-emerald-400 border-b-2 border-emerald-400"
+          : "py-2.5 text-slate-400 hover:text-slate-200";
+      });
+      renderTabContent();
+    }
+
+    function renderTabContent() {
+      const stock = stocksCache[activeStockIndex];
+      const body = document.getElementById("modal-body");
+      if (priceChartInstance) {
+        priceChartInstance.destroy();
+        priceChartInstance = null;
+      }
+
+      if (activeTab === "investors") {
+        const investors = normalizeScores(stock);
+        body.innerHTML = `
+          <div class="p-2.5 rounded-lg bg-rose-950/30 border border-rose-800/50 text-rose-200">
+            <strong>손절 · 관망 기준:</strong> ${stock.stop_loss || "-"}
+          </div>
+          <div class="space-y-2">
+            ${investors.map(inv => `
+              <div class="p-2.5 rounded-lg bg-slate-950 border border-slate-800">
+                <div class="flex items-center justify-between font-semibold">
+                  <span class="text-slate-100">${inv.full}</span>
+                  <span class="${scoreColor(inv.score)}">${inv.score}점</span>
+                </div>
+                <p class="text-slate-400 mt-1 leading-relaxed">${inv.comment || "-"}</p>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      } else if (activeTab === "info") {
+        const items = [
+          ["시장", stock.market || "-"],
+          ["시가총액", stock.marcap_eok ? `${Number(stock.marcap_eok).toLocaleString()}억 원` : "-"],
+          ["거래대금", stock.amount_eok ? `${Number(stock.amount_eok).toLocaleString()}억 원` : "-"],
+          ["5일 이동평균", stock.ma5 ? `${Number(stock.ma5).toLocaleString()}원` : "-"],
+          ["20일 이동평균", stock.ma20 ? `${Number(stock.ma20).toLocaleString()}원` : "-"],
+          ["5일 평균 거래량 대비", stock.vol_ratio_vs_5d ? `${stock.vol_ratio_vs_5d}배` : "-"],
+          ["PER", stock.trailing_pe ? Number(stock.trailing_pe).toFixed(2) : "-"],
+          ["PBR", stock.price_to_book ? Number(stock.price_to_book).toFixed(2) : "-"],
+          ["ROE", stock.return_on_equity ? `${(Number(stock.return_on_equity) * 100).toFixed(2)}%` : "-"]
+        ];
+        body.innerHTML = `
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+            ${items.map(([k, v]) => `
+              <div class="p-2.5 rounded-lg bg-slate-950 border border-slate-800">
+                <span class="block text-[11px] text-slate-400">${k}</span>
+                <span class="block text-sm font-bold text-slate-100 mt-0.5">${v}</span>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      } else if (activeTab === "chart") {
+        const hist = Array.isArray(stock.history) ? stock.history : [];
+        if (!hist.length) {
+          body.innerHTML = `<div class="p-4 rounded-lg bg-slate-950 border border-slate-800 text-slate-400">일자별 시세 데이터가 없습니다. main.py 업데이트 후 워크플로우를 한 번 실행해 주세요.</div>`;
+          return;
+        }
+        body.innerHTML = `<div class="h-64 sm:h-72 bg-slate-950 p-2.5 rounded-lg border border-slate-800"><canvas id="priceChartCanvas"></canvas></div>`;
+        const ctx = document.getElementById("priceChartCanvas").getContext("2d");
+        priceChartInstance = new Chart(ctx, {
+          type: "line",
+          data: {
+            labels: hist.map(h => h.date.slice(5)),
+            datasets: [{
+              label: "종가(원)",
+              data: hist.map(h => h.close),
+              borderColor: "#34d399",
+              backgroundColor: "rgba(52, 211, 153, 0.12)",
+              borderWidth: 2,
+              tension: 0.2,
+              fill: true
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { labels: { color: "#cbd5e1", font: { size: 11 } } } },
+            scales: {
+              x: { ticks: { color: "#94a3b8", font: { size: 10 } }, grid: { color: "#1e293b" } },
+              y: { ticks: { color: "#94a3b8", font: { size: 10 } }, grid: { color: "#1e293b" } }
+            }
+          }
+        });
+      } else if (activeTab === "daily") {
+        const hist = Array.isArray(stock.history) ? [...stock.history].reverse() : [];
+        if (!hist.length) {
+          body.innerHTML = `<div class="p-4 rounded-lg bg-slate-950 border border-slate-800 text-slate-400">일자별 시세 데이터가 없습니다. main.py 업데이트 후 워크플로우를 한 번 실행해 주세요.</div>`;
+          return;
+        }
+        body.innerHTML = `
+          <div class="overflow-x-auto rounded-lg border border-slate-800">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-slate-950 text-slate-400 border-b border-slate-800">
+                <tr>
+                  <th class="py-2 px-2.5">일자</th>
+                  <th class="py-2 px-2.5 text-right">종가</th>
+                  <th class="py-2 px-2.5 text-right">등락률</th>
+                  <th class="py-2 px-2.5 text-right">거래량</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-800/70 bg-slate-900/60 font-mono">
+                ${hist.map(r => {
+                  const cClass = r.change_pct > 0 ? "text-rose-400" : (r.change_pct < 0 ? "text-sky-400" : "text-slate-400");
+                  return `
+                    <tr>
+                      <td class="py-1.5 px-2.5 text-slate-300">${r.date}</td>
+                      <td class="py-1.5 px-2.5 text-right text-slate-100">${Number(r.close).toLocaleString()}원</td>
+                      <td class="py-1.5 px-2.5 text-right ${cClass}">${r.change_pct > 0 ? "+" : ""}${r.change_pct}%</td>
+                      <td class="py-1.5 px-2.5 text-right text-slate-400">${Number(r.volume).toLocaleString()}</td>
+                    </tr>
+                  `;
+                }).join("")}
+              </tbody>
+            </table>
+          </div>
+        `;
       }
     }
 
