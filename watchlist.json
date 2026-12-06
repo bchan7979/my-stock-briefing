@@ -1,12 +1,12 @@
 [
   {
-    "code": "005930",
-    "name": "삼성전자",
-    "track": "중기눌림",
-    "entry_price": 60000,
-    "stop_price": 55500,
-    "target_price": 10000,
+    "code": "종목코드6자리",
+    "name": "종목명",
+    "track": "단기스윙",
+    "entry_price": 50000,
+    "stop_price": 46750,
+    "target_price": 57000,
     "alerted_stop": false,
-    "alerted_target": true
+    "alerted_target": false
   }
 ]
