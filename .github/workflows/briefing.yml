@@ -1,11 +1,11 @@
-name: Daily Stock Briefing
+name: Daily Stock Briefing & History Tracker
 
 on:
   schedule:
-    # 평일 KST 08:00 = UTC 23:00 (전날)
-    - cron: "0 23 * * 1-5"
-    # 평일 KST 16:30 = UTC 07:30 (당일)
-    - cron: "30 7 * * 1-5"
+    # UTC 23:00 = KST 08:00 (월~금 장전 브리핑)
+    - cron: '0 23 * * 0-4'
+    # UTC 07:30 = KST 16:30 (월~금 장후 리뷰)
+    - cron: '30 7 * * 1-5'
   workflow_dispatch:
 
 permissions:
@@ -15,26 +15,20 @@ jobs:
   run-briefing:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
-
+          python-version: '3.11'
       - name: Install dependencies
-        run: pip install google-genai yfinance finance-datareader pandas
-
-      - name: Run briefing script
+        run: pip install -r requirements.txt
+      - name: Run main.py
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python main.py
-
-      - name: Commit updated briefing.json
+      - name: Commit and push updated data
         run: |
           git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add briefing.json
-          git diff --staged --quiet || git commit -m "chore: update stock briefing"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data.json history.json
+          git diff --staged --quiet || git commit -m "chore: update daily stock briefing & history"
           git push
