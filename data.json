@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-06 14:04 KST",
-  "session": "장후 리뷰",
+  "updated_at": "2026-12-07 08:14 KST",
+  "session": "장전 브리핑",
   "market": {
     "index_name": "KOSPI",
     "close": 5241.55,
@@ -29,7 +29,7 @@
         "livermore": 90,
         "avg": 92.6
       },
-      "consecutive": false,
+      "consecutive": true,
       "recent_bars": [
         {
           "date": "2026-11-09",
@@ -199,7 +199,7 @@
       "rr_ratio": 2.15,
       "stop_price": 191680,
       "target_price": 233700,
-      "rank_score": 96.16,
+      "rank_score": 101.16,
       "comment": "거래량 3.56배 동반 단기 돌파 구간. 손절 191,680원 엄수 및 233,700원 분할 익절 전략."
     },
     {
@@ -219,7 +219,7 @@
         "livermore": 99,
         "avg": 92.4
       },
-      "consecutive": false,
+      "consecutive": true,
       "recent_bars": [
         {
           "date": "2026-11-09",
@@ -389,7 +389,7 @@
       "rr_ratio": 2.15,
       "stop_price": 37770,
       "target_price": 46060,
-      "rank_score": 95.26,
+      "rank_score": 100.26,
       "comment": "거래량 2.86배 동반 단기 돌파 구간. 손절 37,770원 엄수 및 46,060원 분할 익절 전략."
     },
     {
@@ -409,7 +409,7 @@
         "livermore": 99,
         "avg": 91.2
       },
-      "consecutive": false,
+      "consecutive": true,
       "recent_bars": [
         {
           "date": "2026-11-09",
@@ -579,7 +579,7 @@
       "rr_ratio": 2.15,
       "stop_price": 223930,
       "target_price": 273030,
-      "rank_score": 93.54,
+      "rank_score": 98.54,
       "comment": "거래량 2.34배 동반 단기 돌파 구간. 손절 223,930원 엄수 및 273,030원 분할 익절 전략."
     }
   ],
@@ -601,7 +601,7 @@
         "livermore": 73,
         "avg": 83.0
       },
-      "consecutive": false,
+      "consecutive": true,
       "recent_bars": [
         {
           "date": "2026-11-09",
@@ -771,12 +771,12 @@
       "rr_ratio": 2.13,
       "stop_price": 28630,
       "target_price": 35900,
-      "rank_score": 83.0,
+      "rank_score": 88.0,
       "comment": "60일 상승 추세 내 20일선 지지 눌림목. 손절 28,630원 기준 손익비 1:2.13 유리 구간."
     }
   ],
   "stats": {
-    "total_tracked": 4,
+    "total_tracked": 8,
     "closed_count": 0,
     "win_rate": 0.0,
     "avg_ret": 0.0,
