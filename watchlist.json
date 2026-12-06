@@ -7,6 +7,6 @@
     "stop_price": 55500,
     "target_price": 10000,
     "alerted_stop": false,
-    "alerted_target": false
+    "alerted_target": true
   }
 ]
