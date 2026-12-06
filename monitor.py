@@ -17,7 +17,7 @@ def send_telegram(msg: str):
     if not TG_TOKEN or not TG_CHAT_ID:
         print("[알림 스킵] TELEGRAM_BOT_TOKEN 또는 TELEGRAM_CHAT_ID 미설정:", msg)
         return
-    url = f"[https://api.telegram.org/bot](https://api.telegram.org/bot){TG_TOKEN}/sendMessage"
+    url = f"[https://api.telegram.org/bot](https://api.telegram.org/bot){token}/sendMessage"
     try:
         requests.post(url, json={"chat_id": TG_CHAT_ID, "text": msg, "parse_mode": "HTML"}, timeout=10)
     except Exception as e:
