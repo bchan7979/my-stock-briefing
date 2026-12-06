@@ -5,7 +5,7 @@
     "track": "중기눌림",
     "entry_price": 60000,
     "stop_price": 55500,
-    "target_price": 69600,
+    "target_price": 10000,
     "alerted_stop": false,
     "alerted_target": false
   }
