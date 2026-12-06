@@ -1,86 +1,116 @@
 import json
 import os
-from datetime import datetime, timedelta, timezone
-import FinanceDataReader as fdr
 import requests
 
-KST = timezone(timedelta(hours=9))
-NOW = datetime.now(KST)
-TODAY_STR = NOW.strftime("%Y-%m-%d")
-
+TELEGRAM_BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+TELEGRAM_CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
 WATCHLIST_FILE = "watchlist.json"
-TG_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
-TG_CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
 
 
-def send_telegram(msg: str):
-    if not TG_TOKEN or not TG_CHAT_ID:
-        print("[알림 스킵] TELEGRAM_BOT_TOKEN 또는 TELEGRAM_CHAT_ID 미설정:", msg)
-        return
-    url = f"[https://api.telegram.org/bot](https://api.telegram.org/bot){TELEGRAM_BOT_TOKEN}/sendMessage"
+def send_telegram(message: str) -> bool:
+    if not TELEGRAM_BOT_TOKEN or not TELEGRAM_CHAT_ID:
+        print("[알림 스킵] TELEGRAM_BOT_TOKEN 또는 TELEGRAM_CHAT_ID 미설정")
+        return False
+    url = f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/sendMessage"
+    payload = {
+        "chat_id": TELEGRAM_CHAT_ID,
+        "text": message,
+    }
     try:
-        requests.post(url, json={"chat_id": TG_CHAT_ID, "text": msg, "parse_mode": "HTML"}, timeout=10)
+        res = requests.post(url, json=payload, timeout=15)
+        res.raise_for_status()
+        print("[텔레그램 발송 성공]")
+        return True
     except Exception as e:
-        print("텔레그램 발송 실패:", e)
+        print(f"텔레그램 발송 실패: {e}")
+        return False
+
+
+def get_current_price(code: str) -> int | None:
+    url = "https://polling.finance.naver.com/api/realtime/domestic/stock/" + code
+    headers = {"User-Agent": "Mozilla/5.0"}
+    try:
+        res = requests.get(url, headers=headers, timeout=10)
+        res.raise_for_status()
+        data = res.json()
+        datas = data.get("datas") or []
+        if datas and "closePrice" in datas[0]:
+            raw = str(datas[0]["closePrice"]).replace(",", "").strip()
+            return int(float(raw))
+    except Exception:
+        pass
+
+    # 네이버 금융 모바일/웹 fallback
+    try:
+        url2 = f"https://m.stock.naver.com/api/stock/{code}/basic"
+        res2 = requests.get(url2, headers=headers, timeout=10)
+        res2.raise_for_status()
+        data2 = res2.json()
+        raw2 = str(data2.get("closePrice", "")).replace(",", "").strip()
+        if raw2:
+            return int(float(raw2))
+    except Exception as e:
+        raise RuntimeError(f"현재가 조회 실패: {e}")
+
+    raise RuntimeError("현재가 데이터를 찾지 못함")
 
 
 def main():
     if not os.path.exists(WATCHLIST_FILE):
+        print("watchlist.json 파일이 없습니다.")
         return
 
     with open(WATCHLIST_FILE, "r", encoding="utf-8") as f:
         watchlist = json.load(f)
 
+    if not watchlist:
+        print("감시할 종목이 없습니다.")
+        return
+
     updated = False
-    start_dt = (NOW - timedelta(days=7)).strftime("%Y-%m-%d")
 
     for item in watchlist:
-        code = str(item["code"]).zfill(6)
-        name = item["name"]
-        entry_p = float(item["entry_price"])
-        stop_p = float(item["stop_price"])
-        target_p = float(item["target_price"])
+        code = str(item.get("code", "")).strip()
+        name = str(item.get("name", "")).strip()
+        stop_price = item.get("stop_price")
+        target_price = item.get("target_price")
+        alerted_stop = bool(item.get("alerted_stop", False))
+        alerted_target = bool(item.get("alerted_target", False))
+
+        if not code:
+            continue
 
         try:
-            df = fdr.DataReader(code, start_dt, TODAY_STR)
-            if df.empty:
-                continue
-            last = df.iloc[-1]
-            cur_price = float(last["Close"])
-            low_price = float(last["Low"])
-            high_price = float(last["High"])
-            ret_pct = ((cur_price - entry_p) / entry_p) * 100
+            price = get_current_price(code)
+            print(f"{name}({code}) 현재가: {price:,}원 | 손절가: {stop_price} | 목표가: {target_price}")
 
-            # 1. 손절가 도달 체크
-            if not item.get("alerted_stop", False) and (cur_price <= stop_p or low_price <= stop_p):
+            if target_price is not None and not alerted_target and price >= int(target_price):
                 msg = (
-                    f"🚨 <b>[손절가 도달 알림] {name} ({code})</b>\n"
-                    f"• 매수가: {int(entry_p):,}원 → 현재가: <b>{int(cur_price):,}원</b> ({ret_pct:+.2f}%)\n"
-                    f"• 설정 손절가: {int(stop_p):,}원\n"
-                    f"• 대응: 원칙에 따른 리스크 관리(손절) 검토"
+                    f"🎯 [목표가 도달 알림] {name} ({code})\n"
+                    f"현재가: {price:,}원\n"
+                    f"목표가: {int(target_price):,}원"
                 )
-                send_telegram(msg)
-                item["alerted_stop"] = True
-                updated = True
+                if send_telegram(msg):
+                    item["alerted_target"] = True
+                    updated = True
 
-            # 2. 목표 익절가 도달 체크
-            if not item.get("alerted_target", False) and (cur_price >= target_p or high_price >= target_p):
+            if stop_price is not None and not alerted_stop and price <= int(stop_price):
                 msg = (
-                    f"🎯 <b>[목표가 도달 알림] {name} ({code})</b>\n"
-                    f"• 매수가: {int(entry_p):,}원 → 현재가: <b>{int(cur_price):,}원</b> ({ret_pct:+.2f}%)\n"
-                    f"• 설정 목표가: {int(target_p):,}원\n"
-                    f"• 대응: 분할 익절 또는 트레일링 스탑 검토"
+                    f"🛑 [손절가 도달 알림] {name} ({code})\n"
+                    f"현재가: {price:,}원\n"
+                    f"손절가: {int(stop_price):,}원"
                 )
-                send_telegram(msg)
-                item["alerted_target"] = True
-                updated = True
+                if send_telegram(msg):
+                    item["alerted_stop"] = True
+                    updated = True
 
         except Exception as e:
-            print(f"{name}({code}) 조회 오류:", e)
+            print(f"{name}({code}) 조회 오류: {e}")
 
     if updated:
         with open(WATCHLIST_FILE, "w", encoding="utf-8") as f:
             json.dump(watchlist, f, ensure_ascii=False, indent=2)
+        print("watchlist.json 알림 상태 업데이트 완료")
 
 
 if __name__ == "__main__":
