@@ -14,9 +14,6 @@
       --text: #f1f5f9;
       --muted: #94a3b8;
       --accent: #3b82f6;
-      --accent-2: #10b981;
-      --warn: #f59e0b;
-      --danger: #ef4444;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -26,11 +23,7 @@
       line-height: 1.5;
       padding-bottom: 56px;
     }
-    .container {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 20px 16px;
-    }
+    .container { max-width: 1180px; margin: 0 auto; padding: 20px 16px; }
     header {
       background: linear-gradient(135deg, #13223b 0%, #0f172a 100%);
       border: 1px solid var(--border);
@@ -45,22 +38,9 @@
       align-items: flex-start;
       gap: 12px;
     }
-    .title-group h1 {
-      font-size: 1.45rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-    .title-group p {
-      color: var(--muted);
-      font-size: 0.9rem;
-      margin-top: 4px;
-    }
-    .meta-badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-    }
+    .title-group h1 { font-size: 1.45rem; font-weight: 800; letter-spacing: -0.02em; }
+    .title-group p { color: var(--muted); font-size: 0.9rem; margin-top: 4px; }
+    .meta-badges { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
     .badge {
       background: rgba(59, 130, 246, 0.14);
       color: #93c5fd;
@@ -91,16 +71,9 @@
       cursor: pointer;
       transition: 0.15s ease;
     }
-    .btn-primary {
-      background: #2563eb;
-      color: #ffffff;
-    }
+    .btn-primary { background: #2563eb; color: #ffffff; }
     .btn-primary:hover { background: #1d4ed8; }
-    .btn-secondary {
-      background: #1e293b;
-      color: #e2e8f0;
-      border-color: #334155;
-    }
+    .btn-secondary { background: #1e293b; color: #e2e8f0; border-color: #334155; }
     .btn-secondary:hover { background: #273549; }
     .btn-scorecard {
       background: rgba(16, 185, 129, 0.15);
@@ -131,11 +104,7 @@
       gap: 12px;
       margin-bottom: 18px;
     }
-    .filter-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
+    .filter-group { display: flex; flex-wrap: wrap; gap: 8px; }
     .filter-btn {
       background: var(--surface);
       color: var(--muted);
@@ -146,11 +115,7 @@
       font-weight: 600;
       cursor: pointer;
     }
-    .filter-btn.active {
-      background: var(--accent);
-      color: #fff;
-      border-color: var(--accent);
-    }
+    .filter-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
     .search-input {
       background: var(--surface);
       color: var(--text);
@@ -186,11 +151,7 @@
       cursor: pointer;
       transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
     }
-    .stock-card:hover {
-      transform: translateY(-2px);
-      border-color: #475569;
-      background: var(--card-hover);
-    }
+    .stock-card:hover { transform: translateY(-2px); border-color: #475569; background: var(--card-hover); }
     .card-top {
       display: flex;
       justify-content: space-between;
@@ -209,20 +170,11 @@
       font-weight: 700;
       white-space: nowrap;
     }
-    .price-row {
-      display: flex;
-      align-items: baseline;
-      gap: 10px;
-      margin: 8px 0 10px;
-    }
+    .price-row { display: flex; align-items: baseline; gap: 10px; margin: 8px 0 10px; }
     .price-now { font-size: 1.25rem; font-weight: 800; }
     .chg-pos { color: #f87171; font-weight: 700; font-size: 0.9rem; }
     .chg-neg { color: #60a5fa; font-weight: 700; font-size: 0.9rem; }
-    .strategy-text {
-      font-size: 0.85rem;
-      color: #cbd5e1;
-      margin-bottom: 12px;
-    }
+    .strategy-text { font-size: 0.85rem; color: #cbd5e1; margin-bottom: 12px; }
     .levels {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -251,7 +203,6 @@
       font-size: 0.9rem;
     }
 
-    /* 모달 */
     .modal-backdrop {
       display: none;
       position: fixed;
@@ -295,9 +246,7 @@
       gap: 8px;
       margin-bottom: 16px;
     }
-    @media (max-width: 640px) {
-      .scores-grid { grid-template-columns: repeat(2, 1fr); }
-    }
+    @media (max-width: 640px) { .scores-grid { grid-template-columns: repeat(2, 1fr); } }
     .score-box {
       background: var(--card);
       border: 1px solid var(--border);
@@ -307,17 +256,8 @@
     }
     .score-box small { color: var(--muted); display: block; font-size: 0.75rem; }
     .score-box strong { font-size: 1.15rem; color: #93c5fd; }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.82rem;
-      margin-top: 10px;
-    }
-    th, td {
-      padding: 8px 6px;
-      border-bottom: 1px solid var(--border);
-      text-align: right;
-    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; margin-top: 10px; }
+    th, td { padding: 8px 6px; border-bottom: 1px solid var(--border); text-align: right; }
     th:first-child, td:first-child { text-align: left; }
     th { color: var(--muted); font-weight: 700; }
     .table-wrap { overflow-x: auto; max-height: 360px; overflow-y: auto; }
@@ -352,7 +292,7 @@
       </div>
     </header>
 
-    <section class="regime-box" id="regimeBox">
+    <section class="regime-box">
       <div>
         <div class="regime-label">시장 추세 필터 (KOSPI)</div>
         <div class="regime-value" id="regimeStatus">불러오는 중...</div>
@@ -491,9 +431,7 @@
       const bust = `?t=${Date.now()}`;
       try {
         const res = await fetch(`data.json${bust}`);
-        if (res.ok) {
-          BRIEFING_DATA = await res.json();
-        }
+        if (res.ok) BRIEFING_DATA = await res.json();
       } catch (e) {
         console.error("data.json 로드 오류:", e);
       }
@@ -502,10 +440,10 @@
         const hRes = await fetch(`history.json${bust}`);
         if (hRes.ok) {
           const hJson = await hRes.json();
-          HISTORY_DATA = Array.isArray(hJson) ? hJson : (hJson.records || []);
+          HISTORY_DATA = Array.isArray(hJson) ? hJson : (hJson.records || hJson.items || []);
         }
       } catch (e) {
-        console.warn("history.json 없음 또는 로드 오류:", e);
+        console.warn("history.json 로드 오류:", e);
       }
 
       renderAll();
@@ -517,21 +455,26 @@
         return;
       }
 
+      const sessionLabel = BRIEFING_DATA.session || BRIEFING_DATA.session_label || "브리핑";
       document.getElementById("updatedAt").textContent =
-        `${BRIEFING_DATA.session_label || "브리핑"} 업데이트: ${BRIEFING_DATA.updated_at || "-"}`;
+        `${sessionLabel} 업데이트: ${BRIEFING_DATA.updated_at || "-"}`;
 
-      const regime = BRIEFING_DATA.market_regime || {};
-      document.getElementById("regimeStatus").textContent = regime.status || "중립/혼조";
-      document.getElementById("regimeDetail").textContent = regime.summary || "";
-      document.getElementById("allocationGuide").textContent = regime.allocation || "단기/중기 분할 접근";
+      const m = BRIEFING_DATA.market || BRIEFING_DATA.market_regime || {};
+      document.getElementById("regimeStatus").textContent = m.status || "중립/혼조";
+      if (m.close !== undefined) {
+        const sign = Number(m.chg_pct || 0) >= 0 ? "+" : "";
+        document.getElementById("regimeDetail").textContent =
+          `${m.index_name || "KOSPI"} ${fmtNum(m.close)} (${sign}${m.chg_pct ?? 0}%) · 20일선 ${fmtNum(m.ma20)} / 60일선 ${fmtNum(m.ma60)}`;
+      } else {
+        document.getElementById("regimeDetail").textContent = m.summary || "-";
+      }
+      document.getElementById("allocationGuide").textContent = m.guide || m.allocation || "단기/중기 분할 접근";
 
-      const bt = BRIEFING_DATA.backtest_summary || {};
-      const aWin = bt.track_a_win_rate ?? "39.7%";
-      const aRet = bt.track_a_avg_return ?? "+0.27%";
-      const bWin = bt.track_b_win_rate ?? "41.9%";
-      const bRet = bt.track_b_avg_return ?? "+0.91%";
+      const bt = (BRIEFING_DATA.stats && BRIEFING_DATA.stats.backtest_10y) || {};
+      const sw = bt.swing || {};
+      const md = bt.mid || {};
       document.getElementById("backtestSummary").textContent =
-        `10년 검증 · 단기 승률 ${aWin} (${aRet}) / 중기 승률 ${bWin} (${bRet})`;
+        `10년 검증 · 단기 승률 ${sw.win_rate ?? 39.7}% (+${sw.avg_ret ?? 0.27}%) / 중기 승률 ${md.win_rate ?? 41.9}% (+${md.avg_ret ?? 0.91}%)`;
 
       const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
       const filterFn = (item) => {
@@ -543,11 +486,11 @@
         return marketOk && textOk;
       };
 
-      const trackA = (BRIEFING_DATA.track_a || []).filter(filterFn);
-      const trackB = (BRIEFING_DATA.track_b || []).filter(filterFn);
+      const swingList = (BRIEFING_DATA.swing_picks || BRIEFING_DATA.track_a || []).filter(filterFn);
+      const midList = (BRIEFING_DATA.mid_picks || BRIEFING_DATA.track_b || []).filter(filterFn);
 
-      renderGrid("trackAGrid", trackA, "A");
-      renderGrid("trackBGrid", trackB, "B");
+      renderGrid("trackAGrid", swingList, "A");
+      renderGrid("trackBGrid", midList, "B");
     }
 
     function renderGrid(elId, items, trackType) {
@@ -558,11 +501,13 @@
       }
 
       el.innerHTML = items.map((s) => {
-        const chg = Number(s.change_pct || 0);
+        const chg = Number(s.chg_pct ?? s.change_pct ?? 0);
         const chgClass = chg >= 0 ? "chg-pos" : "chg-neg";
         const chgText = `${chg >= 0 ? "+" : ""}${chg.toFixed(2)}%`;
-        const avgScore = s.avg_score ?? "-";
-        const rr = trackType === "A" ? "1 : 2.15" : "1 : 2.13";
+        const avgScore = (s.scores && s.scores.avg) ?? s.avg_score ?? "-";
+        const rr = s.rr_ratio ? `1 : ${s.rr_ratio}` : (trackType === "A" ? "1 : 2.15" : "1 : 2.13");
+        const targetPct = s.target_pct ? `(+${s.target_pct}%)` : "";
+        const stopPct = s.stop_pct ? `(${s.stop_pct}%)` : "";
         const payload = encodeURIComponent(JSON.stringify({ ...s, _rr: rr }));
 
         return `
@@ -578,10 +523,10 @@
               <span class="price-now">${fmtWon(s.price)}</span>
               <span class="${chgClass}">${chgText}</span>
             </div>
-            <p class="strategy-text">${s.strategy || ""}</p>
+            <p class="strategy-text">${s.comment || s.strategy || ""}</p>
             <div class="levels">
-              <div><span>1차 목표가</span><strong>${fmtWon(s.target_price)}</strong></div>
-              <div><span>손절 기준가</span><strong>${fmtWon(s.stop_price)}</strong></div>
+              <div><span>1차 목표가 ${targetPct}</span><strong>${fmtWon(s.target_price)}</strong></div>
+              <div><span>손절 기준가 ${stopPct}</span><strong>${fmtWon(s.stop_price)}</strong></div>
             </div>
             <div class="card-footer">
               <span>손익비 ${rr}</span>
@@ -609,15 +554,15 @@
         <div class="score-box"><small>${k}</small><strong>${v ?? "-"}</strong></div>
       `).join("");
 
-      document.getElementById("modalStrategy").innerHTML = `<strong>AI 종합 전략:</strong> ${s.strategy || "-"}`;
+      document.getElementById("modalStrategy").innerHTML = `<strong>AI 종합 전략:</strong> ${s.comment || s.strategy || "-"}`;
       document.getElementById("modalMeta").innerHTML = `
         이동평균선: 20일선 ${fmtWon(s.ma20)} / 60일선 ${fmtWon(s.ma60)}<br/>
         매매 기준: 진입 ${fmtWon(s.price)} / 목표 ${fmtWon(s.target_price)} / 손절 ${fmtWon(s.stop_price)}
       `;
 
-      const rows = Array.isArray(s.daily_history) ? s.daily_history : [];
-      document.getElementById("modalHistoryBody").innerHTML = rows.length
-        ? rows.map(r => `
+      const rows = Array.isArray(s.recent_bars || s.daily_history) ? (s.recent_bars || s.daily_history) : [];
+      document.getElementById("modalHistoryBody").innerHTML = rows.slice().reverse().length
+        ? rows.slice().reverse().map(r => `
             <tr>
               <td>${r.date || "-"}</td>
               <td>${fmtNum(r.open)}</td>
@@ -632,9 +577,7 @@
       document.getElementById("detailModal").classList.add("open");
     }
 
-    function closeDetail() {
-      document.getElementById("detailModal").classList.remove("open");
-    }
+    function closeDetail() { document.getElementById("detailModal").classList.remove("open"); }
 
     function openScorecard() {
       const body = document.getElementById("scorecardBody");
@@ -643,18 +586,22 @@
       } else {
         body.innerHTML = HISTORY_DATA.slice().reverse().map(row => {
           const entry = Number(row.entry_price || 0);
-          const cur = Number(row.current_price ?? row.entry_price ?? 0);
-          const retPct = entry > 0 ? (((cur - entry) / entry) * 100).toFixed(2) : "0.00";
+          const cur = Number(row.current_price ?? row.last_price ?? row.entry_price ?? 0);
+          const retPct = row.ret_pct !== undefined
+            ? Number(row.ret_pct).toFixed(2)
+            : (entry > 0 ? (((cur - entry) / entry) * 100).toFixed(2) : "0.00");
+          const highVal = row.max_price ?? row.high_since ?? "-";
+          const lowVal = row.min_price ?? row.low_since ?? "-";
           return `
             <tr>
-              <td>${row.date || "-"} ${row.session || ""}</td>
+              <td>${row.date || row.picked_date || "-"} ${row.session || ""}</td>
               <td>${row.name || ""} (${row.track || ""})</td>
               <td>${fmtWon(entry)}</td>
               <td>${fmtWon(row.target_price)} / ${fmtWon(row.stop_price)}</td>
               <td>${fmtWon(cur)}</td>
               <td>${Number(retPct) >= 0 ? "+" : ""}${retPct}%</td>
-              <td>${fmtNum(row.high_since)} / ${fmtNum(row.low_since)}</td>
-              <td>${row.status || "진행중"}</td>
+              <td>${fmtNum(highVal)} / ${fmtNum(lowVal)}</td>
+              <td>${row.status || row.result || "진행중"}</td>
             </tr>
           `;
         }).join("");
@@ -662,9 +609,7 @@
       document.getElementById("scorecardModal").classList.add("open");
     }
 
-    function closeScorecard() {
-      document.getElementById("scorecardModal").classList.remove("open");
-    }
+    function closeScorecard() { document.getElementById("scorecardModal").classList.remove("open"); }
 
     loadData();
   </script>
