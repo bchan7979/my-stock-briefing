@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-07 17:03 KST",
+  "updated_at": "2026-12-07 17:31 KST",
   "session": "장후 리뷰",
   "market": {
     "index_name": "KOSPI",
@@ -16,9 +16,9 @@
       "code": "012030",
       "name": "DB",
       "market": "KOSPI",
-      "price": 2660,
-      "chg_pct": 3.3,
-      "vol_ratio": 2.01,
+      "price": 2665,
+      "chg_pct": 3.5,
+      "vol_ratio": 2.02,
       "ma20": 2398,
       "ma60": 2161,
       "scores": {
@@ -29,7 +29,7 @@
         "livermore": 99,
         "avg": 89.6
       },
-      "consecutive": false,
+      "consecutive": true,
       "recent_bars": [
         {
           "date": "2026-11-10",
@@ -188,8 +188,8 @@
           "open": 2595,
           "high": 2880,
           "low": 2570,
-          "close": 2660,
-          "volume": 10517998
+          "close": 2665,
+          "volume": 10539451
         }
       ],
       "track": "단기스윙",
@@ -198,9 +198,9 @@
       "target_pct": 14.0,
       "rr_ratio": 2.15,
       "stop_price": 2490,
-      "target_price": 3030,
-      "rank_score": 91.61,
-      "comment": "거래량 2.01배 동반 단기 돌파 구간. 손절 2,490원 엄수 및 3,030원 분할 익절 전략."
+      "target_price": 3040,
+      "rank_score": 96.61999999999999,
+      "comment": "거래량 2.02배 동반 단기 돌파 구간. 손절 2,490원 엄수 및 3,040원 분할 익절 전략."
     },
     {
       "code": "011200",
@@ -219,7 +219,7 @@
         "livermore": 99,
         "avg": 89.0
       },
-      "consecutive": false,
+      "consecutive": true,
       "recent_bars": [
         {
           "date": "2026-11-10",
@@ -379,7 +379,7 @@
           "high": 24600,
           "low": 23450,
           "close": 24500,
-          "volume": 2187224
+          "volume": 2190329
         }
       ],
       "track": "단기스윙",
@@ -389,18 +389,18 @@
       "rr_ratio": 2.15,
       "stop_price": 22910,
       "target_price": 27930,
-      "rank_score": 90.84,
+      "rank_score": 95.84,
       "comment": "거래량 1.84배 동반 단기 돌파 구간. 손절 22,910원 엄수 및 27,930원 분할 익절 전략."
     },
     {
       "code": "018260",
       "name": "삼성에스디에스",
       "market": "KOSPI",
-      "price": 262500,
-      "chg_pct": 9.6,
+      "price": 263000,
+      "chg_pct": 9.81,
       "vol_ratio": 2.13,
-      "ma20": 217075,
-      "ma60": 213591,
+      "ma20": 217100,
+      "ma60": 213600,
       "scores": {
         "buffett": 86,
         "lynch": 99,
@@ -409,7 +409,7 @@
         "livermore": 99,
         "avg": 87.8
       },
-      "consecutive": false,
+      "consecutive": true,
       "recent_bars": [
         {
           "date": "2026-11-10",
@@ -568,8 +568,8 @@
           "open": 248000,
           "high": 277000,
           "low": 246000,
-          "close": 262500,
-          "volume": 1323431
+          "close": 263000,
+          "volume": 1326230
         }
       ],
       "track": "단기스윙",
@@ -577,10 +577,10 @@
       "stop_pct": -6.5,
       "target_pct": 14.0,
       "rr_ratio": 2.15,
-      "stop_price": 245440,
-      "target_price": 299250,
-      "rank_score": 89.92999999999999,
-      "comment": "거래량 2.13배 동반 단기 돌파 구간. 손절 245,440원 엄수 및 299,250원 분할 익절 전략."
+      "stop_price": 245900,
+      "target_price": 299820,
+      "rank_score": 94.92999999999999,
+      "comment": "거래량 2.13배 동반 단기 돌파 구간. 손절 245,900원 엄수 및 299,820원 분할 익절 전략."
     }
   ],
   "mid_picks": [
@@ -588,11 +588,11 @@
       "code": "352820",
       "name": "하이브",
       "market": "KOSPI",
-      "price": 173600,
-      "chg_pct": -1.75,
+      "price": 173500,
+      "chg_pct": -1.81,
       "vol_ratio": 0.59,
-      "ma20": 172515,
-      "ma60": 166941,
+      "ma20": 172510,
+      "ma60": 166940,
       "scores": {
         "buffett": 76,
         "lynch": 90,
@@ -601,7 +601,7 @@
         "livermore": 63,
         "avg": 80.0
       },
-      "consecutive": false,
+      "consecutive": true,
       "recent_bars": [
         {
           "date": "2026-11-10",
@@ -760,8 +760,8 @@
           "open": 177400,
           "high": 178000,
           "low": 172100,
-          "close": 173600,
-          "volume": 140018
+          "close": 173500,
+          "volume": 140276
         }
       ],
       "track": "중기눌림",
@@ -769,17 +769,17 @@
       "stop_pct": -7.5,
       "target_pct": 16.0,
       "rr_ratio": 2.13,
-      "stop_price": 160580,
-      "target_price": 201380,
-      "rank_score": 80.0,
-      "comment": "60일 상승 추세 내 20일선 지지 눌림목. 손절 160,580원 기준 손익비 1:2.13 유리 구간."
+      "stop_price": 160490,
+      "target_price": 201260,
+      "rank_score": 85.0,
+      "comment": "60일 상승 추세 내 20일선 지지 눌림목. 손절 160,490원 기준 손익비 1:2.13 유리 구간."
     }
   ],
   "stats": {
     "total_tracked": 14,
     "closed_count": 2,
     "win_rate": 28.6,
-    "avg_ret": 2.26,
+    "avg_ret": 2.28,
     "backtest_10y": {
       "swing": {
         "win_rate": 39.7,
