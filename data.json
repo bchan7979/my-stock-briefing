@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-07 18:06 KST",
-  "session": "장후 리뷰",
+  "updated_at": "2026-12-08 01:14 KST",
+  "session": "장전 브리핑",
   "market": {
     "index_name": "KOSPI",
     "close": 5217.99,
@@ -18,7 +18,7 @@
       "market": "KOSPI",
       "price": 2675,
       "chg_pct": 3.88,
-      "vol_ratio": 2.02,
+      "vol_ratio": 2.04,
       "ma20": 2399,
       "ma60": 2162,
       "scores": {
@@ -189,7 +189,7 @@
           "high": 2880,
           "low": 2570,
           "close": 2675,
-          "volume": 10601114
+          "volume": 10777877
         }
       ],
       "track": "단기스윙",
@@ -199,25 +199,25 @@
       "rr_ratio": 2.15,
       "stop_price": 2500,
       "target_price": 3050,
-      "rank_score": 96.61999999999999,
-      "comment": "거래량 2.02배 동반 단기 돌파 구간. 손절 2,500원 엄수 및 3,050원 분할 익절 전략."
+      "rank_score": 96.64,
+      "comment": "거래량 2.04배 동반 단기 돌파 구간. 손절 2,500원 엄수 및 3,050원 분할 익절 전략."
     },
     {
       "code": "011200",
       "name": "HMM",
       "market": "KOSPI",
-      "price": 24550,
-      "chg_pct": 5.59,
-      "vol_ratio": 1.85,
-      "ma20": 22120,
-      "ma60": 21990,
+      "price": 24650,
+      "chg_pct": 6.02,
+      "vol_ratio": 1.88,
+      "ma20": 22125,
+      "ma60": 21991,
       "scores": {
         "buffett": 95,
         "lynch": 99,
         "graham": 70,
-        "kostolany": 82,
+        "kostolany": 83,
         "livermore": 99,
-        "avg": 89.0
+        "avg": 89.2
       },
       "consecutive": true,
       "recent_bars": [
@@ -376,10 +376,10 @@
         {
           "date": "2026-12-07",
           "open": 23450,
-          "high": 24600,
+          "high": 24700,
           "low": 23450,
-          "close": 24550,
-          "volume": 2207556
+          "close": 24650,
+          "volume": 2259629
         }
       ],
       "track": "단기스윙",
@@ -387,200 +387,10 @@
       "stop_pct": -6.5,
       "target_pct": 14.0,
       "rr_ratio": 2.15,
-      "stop_price": 22950,
-      "target_price": 27990,
-      "rank_score": 95.85,
-      "comment": "거래량 1.85배 동반 단기 돌파 구간. 손절 22,950원 엄수 및 27,990원 분할 익절 전략."
-    },
-    {
-      "code": "018260",
-      "name": "삼성에스디에스",
-      "market": "KOSPI",
-      "price": 263500,
-      "chg_pct": 10.02,
-      "vol_ratio": 2.14,
-      "ma20": 217125,
-      "ma60": 213608,
-      "scores": {
-        "buffett": 86,
-        "lynch": 99,
-        "graham": 70,
-        "kostolany": 85,
-        "livermore": 99,
-        "avg": 87.8
-      },
-      "consecutive": true,
-      "recent_bars": [
-        {
-          "date": "2026-11-10",
-          "open": 223000,
-          "high": 239000,
-          "low": 222000,
-          "close": 231500,
-          "volume": 380572
-        },
-        {
-          "date": "2026-11-11",
-          "open": 234500,
-          "high": 239000,
-          "low": 226500,
-          "close": 232000,
-          "volume": 246441
-        },
-        {
-          "date": "2026-11-12",
-          "open": 231500,
-          "high": 232500,
-          "low": 223500,
-          "close": 228000,
-          "volume": 268982
-        },
-        {
-          "date": "2026-11-13",
-          "open": 228000,
-          "high": 240000,
-          "low": 223500,
-          "close": 235500,
-          "volume": 276615
-        },
-        {
-          "date": "2026-11-16",
-          "open": 236000,
-          "high": 242500,
-          "low": 226000,
-          "close": 227500,
-          "volume": 271966
-        },
-        {
-          "date": "2026-11-17",
-          "open": 225000,
-          "high": 229500,
-          "low": 217500,
-          "close": 224000,
-          "volume": 142323
-        },
-        {
-          "date": "2026-11-18",
-          "open": 229000,
-          "high": 234500,
-          "low": 221500,
-          "close": 231500,
-          "volume": 211413
-        },
-        {
-          "date": "2026-11-19",
-          "open": 231500,
-          "high": 232000,
-          "low": 206500,
-          "close": 216000,
-          "volume": 545534
-        },
-        {
-          "date": "2026-11-20",
-          "open": 205000,
-          "high": 216500,
-          "low": 204000,
-          "close": 206500,
-          "volume": 252320
-        },
-        {
-          "date": "2026-11-23",
-          "open": 201500,
-          "high": 203500,
-          "low": 172500,
-          "close": 178900,
-          "volume": 844697
-        },
-        {
-          "date": "2026-11-24",
-          "open": 182500,
-          "high": 190300,
-          "low": 178500,
-          "close": 178800,
-          "volume": 309008
-        },
-        {
-          "date": "2026-11-25",
-          "open": 178400,
-          "high": 194000,
-          "low": 178400,
-          "close": 187000,
-          "volume": 352635
-        },
-        {
-          "date": "2026-11-26",
-          "open": 194500,
-          "high": 205500,
-          "low": 191600,
-          "close": 193300,
-          "volume": 241629
-        },
-        {
-          "date": "2026-11-27",
-          "open": 193200,
-          "high": 203750,
-          "low": 191300,
-          "close": 201000,
-          "volume": 271291
-        },
-        {
-          "date": "2026-11-30",
-          "open": 201500,
-          "high": 207500,
-          "low": 199800,
-          "close": 207000,
-          "volume": 397741
-        },
-        {
-          "date": "2026-12-01",
-          "open": 209000,
-          "high": 217500,
-          "low": 207000,
-          "close": 214500,
-          "volume": 257653
-        },
-        {
-          "date": "2026-12-02",
-          "open": 214500,
-          "high": 218500,
-          "low": 212000,
-          "close": 213500,
-          "volume": 192866
-        },
-        {
-          "date": "2026-12-03",
-          "open": 215000,
-          "high": 238500,
-          "low": 215000,
-          "close": 233000,
-          "volume": 314193
-        },
-        {
-          "date": "2026-12-04",
-          "open": 249500,
-          "high": 267500,
-          "low": 235000,
-          "close": 239500,
-          "volume": 1019157
-        },
-        {
-          "date": "2026-12-07",
-          "open": 248000,
-          "high": 277000,
-          "low": 246000,
-          "close": 263500,
-          "volume": 1331097
-        }
-      ],
-      "track": "단기스윙",
-      "hold_days": 12,
-      "stop_pct": -6.5,
-      "target_pct": 14.0,
-      "rr_ratio": 2.15,
-      "stop_price": 246370,
-      "target_price": 300390,
-      "rank_score": 94.94,
-      "comment": "거래량 2.14배 동반 단기 돌파 구간. 손절 246,370원 엄수 및 300,390원 분할 익절 전략."
+      "stop_price": 23050,
+      "target_price": 28100,
+      "rank_score": 96.08,
+      "comment": "거래량 1.88배 동반 단기 돌파 구간. 손절 23,050원 엄수 및 28,100원 분할 익절 전략."
     }
   ],
   "mid_picks": [
@@ -588,11 +398,11 @@
       "code": "352820",
       "name": "하이브",
       "market": "KOSPI",
-      "price": 173300,
-      "chg_pct": -1.92,
-      "vol_ratio": 0.59,
-      "ma20": 172500,
-      "ma60": 166936,
+      "price": 173400,
+      "chg_pct": -1.87,
+      "vol_ratio": 0.6,
+      "ma20": 172505,
+      "ma60": 166938,
       "scores": {
         "buffett": 76,
         "lynch": 90,
@@ -760,8 +570,8 @@
           "open": 177400,
           "high": 178000,
           "low": 172100,
-          "close": 173300,
-          "volume": 140560
+          "close": 173400,
+          "volume": 141909
         }
       ],
       "track": "중기눌림",
@@ -769,17 +579,17 @@
       "stop_pct": -7.5,
       "target_pct": 16.0,
       "rr_ratio": 2.13,
-      "stop_price": 160300,
-      "target_price": 201030,
+      "stop_price": 160400,
+      "target_price": 201140,
       "rank_score": 85.0,
-      "comment": "60일 상승 추세 내 20일선 지지 눌림목. 손절 160,300원 기준 손익비 1:2.13 유리 구간."
+      "comment": "60일 상승 추세 내 20일선 지지 눌림목. 손절 160,400원 기준 손익비 1:2.13 유리 구간."
     }
   ],
   "stats": {
-    "total_tracked": 14,
+    "total_tracked": 17,
     "closed_count": 2,
-    "win_rate": 28.6,
-    "avg_ret": 2.29,
+    "win_rate": 23.5,
+    "avg_ret": 1.91,
     "backtest_10y": {
       "swing": {
         "win_rate": 39.7,
