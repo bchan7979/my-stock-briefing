@@ -659,7 +659,10 @@
       const ma20 = Number(s.ma20 || 0);
       const ma60 = Number(s.ma60 || 0);
       const volRatio = Number(s.vol_ratio || 0);
+      const chgPct = Number(s.chg_pct || 0);
+      const track = s.track || "";
       const bars = Array.isArray(s.recent_bars) ? s.recent_bars : [];
+
       let ret20Text = "";
       if (bars.length >= 2) {
         const firstClose = Number(bars[0].close || 0);
@@ -669,16 +672,20 @@
           ret20Text = `최근 ${bars.length}거래일 추이 ${Number(pct) >= 0 ? "+" : ""}${pct}%, `;
         }
       }
-      const posText = (ma20 > 0 && ma60 > 0)
-        ? `20일선 ${p >= ma20 ? "상회" : "하회"} · 60일선 ${p >= ma60 ? "상회" : "하회"}`
-        : "추세 지표 기준 반영";
+
+      const ma20Status = ma20 > 0 ? (p >= ma20 ? "20일선 상회" : "20일선 하회") : "";
+      const ma60Status = ma60 > 0 ? (p >= ma60 ? "60일선 상회" : "60일선 하회") : "";
+      const trendPos = [ma20Status, ma60Status].filter(Boolean).join(" · ") || `${track || "추세"} 지표 기준 반영`;
+
+      const volText = volRatio > 0 ? `거래량 ${volRatio.toFixed(2)}배` : "수급 지표";
+      const chgText = `당일 등락 ${chgPct >= 0 ? "+" : ""}${chgPct.toFixed(2)}%`;
 
       return {
-        buffett: `${ret20Text}${posText} 기반 장기 보유 안정성 점수(${sc.buffett ?? "-"}점) 산출.`,
-        lynch: `${ret20Text}중기 추세 탄력 및 성장 기울기 기준 점수(${sc.lynch ?? "-"}점) 산출.`,
-        graham: `단기 과열 여부 및 20일·60일선 이격 기준 안전마진 점수(${sc.graham ?? "-"}점) 산출.`,
-        kostolany: `5일 평균 대비 거래량 ${volRatio ? volRatio.toFixed(2) + "배" : "수급 지표"} 기준 시장 심리 점수(${sc.kostolany ?? "-"}점) 산출.`,
-        livermore: `추세 방향성 및 거래량 ${volRatio ? volRatio.toFixed(2) + "배" : "모멘텀"} 기준 돌파 점수(${sc.livermore ?? "-"}점) 산출.`
+        buffett: `${ret20Text}${trendPos}를 바탕으로 중장기 추세 안정성(${sc.buffett ?? "-"}점)을 평가했습니다.`,
+        lynch: `${ret20Text}${chgText} 흐름과 성장 추세 기울기를 반영해(${sc.lynch ?? "-"}점) 산출했습니다.`,
+        graham: `${trendPos} 및 단기 과열·이격 수준을 점검해 안전마진 점수(${sc.graham ?? "-"}점)를 매겼습니다.`,
+        kostolany: `${volText} 및 ${chgText} 반응으로 시장 수급·심리 점수(${sc.kostolany ?? "-"}점)를 산출했습니다.`,
+        livermore: `${track ? `[${track}] ` : ""}${trendPos} 및 ${volText} 동반 여부를 기준으로 돌파 점수(${sc.livermore ?? "-"}점)를 산출했습니다.`
       };
     }
 
