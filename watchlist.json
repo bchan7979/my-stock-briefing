@@ -8,5 +8,12 @@
     "target_price": 57000,
     "alerted_stop": false,
     "alerted_target": false
+  },
+  {
+    "code": "080220",
+    "name": "제주반도체",
+    "entry_price": 54700,
+    "target_price": 62360,
+    "stop_price": 51140
   }
 ]
