@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>5대 투자 대가 AI 종목 브리핑</title>
+  <title>5대 투자 대가 AI 종목 브리핑 (한국 · 미국)</title>
   <style>
     :root {
       --bg: #0b1120;
@@ -31,13 +31,7 @@
       padding: 20px;
       margin-bottom: 16px;
     }
-    .header-top {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-    }
+    .header-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 12px; }
     .title-group h1 { font-size: 1.45rem; font-weight: 800; letter-spacing: -0.02em; }
     .title-group p { color: var(--muted); font-size: 0.9rem; margin-top: 4px; }
     .meta-badges { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
@@ -69,17 +63,10 @@
       text-decoration: none;
       border: 1px solid transparent;
       cursor: pointer;
-      transition: 0.15s ease;
     }
     .btn-primary { background: #2563eb; color: #ffffff; }
-    .btn-primary:hover { background: #1d4ed8; }
     .btn-secondary { background: #1e293b; color: #e2e8f0; border-color: #334155; }
-    .btn-secondary:hover { background: #273549; }
-    .btn-scorecard {
-      background: rgba(16, 185, 129, 0.15);
-      color: #6ee7b7;
-      border-color: rgba(16, 185, 129, 0.35);
-    }
+    .btn-scorecard { background: rgba(16, 185, 129, 0.15); color: #6ee7b7; border-color: rgba(16, 185, 129, 0.35); }
     .btn-mini {
       padding: 5px 10px;
       font-size: 0.76rem;
@@ -90,12 +77,7 @@
       cursor: pointer;
       font-weight: 700;
     }
-    .btn-mini.danger {
-      background: rgba(239, 68, 68, 0.16);
-      color: #fca5a5;
-      border-color: rgba(239, 68, 68, 0.35);
-    }
-
+    .btn-mini.danger { background: rgba(239, 68, 68, 0.16); color: #fca5a5; border-color: rgba(239, 68, 68, 0.35); }
     .tool-panel {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -103,13 +85,7 @@
       padding: 16px 18px;
       margin-bottom: 18px;
     }
-    .tool-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-      margin-top: 10px;
-    }
+    .tool-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 10px; }
     .input-box {
       background: var(--bg);
       color: var(--text);
@@ -117,10 +93,9 @@
       padding: 8px 12px;
       border-radius: 9px;
       font-size: 0.86rem;
-      min-width: 200px;
+      min-width: 210px;
     }
     .status-note { font-size: 0.82rem; color: #93c5fd; margin-top: 8px; }
-
     .regime-box {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -134,15 +109,7 @@
     .regime-label { font-size: 0.78rem; color: var(--muted); margin-bottom: 4px; }
     .regime-value { font-size: 1.05rem; font-weight: 700; }
     .regime-sub { font-size: 0.84rem; color: #cbd5e1; margin-top: 4px; }
-
-    .controls {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 18px;
-    }
+    .controls { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; }
     .filter-group { display: flex; flex-wrap: wrap; gap: 8px; }
     .filter-btn {
       background: var(--surface);
@@ -155,40 +122,20 @@
       cursor: pointer;
     }
     .filter-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
-
     .track-section { margin-bottom: 26px; }
-    .track-header {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
+    .track-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 12px; }
     .track-header h2 { font-size: 1.15rem; font-weight: 800; }
     .track-header span { font-size: 0.84rem; color: var(--muted); }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
-      gap: 14px;
-    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 14px; }
     .stock-card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 16px;
       cursor: pointer;
-      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
     }
-    .stock-card:hover { transform: translateY(-2px); border-color: #475569; background: var(--card-hover); }
-    .card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-      margin-bottom: 8px;
-    }
+    .stock-card:hover { border-color: #475569; background: var(--card-hover); }
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 8px; }
     .stock-name { font-size: 1.08rem; font-weight: 800; }
     .stock-code { font-size: 0.78rem; color: var(--muted); }
     .score-pill {
@@ -198,7 +145,6 @@
       border-radius: 999px;
       font-size: 0.78rem;
       font-weight: 700;
-      white-space: nowrap;
     }
     .price-row { display: flex; align-items: baseline; gap: 10px; margin: 8px 0 10px; }
     .price-now { font-size: 1.25rem; font-weight: 800; }
@@ -216,23 +162,8 @@
     }
     .levels div span { color: var(--muted); display: block; font-size: 0.73rem; }
     .levels div strong { font-size: 0.88rem; }
-    .card-footer {
-      margin-top: 10px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
-    .empty-msg {
-      background: var(--surface);
-      border: 1px dashed var(--border);
-      border-radius: 12px;
-      padding: 20px;
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
+    .card-footer { margin-top: 10px; display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; color: var(--muted); }
+    .empty-msg { background: var(--surface); border: 1px dashed var(--border); border-radius: 12px; padding: 20px; text-align: center; color: var(--muted); font-size: 0.9rem; }
     .watch-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
     .watch-item {
       display: flex;
@@ -246,7 +177,6 @@
       padding: 10px 12px;
       font-size: 0.84rem;
     }
-
     .modal-backdrop {
       display: none;
       position: fixed;
@@ -262,49 +192,24 @@
       border: 1px solid var(--border);
       border-radius: 16px;
       width: 100%;
-      max-width: 820px;
+      max-width: 840px;
       padding: 22px;
       margin: 24px auto;
     }
-    .modal-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 16px;
-    }
-    .close-btn {
-      background: #1e293b;
-      color: #f8fafc;
-      border: 1px solid #334155;
-      border-radius: 8px;
-      padding: 6px 12px;
-      cursor: pointer;
-      font-weight: 700;
-    }
-    .scores-grid {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 8px;
-      margin-bottom: 16px;
-    }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--border); margin-bottom: 16px; }
+    .close-btn { background: #1e293b; color: #f8fafc; border: 1px solid #334155; border-radius: 8px; padding: 6px 12px; cursor: pointer; font-weight: 700; }
+    .scores-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 14px; }
     @media (max-width: 640px) { .scores-grid { grid-template-columns: repeat(2, 1fr); } }
-    .score-box {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px;
-      text-align: center;
-    }
+    .score-box { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 10px; text-align: center; }
     .score-box small { color: var(--muted); display: block; font-size: 0.75rem; }
     .score-box strong { font-size: 1.15rem; color: #93c5fd; }
+    .reason-list { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 12px; font-size: 0.83rem; }
+    .reason-list div strong { color: #93c5fd; }
     table { width: 100%; border-collapse: collapse; font-size: 0.82rem; margin-top: 10px; }
     th, td { padding: 8px 6px; border-bottom: 1px solid var(--border); text-align: right; }
     th:first-child, td:first-child { text-align: left; }
     th { color: var(--muted); font-weight: 700; }
-    .table-wrap { overflow-x: auto; max-height: 360px; overflow-y: auto; }
+    .table-wrap { overflow-x: auto; max-height: 340px; overflow-y: auto; }
   </style>
 </head>
 <body>
@@ -312,7 +217,7 @@
     <header>
       <div class="header-top">
         <div class="title-group">
-          <h1>5대 투자 대가 AI 종목 브리핑</h1>
+          <h1>5대 투자 대가 AI 종목 브리핑 (한국 · 미국)</h1>
           <p>워렌 버핏 · 피터 린치 · 벤저민 그레이엄 · 앙드레 코스톨라니 · 제시 리버모어</p>
         </div>
         <div class="meta-badges">
@@ -322,20 +227,11 @@
       </div>
 
       <div class="action-bar">
-        <a
-          class="btn btn-primary"
-          href="https://github.com/bchan7979/my-stock-briefing/actions/workflows/briefing.yml"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
+        <a class="btn btn-primary" href="https://github.com/bchan7979/my-stock-briefing/actions/workflows/briefing.yml" target="_blank" rel="noopener noreferrer">
           🔄 지금 업데이트 실행 (GitHub)
         </a>
-        <button class="btn btn-secondary" onclick="forceReload()">
-          🔁 화면 강제 새로고침
-        </button>
-        <button class="btn btn-secondary" onclick="toggleTokenPanel()">
-          🔑 토큰/자동화 설정
-        </button>
+        <button class="btn btn-secondary" onclick="forceReload()">🔁 화면 강제 새로고침</button>
+        <button class="btn btn-secondary" onclick="toggleTokenPanel()">🔑 토큰/자동화 설정</button>
       </div>
     </header>
 
@@ -343,24 +239,24 @@
       <div id="tokenBox" style="display:none; margin-bottom:12px; padding-bottom:12px; border-bottom:1px solid var(--border);">
         <strong style="font-size:0.9rem;">GitHub Personal Access Token (내 브라우저에만 저장)</strong>
         <div class="tool-row">
-          <input type="password" id="ghTokenInput" class="input-box" placeholder="ghp_... 또는 github_pat_..." />
+          <input type="password" id="ghTokenInput" class="input-box" placeholder="github_pat_..." />
           <button class="btn btn-primary" onclick="saveToken()">토큰 저장</button>
           <button class="btn btn-secondary" onclick="clearToken()">삭제</button>
         </div>
       </div>
 
-      <strong style="font-size:0.95rem;">🔍 특정 종목 AI 즉시 분석 요청</strong>
+      <strong style="font-size:0.95rem;">🔍 한국 · 미국 종목 AI 즉시 분석 요청</strong>
       <div class="tool-row">
-        <input type="text" id="analyzeQueryInput" class="input-box" placeholder="종목명 또는 코드 (예: 삼현, 005930)" />
+        <input type="text" id="analyzeQueryInput" class="input-box" placeholder="한국(삼성전자, 005930) 또는 미국(NVDA, AAPL)" />
         <button class="btn btn-primary" onclick="triggerCustomAnalysis()">분석 실행</button>
         <button class="btn btn-secondary" onclick="loadData()">결과 새로고침</button>
       </div>
-      <div class="status-note" id="toolStatus">종목명이나 코드를 입력하고 [분석 실행]을 누르면 GitHub Actions가 즉시 분석합니다.</div>
+      <div class="status-note" id="toolStatus">한국 종목명/코드 또는 미국 티커(예: NVDA, TSLA)를 입력하고 [분석 실행]을 누르세요.</div>
     </section>
 
     <section class="track-section" id="customSection" style="display:none;">
       <div class="track-header">
-        <h2>🔍 개별 종목 AI 분석 결과</h2>
+        <h2>🔍 개별 종목 AI 분석 결과 (클릭 시 5대 대가 점수 근거 확인)</h2>
         <span id="customUpdatedAt">-</span>
       </div>
       <div class="grid" id="customGrid"></div>
@@ -384,14 +280,9 @@
         <button class="filter-btn active" data-market="ALL" onclick="setMarket('ALL', this)">전체</button>
         <button class="filter-btn" data-market="KOSPI" onclick="setMarket('KOSPI', this)">KOSPI</button>
         <button class="filter-btn" data-market="KOSDAQ" onclick="setMarket('KOSDAQ', this)">KOSDAQ</button>
+        <button class="filter-btn" data-market="US" onclick="setMarket('US', this)">미국(US)</button>
       </div>
-      <input
-        type="text"
-        class="input-box"
-        id="searchInput"
-        placeholder="추천 종목명 또는 코드 검색"
-        oninput="renderAll()"
-      />
+      <input type="text" class="input-box" id="searchInput" placeholder="추천 종목명 또는 코드 검색" oninput="renderAll()" />
     </div>
 
     <section class="track-section">
@@ -416,10 +307,10 @@
         <span>텔레그램 실시간 알림 대상</span>
       </div>
       <div class="tool-row">
-        <input type="text" id="watchCode" class="input-box" style="min-width:120px;" placeholder="코드 (005930)" />
-        <input type="text" id="watchName" class="input-box" style="min-width:140px;" placeholder="종목명 (삼성전자)" />
-        <input type="number" id="watchTarget" class="input-box" style="min-width:130px;" placeholder="목표가 (원)" />
-        <input type="number" id="watchStop" class="input-box" style="min-width:130px;" placeholder="손절가 (원)" />
+        <input type="text" id="watchCode" class="input-box" style="min-width:120px;" placeholder="코드/티커" />
+        <input type="text" id="watchName" class="input-box" style="min-width:140px;" placeholder="종목명" />
+        <input type="number" step="any" id="watchTarget" class="input-box" style="min-width:130px;" placeholder="목표가" />
+        <input type="number" step="any" id="watchStop" class="input-box" style="min-width:130px;" placeholder="손절가" />
         <button class="btn btn-primary" onclick="addWatchManual()">+ 추가</button>
       </div>
       <div class="watch-list" id="watchlistContainer"></div>
@@ -436,6 +327,7 @@
         <button class="close-btn" onclick="closeDetail()">✕</button>
       </div>
       <div class="scores-grid" id="modalScores"></div>
+      <div class="reason-list" id="modalReasons"></div>
       <div id="modalStrategy" style="margin-bottom:12px; font-size:0.9rem;"></div>
       <div id="modalMeta" style="margin-bottom:14px; font-size:0.84rem; color:var(--muted);"></div>
       <h4 style="font-size:0.95rem; margin-bottom:6px;">최근 20거래일 일자별 시세</h4>
@@ -516,9 +408,7 @@
       document.getElementById("ghTokenInput").value = "";
       setStatus("저장된 토큰을 삭제했습니다.");
     }
-    function setStatus(msg) {
-      document.getElementById("toolStatus").textContent = msg;
-    }
+    function setStatus(msg) { document.getElementById("toolStatus").textContent = msg; }
     function forceReload() {
       const url = new URL(window.location.href);
       url.searchParams.set("v", Date.now());
@@ -530,18 +420,19 @@
       if (btn) btn.classList.add("active");
       renderAll();
     }
-    function fmtNum(v) {
+    function fmtNum(v, currency = "KRW") {
       if (v === null || v === undefined || Number.isNaN(Number(v))) return "-";
+      if (currency === "USD") return Number(v).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
       return Number(v).toLocaleString("ko-KR");
     }
-    function fmtWon(v) {
+    function fmtMoney(v, currency = "KRW") {
       if (v === null || v === undefined || Number.isNaN(Number(v))) return "-";
-      return `${Number(v).toLocaleString("ko-KR")}원`;
+      return currency === "USD" ? `$${fmtNum(v, "USD")}` : `${fmtNum(v, "KRW")}원`;
     }
 
     async function triggerCustomAnalysis() {
       const q = document.getElementById("analyzeQueryInput").value.trim();
-      if (!q) return alert("분석할 종목명 또는 종목코드를 입력해 주세요.");
+      if (!q) return alert("분석할 종목명 또는 티커/코드를 입력해 주세요.");
       const token = getToken();
       if (!token) {
         document.getElementById("tokenBox").style.display = "block";
@@ -561,14 +452,9 @@
             body: JSON.stringify({ ref: "main", inputs: { query: q } })
           }
         );
-        if (!res.ok) {
-          const errText = await res.text();
-          throw new Error(`실행 실패 (${res.status}): ${errText}`);
-        }
+        if (!res.ok) throw new Error(`실행 실패 (${res.status}): ${await res.text()}`);
         setStatus(`'${q}' 분석 시작됨! 약 1~2분 뒤 [결과 새로고침]을 눌러 확인하세요.`);
-      } catch (e) {
-        setStatus(e.message);
-      }
+      } catch (e) { setStatus(e.message); }
     }
 
     async function loadWatchlistFromApi() {
@@ -587,9 +473,7 @@
           WATCHLIST = Array.isArray(parsed) ? parsed : (parsed.items || []);
           renderWatchlist();
         }
-      } catch (e) {
-        console.warn("watchlist API 조회 오류:", e);
-      }
+      } catch (e) {}
     }
 
     async function saveWatchlistToApi(nextList) {
@@ -600,11 +484,7 @@
       }
       const contentStr = JSON.stringify(nextList, null, 2);
       const base64Content = btoa(unescape(encodeURIComponent(contentStr)));
-      const body = {
-        message: "chore: update watchlist.json from web UI",
-        content: base64Content,
-        branch: "main"
-      };
+      const body = { message: "chore: update watchlist.json from web UI", content: base64Content, branch: "main" };
       if (watchlistSha) body.sha = watchlistSha;
 
       const res = await fetch(
@@ -619,11 +499,7 @@
           body: JSON.stringify(body)
         }
       );
-      if (!res.ok) {
-        const txt = await res.text();
-        alert(`watchlist 저장 실패 (${res.status}): ${txt}`);
-        return;
-      }
+      if (!res.ok) return alert(`watchlist 저장 실패 (${res.status}): ${await res.text()}`);
       const updated = await res.json();
       watchlistSha = updated.content.sha;
       WATCHLIST = nextList;
@@ -632,11 +508,13 @@
     }
 
     function addWatchItem(item) {
-      const exists = WATCHLIST.some(w => String(w.code) === String(item.code));
-      if (exists) return alert(`${item.name}(${item.code})은 이미 감시 목록에 있습니다.`);
+      if (WATCHLIST.some(w => String(w.code) === String(item.code))) {
+        return alert(`${item.name}(${item.code})은 이미 감시 목록에 있습니다.`);
+      }
       const next = [...WATCHLIST, {
         code: String(item.code),
         name: String(item.name),
+        currency: item.currency || "KRW",
         entry_price: Number(item.price || 0),
         target_price: Number(item.target_price || 0),
         stop_price: Number(item.stop_price || 0)
@@ -650,12 +528,12 @@
       const target = Number(document.getElementById("watchTarget").value || 0);
       const stop = Number(document.getElementById("watchStop").value || 0);
       if (!code || !name || !target || !stop) return alert("코드, 종목명, 목표가, 손절가를 모두 입력하세요.");
-      addWatchItem({ code, name, price: 0, target_price: target, stop_price: stop });
+      const isUs = /[A-Za-z]/.test(code);
+      addWatchItem({ code: isUs ? code.toUpperCase() : code, name, currency: isUs ? "USD" : "KRW", price: 0, target_price: target, stop_price: stop });
     }
 
     function removeWatchItem(code) {
-      const next = WATCHLIST.filter(w => String(w.code) !== String(code));
-      saveWatchlistToApi(next);
+      saveWatchlistToApi(WATCHLIST.filter(w => String(w.code) !== String(code)));
     }
 
     function renderWatchlist() {
@@ -664,29 +542,24 @@
         el.innerHTML = `<div class="empty-msg">등록된 감시 종목이 없거나 토큰이 미설정 상태입니다.</div>`;
         return;
       }
-      el.innerHTML = WATCHLIST.map(w => `
-        <div class="watch-item">
-          <div>
-            <strong>${w.name}</strong> <span style="color:var(--muted)">(${w.code})</span>
-            · 목표 ${fmtWon(w.target_price)} / 손절 ${fmtWon(w.stop_price)}
+      el.innerHTML = WATCHLIST.map(w => {
+        const cur = w.currency || (/[A-Za-z]/.test(String(w.code)) ? "USD" : "KRW");
+        return `
+          <div class="watch-item">
+            <div>
+              <strong>${w.name}</strong> <span style="color:var(--muted)">(${w.code})</span>
+              · 목표 ${fmtMoney(w.target_price, cur)} / 손절 ${fmtMoney(w.stop_price, cur)}
+            </div>
+            <button class="btn-mini danger" onclick="removeWatchItem('${w.code}')">삭제</button>
           </div>
-          <button class="btn-mini danger" onclick="removeWatchItem('${w.code}')">삭제</button>
-        </div>
-      `).join("");
+        `;
+      }).join("");
     }
 
     async function loadData() {
       const bust = `?t=${Date.now()}`;
-      try {
-        const res = await fetch(`data.json${bust}`);
-        if (res.ok) BRIEFING_DATA = await res.json();
-      } catch (e) { console.error(e); }
-
-      try {
-        const cRes = await fetch(`custom_analysis.json${bust}`);
-        if (cRes.ok) CUSTOM_DATA = await cRes.json();
-      } catch (e) {}
-
+      try { const res = await fetch(`data.json${bust}`); if (res.ok) BRIEFING_DATA = await res.json(); } catch (e) {}
+      try { const cRes = await fetch(`custom_analysis.json${bust}`); if (cRes.ok) CUSTOM_DATA = await cRes.json(); } catch (e) {}
       try {
         const hRes = await fetch(`history.json${bust}`);
         if (hRes.ok) {
@@ -694,7 +567,6 @@
           HISTORY_DATA = Array.isArray(hJson) ? hJson : (hJson.records || hJson.items || []);
         }
       } catch (e) {}
-
       try {
         const wRes = await fetch(`watchlist.json${bust}`);
         if (wRes.ok) {
@@ -712,14 +584,12 @@
       const sec = document.getElementById("customSection");
       const grid = document.getElementById("customGrid");
       const list = CUSTOM_DATA && Array.isArray(CUSTOM_DATA.history) ? CUSTOM_DATA.history : [];
-      if (!list.length) {
-        sec.style.display = "none";
-        return;
-      }
+      if (!list.length) { sec.style.display = "none"; return; }
       sec.style.display = "block";
       document.getElementById("customUpdatedAt").textContent = `최근 분석: ${CUSTOM_DATA.updated_at || "-"}`;
 
-      grid.innerHTML = list.slice(0, 3).map(item => {
+      grid.innerHTML = list.slice(0, 6).map(item => {
+        const cur = item.currency || "KRW";
         const chg = Number(item.chg_pct || 0);
         const chgClass = chg >= 0 ? "chg-pos" : "chg-neg";
         const avgScore = (item.scores && item.scores.avg) ?? "-";
@@ -732,11 +602,8 @@
         };
         const payload = encodeURIComponent(JSON.stringify(cardObj));
         const addPayload = encodeURIComponent(JSON.stringify({
-          code: item.code,
-          name: item.name,
-          price: item.price,
-          target_price: item.swing_target,
-          stop_price: item.swing_stop
+          code: item.code, name: item.name, currency: cur, price: item.price,
+          target_price: item.swing_target, stop_price: item.swing_stop
         }));
 
         return `
@@ -749,16 +616,16 @@
               <span class="score-pill">평균 ${avgScore}점</span>
             </div>
             <div class="price-row">
-              <span class="price-now">${fmtWon(item.price)}</span>
+              <span class="price-now">${fmtMoney(item.price, cur)}</span>
               <span class="${chgClass}">${chg >= 0 ? "+" : ""}${chg.toFixed(2)}%</span>
             </div>
             <p class="strategy-text">${item.comment || ""}</p>
             <div class="levels">
-              <div><span>단기 목표/손절</span><strong>${fmtWon(item.swing_target)} / ${fmtWon(item.swing_stop)}</strong></div>
-              <div><span>중기 목표/손절</span><strong>${fmtWon(item.mid_target)} / ${fmtWon(item.mid_stop)}</strong></div>
+              <div><span>단기 목표/손절</span><strong>${fmtMoney(item.swing_target, cur)} / ${fmtMoney(item.swing_stop, cur)}</strong></div>
+              <div><span>중기 목표/손절</span><strong>${fmtMoney(item.mid_target, cur)} / ${fmtMoney(item.mid_stop, cur)}</strong></div>
             </div>
             <div class="card-footer">
-              <span>${item.analyzed_at || ""}</span>
+              <span>클릭하여 5대 대가 근거 보기 →</span>
               <button class="btn-mini" onclick="event.stopPropagation(); addWatchItem(JSON.parse(decodeURIComponent('${addPayload}')))">+ 감시추가</button>
             </div>
           </div>
@@ -773,9 +640,8 @@
         return;
       }
 
-      const sessionLabel = BRIEFING_DATA.session || "브리핑";
       document.getElementById("updatedAt").textContent =
-        `${sessionLabel} 업데이트: ${BRIEFING_DATA.updated_at || "-"}`;
+        `${BRIEFING_DATA.session || "브리핑"} 업데이트: ${BRIEFING_DATA.updated_at || "-"}`;
 
       const m = BRIEFING_DATA.market || {};
       document.getElementById("regimeStatus").textContent = m.status || "중립/혼조";
@@ -794,7 +660,9 @@
 
       const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
       const filterFn = (item) => {
-        const marketOk = selectedMarket === "ALL" || (item.market || "").toUpperCase() === selectedMarket;
+        const mktUpper = (item.market || "").toUpperCase();
+        const marketOk = selectedMarket === "ALL"
+          || (selectedMarket === "US" ? mktUpper.startsWith("US") : mktUpper === selectedMarket);
         const textOk = !q || (item.name || "").toLowerCase().includes(q) || (item.code || "").toLowerCase().includes(q);
         return marketOk && textOk;
       };
@@ -811,14 +679,14 @@
       }
 
       el.innerHTML = items.map((s) => {
+        const cur = s.currency || ((s.market || "").startsWith("US") ? "USD" : "KRW");
         const chg = Number(s.chg_pct || 0);
         const chgClass = chg >= 0 ? "chg-pos" : "chg-neg";
-        const chgText = `${chg >= 0 ? "+" : ""}${chg.toFixed(2)}%`;
         const avgScore = (s.scores && s.scores.avg) ?? "-";
         const rr = s.rr_ratio ? `1 : ${s.rr_ratio}` : (trackType === "A" ? "1 : 2.15" : "1 : 2.13");
-        const payload = encodeURIComponent(JSON.stringify({ ...s, _rr: rr }));
+        const payload = encodeURIComponent(JSON.stringify({ ...s, currency: cur, _rr: rr }));
         const addPayload = encodeURIComponent(JSON.stringify({
-          code: s.code, name: s.name, price: s.price, target_price: s.target_price, stop_price: s.stop_price
+          code: s.code, name: s.name, currency: cur, price: s.price, target_price: s.target_price, stop_price: s.stop_price
         }));
 
         return `
@@ -831,16 +699,16 @@
               <span class="score-pill">평균 ${avgScore}점</span>
             </div>
             <div class="price-row">
-              <span class="price-now">${fmtWon(s.price)}</span>
-              <span class="${chgClass}">${chgText}</span>
+              <span class="price-now">${fmtMoney(s.price, cur)}</span>
+              <span class="${chgClass}">${chg >= 0 ? "+" : ""}${chg.toFixed(2)}%</span>
             </div>
             <p class="strategy-text">${s.comment || ""}</p>
             <div class="levels">
-              <div><span>1차 목표가 (+${s.target_pct ?? ""}%)</span><strong>${fmtWon(s.target_price)}</strong></div>
-              <div><span>손절 기준가 (${s.stop_pct ?? ""}%)</span><strong>${fmtWon(s.stop_price)}</strong></div>
+              <div><span>1차 목표가 (+${s.target_pct ?? ""}%)</span><strong>${fmtMoney(s.target_price, cur)}</strong></div>
+              <div><span>손절 기준가 (${s.stop_pct ?? ""}%)</span><strong>${fmtMoney(s.stop_price, cur)}</strong></div>
             </div>
             <div class="card-footer">
-              <span>거래량 ${s.vol_ratio ?? "-"}배 · 상세보기 →</span>
+              <span>거래량 ${s.vol_ratio ?? "-"}배 · 근거/상세 →</span>
               <button class="btn-mini" onclick="event.stopPropagation(); addWatchItem(JSON.parse(decodeURIComponent('${addPayload}')))">+ 감시추가</button>
             </div>
           </div>
@@ -850,22 +718,37 @@
 
     function openDetail(encoded) {
       const s = JSON.parse(decodeURIComponent(encoded));
-      document.getElementById("modalTitle").textContent = `${s.name} (${s.code}) - ${fmtWon(s.price)}`;
-      document.getElementById("modalSub").textContent = `${s.track || ""} · 손익비 ${s._rr || ""}`;
+      const cur = s.currency || ((s.market || "").startsWith("US") ? "USD" : "KRW");
+      document.getElementById("modalTitle").textContent = `${s.name} (${s.code}) - ${fmtMoney(s.price, cur)}`;
+      document.getElementById("modalSub").textContent = `${s.market || ""} · ${s.track || ""} · 손익비 ${s._rr || ""}`;
 
       const sc = s.scores || {};
+      const rs = s.master_reasons || {};
       const masters = [
-        ["버핏", sc.buffett], ["린치", sc.lynch], ["그레이엄", sc.graham],
-        ["코스톨라니", sc.kostolany], ["리버모어", sc.livermore]
+        ["버핏 (장기안정)", "buffett"],
+        ["린치 (성장탄력)", "lynch"],
+        ["그레이엄 (안전마진)", "graham"],
+        ["코스톨라니 (수급심리)", "kostolany"],
+        ["리버모어 (추세돌파)", "livermore"]
       ];
-      document.getElementById("modalScores").innerHTML = masters.map(([k, v]) => `
-        <div class="score-box"><small>${k}</small><strong>${v ?? "-"}</strong></div>
+      document.getElementById("modalScores").innerHTML = masters.map(([label, key]) => `
+        <div class="score-box"><small>${label}</small><strong>${sc[key] ?? "-"}점</strong></div>
       `).join("");
 
-      document.getElementById("modalStrategy").innerHTML = `<strong>AI 종합 전략:</strong> ${s.comment || "-"}`;
+      const reasonsEl = document.getElementById("modalReasons");
+      if (Object.keys(rs).length) {
+        reasonsEl.style.display = "flex";
+        reasonsEl.innerHTML = masters.map(([label, key]) => `
+          <div><strong>• ${label} (${sc[key] ?? "-"}점):</strong> ${rs[key] || "정량 지표 기반 산출"}</div>
+        `).join("");
+      } else {
+        reasonsEl.style.display = "none";
+      }
+
+      document.getElementById("modalStrategy").innerHTML = `<strong>AI 종합 코멘트:</strong> ${s.comment || "-"}`;
       document.getElementById("modalMeta").innerHTML = `
-        이동평균선: 20일선 ${fmtWon(s.ma20)} / 60일선 ${fmtWon(s.ma60)}<br/>
-        매매 기준: 진입 ${fmtWon(s.price)} / 목표 ${fmtWon(s.target_price)} / 손절 ${fmtWon(s.stop_price)}
+        이동평균선: 20일선 ${fmtMoney(s.ma20, cur)} / 60일선 ${fmtMoney(s.ma60, cur)}<br/>
+        매매 기준: 현재가 ${fmtMoney(s.price, cur)} / 목표 ${fmtMoney(s.target_price, cur)} / 손절 ${fmtMoney(s.stop_price, cur)}
       `;
 
       const rows = Array.isArray(s.recent_bars) ? s.recent_bars : [];
@@ -873,11 +756,11 @@
         ? rows.slice().reverse().map(r => `
             <tr>
               <td>${r.date || "-"}</td>
-              <td>${fmtNum(r.open)}</td>
-              <td>${fmtNum(r.high)}</td>
-              <td>${fmtNum(r.low)}</td>
-              <td>${fmtNum(r.close)}</td>
-              <td>${fmtNum(r.volume)}</td>
+              <td>${fmtNum(r.open, cur)}</td>
+              <td>${fmtNum(r.high, cur)}</td>
+              <td>${fmtNum(r.low, cur)}</td>
+              <td>${fmtNum(r.close, cur)}</td>
+              <td>${fmtNum(r.volume, "KRW")}</td>
             </tr>
           `).join("")
         : `<tr><td colspan="6" style="text-align:center; color:var(--muted);">일별 시세 데이터가 없습니다.</td></tr>`;
@@ -893,18 +776,19 @@
         body.innerHTML = `<tr><td colspan="8" style="text-align:center; color:var(--muted);">아직 누적된 비교 이력이 없습니다.</td></tr>`;
       } else {
         body.innerHTML = HISTORY_DATA.slice().reverse().map(row => {
+          const cur = row.currency || "KRW";
           const entry = Number(row.entry_price || 0);
-          const cur = Number(row.current_price ?? row.entry_price ?? 0);
+          const nowP = Number(row.current_price ?? row.entry_price ?? 0);
           const retPct = row.actual_ret !== undefined
             ? Number(row.actual_ret).toFixed(2)
-            : (entry > 0 ? (((cur - entry) / entry) * 100).toFixed(2) : "0.00");
+            : (entry > 0 ? (((nowP - entry) / entry) * 100).toFixed(2) : "0.00");
           return `
             <tr>
               <td>${row.date || "-"} ${row.session || ""}</td>
               <td>${row.name || ""} (${row.track || ""})</td>
-              <td>${fmtWon(entry)}</td>
-              <td>${fmtWon(row.target_price)} / ${fmtWon(row.stop_price)}</td>
-              <td>${fmtWon(cur)}</td>
+              <td>${fmtMoney(entry, cur)}</td>
+              <td>${fmtMoney(row.target_price, cur)} / ${fmtMoney(row.stop_price, cur)}</td>
+              <td>${fmtMoney(nowP, cur)}</td>
               <td>${Number(retPct) >= 0 ? "+" : ""}${retPct}%</td>
               <td>${row.max_ret ?? "-"}% / ${row.min_ret ?? "-"}%</td>
               <td>${row.status || "진행중"}</td>
