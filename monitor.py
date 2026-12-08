@@ -1,10 +1,14 @@
 import json
 import os
+import re
+from datetime import datetime, timedelta, timezone
+import FinanceDataReader as fdr
 import requests
 
 TELEGRAM_BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
 TELEGRAM_CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
 WATCHLIST_FILE = "watchlist.json"
+KST = timezone(timedelta(hours=9))
 
 
 def send_telegram(message: str) -> bool:
@@ -26,7 +30,13 @@ def send_telegram(message: str) -> bool:
         return False
 
 
-def get_current_price(code: str) -> int | None:
+def is_us_stock(code: str, currency: str | None = None) -> bool:
+    if currency and str(currency).upper() == "USD":
+        return True
+    return bool(re.search(r"[A-Za-z]", str(code).strip()))
+
+
+def get_kr_current_price(code: str) -> int:
     url = "https://polling.finance.naver.com/api/realtime/domestic/stock/" + code
     headers = {"User-Agent": "Mozilla/5.0"}
     try:
@@ -40,7 +50,6 @@ def get_current_price(code: str) -> int | None:
     except Exception:
         pass
 
-    # 네이버 금융 모바일/웹 fallback
     try:
         url2 = f"https://m.stock.naver.com/api/stock/{code}/basic"
         res2 = requests.get(url2, headers=headers, timeout=10)
@@ -50,9 +59,25 @@ def get_current_price(code: str) -> int | None:
         if raw2:
             return int(float(raw2))
     except Exception as e:
-        raise RuntimeError(f"현재가 조회 실패: {e}")
+        raise RuntimeError(f"국내 현재가 조회 실패: {e}")
 
-    raise RuntimeError("현재가 데이터를 찾지 못함")
+    raise RuntimeError("국내 현재가 데이터를 찾지 못함")
+
+
+def get_us_current_price(ticker: str) -> float:
+    now_kst = datetime.now(KST)
+    start_dt = (now_kst - timedelta(days=10)).strftime("%Y-%m-%d")
+    end_dt = (now_kst + timedelta(days=1)).strftime("%Y-%m-%d")
+    df = fdr.DataReader(ticker.upper(), start_dt, end_dt)
+    if df is None or df.empty:
+        raise RuntimeError(f"미국 주가 데이터 없음: {ticker}")
+    return round(float(df["Close"].iloc[-1]), 2)
+
+
+def fmt_price(val: float, us: bool) -> str:
+    if us:
+        return f"${float(val):,.2f}"
+    return f"{int(round(float(val))):,}원"
 
 
 def main():
@@ -61,8 +86,9 @@ def main():
         return
 
     with open(WATCHLIST_FILE, "r", encoding="utf-8") as f:
-        watchlist = json.load(f)
+        raw_watch = json.load(f)
 
+    watchlist = raw_watch if isinstance(raw_watch, list) else raw_watch.get("items", [])
     if not watchlist:
         print("감시할 종목이 없습니다.")
         return
@@ -76,29 +102,43 @@ def main():
         target_price = item.get("target_price")
         alerted_stop = bool(item.get("alerted_stop", False))
         alerted_target = bool(item.get("alerted_target", False))
+        us = is_us_stock(code, item.get("currency"))
 
         if not code:
             continue
 
         try:
-            price = get_current_price(code)
-            print(f"{name}({code}) 현재가: {price:,}원 | 손절가: {stop_price} | 목표가: {target_price}")
+            price = get_us_current_price(code) if us else get_kr_current_price(code)
+            print(
+                f"{name}({code}) 현재가: {fmt_price(price, us)} | "
+                f"손절가: {stop_price} | 목표가: {target_price}"
+            )
 
-            if target_price is not None and not alerted_target and price >= int(target_price):
+            if (
+                target_price is not None
+                and float(target_price) > 0
+                and not alerted_target
+                and price >= float(target_price)
+            ):
                 msg = (
                     f"🎯 [목표가 도달 알림] {name} ({code})\n"
-                    f"현재가: {price:,}원\n"
-                    f"목표가: {int(target_price):,}원"
+                    f"현재가: {fmt_price(price, us)}\n"
+                    f"목표가: {fmt_price(float(target_price), us)}"
                 )
                 if send_telegram(msg):
                     item["alerted_target"] = True
                     updated = True
 
-            if stop_price is not None and not alerted_stop and price <= int(stop_price):
+            if (
+                stop_price is not None
+                and float(stop_price) > 0
+                and not alerted_stop
+                and price <= float(stop_price)
+            ):
                 msg = (
                     f"🛑 [손절가 도달 알림] {name} ({code})\n"
-                    f"현재가: {price:,}원\n"
-                    f"손절가: {int(stop_price):,}원"
+                    f"현재가: {fmt_price(price, us)}\n"
+                    f"손절가: {fmt_price(float(stop_price), us)}"
                 )
                 if send_telegram(msg):
                     item["alerted_stop"] = True
@@ -108,8 +148,9 @@ def main():
             print(f"{name}({code}) 조회 오류: {e}")
 
     if updated:
+        payload_out = watchlist if isinstance(raw_watch, list) else {**raw_watch, "items": watchlist}
         with open(WATCHLIST_FILE, "w", encoding="utf-8") as f:
-            json.dump(watchlist, f, ensure_ascii=False, indent=2)
+            json.dump(payload_out, f, ensure_ascii=False, indent=2)
         print("watchlist.json 알림 상태 업데이트 완료")
 
 
