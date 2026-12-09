@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09 18:36 KST",
+  "updated_at": "2026-12-09 22:06 KST",
   "session": "장후 리뷰",
   "market": {
     "index_name": "KOSPI",
@@ -16,11 +16,11 @@
       "code": "025770",
       "name": "한국정보통신",
       "market": "KOSDAQ",
-      "price": 9520,
-      "chg_pct": 6.37,
-      "vol_ratio": 2.46,
-      "ma20": 7927,
-      "ma60": 7823,
+      "price": 9540,
+      "chg_pct": 6.59,
+      "vol_ratio": 2.47,
+      "ma20": 7928,
+      "ma60": 7824,
       "scores": {
         "buffett": 97,
         "lynch": 99,
@@ -29,7 +29,7 @@
         "livermore": 90,
         "avg": 91.6
       },
-      "consecutive": false,
+      "consecutive": true,
       "recent_bars": [
         {
           "date": "2026-11-12",
@@ -188,8 +188,8 @@
           "open": 8800,
           "high": 11640,
           "low": 8800,
-          "close": 9520,
-          "volume": 7333968
+          "close": 9540,
+          "volume": 7403236
         }
       ],
       "track": "단기스윙",
@@ -197,20 +197,20 @@
       "stop_pct": -6.5,
       "target_pct": 14.0,
       "rr_ratio": 2.15,
-      "stop_price": 8900,
-      "target_price": 10850,
-      "rank_score": 94.05999999999999,
-      "comment": "거래량 2.46배 동반 단기 돌파 구간. 손절 8,900원 엄수 및 10,850원 분할 익절 전략."
+      "stop_price": 8920,
+      "target_price": 10880,
+      "rank_score": 99.07,
+      "comment": "거래량 2.47배 동반 단기 돌파 구간. 손절 8,920원 엄수 및 10,880원 분할 익절 전략."
     },
     {
       "code": "086280",
       "name": "현대글로비스",
       "market": "KOSPI",
-      "price": 221000,
-      "chg_pct": 3.27,
-      "vol_ratio": 2.04,
-      "ma20": 204255,
-      "ma60": 196675,
+      "price": 220000,
+      "chg_pct": 2.8,
+      "vol_ratio": 2.05,
+      "ma20": 204205,
+      "ma60": 196658,
       "scores": {
         "buffett": 96,
         "lynch": 99,
@@ -219,7 +219,7 @@
         "livermore": 99,
         "avg": 89.6
       },
-      "consecutive": false,
+      "consecutive": true,
       "recent_bars": [
         {
           "date": "2026-11-12",
@@ -378,8 +378,8 @@
           "open": 213500,
           "high": 226000,
           "low": 212500,
-          "close": 221000,
-          "volume": 255877
+          "close": 220000,
+          "volume": 258275
         }
       ],
       "track": "단기스윙",
@@ -387,20 +387,20 @@
       "stop_pct": -6.5,
       "target_pct": 14.0,
       "rr_ratio": 2.15,
-      "stop_price": 206640,
-      "target_price": 251940,
-      "rank_score": 91.64,
-      "comment": "거래량 2.04배 동반 단기 돌파 구간. 손절 206,640원 엄수 및 251,940원 분할 익절 전략."
+      "stop_price": 205700,
+      "target_price": 250800,
+      "rank_score": 96.64999999999999,
+      "comment": "거래량 2.05배 동반 단기 돌파 구간. 손절 205,700원 엄수 및 250,800원 분할 익절 전략."
     },
     {
       "code": "060720",
       "name": "KH바텍",
       "market": "KOSDAQ",
-      "price": 16970,
-      "chg_pct": 8.16,
-      "vol_ratio": 2.45,
-      "ma20": 13220,
-      "ma60": 11677,
+      "price": 16910,
+      "chg_pct": 7.78,
+      "vol_ratio": 2.46,
+      "ma20": 13217,
+      "ma60": 11676,
       "scores": {
         "buffett": 97,
         "lynch": 90,
@@ -409,7 +409,7 @@
         "livermore": 99,
         "avg": 88.6
       },
-      "consecutive": false,
+      "consecutive": true,
       "recent_bars": [
         {
           "date": "2026-11-12",
@@ -568,8 +568,8 @@
           "open": 16020,
           "high": 18050,
           "low": 15360,
-          "close": 16970,
-          "volume": 6347355
+          "close": 16910,
+          "volume": 6432889
         }
       ],
       "track": "단기스윙",
@@ -577,10 +577,10 @@
       "stop_pct": -6.5,
       "target_pct": 14.0,
       "rr_ratio": 2.15,
-      "stop_price": 15870,
-      "target_price": 19350,
-      "rank_score": 91.05,
-      "comment": "거래량 2.45배 동반 단기 돌파 구간. 손절 15,870원 엄수 및 19,350원 분할 익절 전략."
+      "stop_price": 15810,
+      "target_price": 19280,
+      "rank_score": 96.05999999999999,
+      "comment": "거래량 2.46배 동반 단기 돌파 구간. 손절 15,810원 엄수 및 19,280원 분할 익절 전략."
     }
   ],
   "mid_picks": [
@@ -588,11 +588,11 @@
       "code": "003490",
       "name": "대한항공",
       "market": "KOSPI",
-      "price": 30950,
-      "chg_pct": -1.28,
-      "vol_ratio": 0.64,
-      "ma20": 31200,
-      "ma60": 29861,
+      "price": 30900,
+      "chg_pct": -1.44,
+      "vol_ratio": 0.65,
+      "ma20": 31197,
+      "ma60": 29860,
       "scores": {
         "buffett": 91,
         "lynch": 80,
@@ -760,8 +760,8 @@
           "open": 31350,
           "high": 31600,
           "low": 30850,
-          "close": 30950,
-          "volume": 1053711
+          "close": 30900,
+          "volume": 1075190
         }
       ],
       "track": "중기눌림",
@@ -769,17 +769,17 @@
       "stop_pct": -7.5,
       "target_pct": 16.0,
       "rr_ratio": 2.13,
-      "stop_price": 28630,
-      "target_price": 35900,
+      "stop_price": 28580,
+      "target_price": 35840,
       "rank_score": 85.4,
-      "comment": "60일 상승 추세 내 20일선 지지 눌림목. 손절 28,630원 기준 손익비 1:2.13 유리 구간."
+      "comment": "60일 상승 추세 내 20일선 지지 눌림목. 손절 28,580원 기준 손익비 1:2.13 유리 구간."
     }
   ],
   "stats": {
     "total_tracked": 28,
     "closed_count": 5,
     "win_rate": 35.7,
-    "avg_ret": 1.58,
+    "avg_ret": 1.55,
     "backtest_10y": {
       "swing": {
         "win_rate": 39.7,
