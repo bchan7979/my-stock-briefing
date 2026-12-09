@@ -96,6 +96,40 @@
       font-size: 0.86rem;
       min-width: 210px;
     }
+
+    /* 자동완성 드롭다운 스타일 */
+    .autocomplete-wrap { position: relative; flex: 1 1 280px; max-width: 440px; }
+    .autocomplete-wrap .input-box { width: 100%; }
+    .autocomplete-list {
+      display: none;
+      position: absolute;
+      top: calc(100% + 4px);
+      left: 0;
+      right: 0;
+      background: #0f172a;
+      border: 1px solid #3b82f6;
+      border-radius: 10px;
+      max-height: 280px;
+      overflow-y: auto;
+      z-index: 500;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+    }
+    .autocomplete-list.open { display: block; }
+    .autocomplete-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      cursor: pointer;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+      font-size: 0.85rem;
+    }
+    .autocomplete-item:last-child { border-bottom: none; }
+    .autocomplete-item:hover, .autocomplete-item.active { background: #1e293b; }
+    .ac-name { font-weight: 700; color: #f8fafc; }
+    .ac-meta { font-size: 0.76rem; color: #93c5fd; white-space: nowrap; }
+
     .status-note { font-size: 0.82rem; color: #93c5fd; margin-top: 8px; }
     .regime-box {
       background: var(--surface);
@@ -248,11 +282,23 @@
 
       <strong style="font-size:0.95rem;">🔍 한국 · 미국 종목 AI 즉시 분석 요청</strong>
       <div class="tool-row">
-        <input type="text" id="analyzeQueryInput" class="input-box" placeholder="한국(삼성전자, 005930) 또는 미국(NVDA, AAPL)" />
+        <div class="autocomplete-wrap" id="autocompleteWrap">
+          <input
+            type="text"
+            id="analyzeQueryInput"
+            class="input-box"
+            placeholder="종목명·코드·티커 입력 후 목록에서 선택 (예: 삼현, NVDA)"
+            autocomplete="off"
+            oninput="onQueryInput()"
+            onfocus="onQueryInput()"
+            onkeydown="onQueryKeydown(event)"
+          />
+          <div class="autocomplete-list" id="autocompleteList"></div>
+        </div>
         <button class="btn btn-primary" onclick="triggerCustomAnalysis()">분석 실행</button>
         <button class="btn btn-secondary" onclick="loadData()">결과 새로고침</button>
       </div>
-      <div class="status-note" id="toolStatus">한국 종목명/코드 또는 미국 티커(예: NVDA, TSLA)를 입력하고 [분석 실행]을 누르세요.</div>
+      <div class="status-note" id="toolStatus">종목명을 입력해 자동완성 목록에서 정확히 선택한 뒤 [분석 실행]을 누르세요.</div>
     </section>
 
     <section class="track-section" id="customSection" style="display:none;">
@@ -384,6 +430,41 @@
     const REPO_NAME = "my-stock-briefing";
     const TOKEN_KEY = "gh_stock_briefing_pat";
 
+    const SEED_STOCKS = [
+      { code: "437730", name: "삼현", market: "KOSDAQ" },
+      { code: "080220", name: "제주반도체", market: "KOSDAQ" },
+      { code: "005930", name: "삼성전자", market: "KOSPI" },
+      { code: "000660", name: "SK하이닉스", market: "KOSPI" },
+      { code: "035420", name: "NAVER", market: "KOSPI" },
+      { code: "035720", name: "카카오", market: "KOSPI" },
+      { code: "005380", name: "현대차", market: "KOSPI" },
+      { code: "000270", name: "기아", market: "KOSPI" },
+      { code: "011570", name: "현대위아", market: "KOSPI" },
+      { code: "018880", name: "한온시스템", market: "KOSPI" },
+      { code: "066570", name: "LG전자", market: "KOSPI" },
+      { code: "373220", name: "LG에너지솔루션", market: "KOSPI" },
+      { code: "247540", name: "에코프로비엠", market: "KOSDAQ" },
+      { code: "086520", name: "에코프로", market: "KOSDAQ" },
+      { code: "090710", name: "휴림로봇", market: "KOSDAQ" },
+      { code: "136540", name: "윈스테크넷", market: "KOSDAQ" },
+      { code: "058850", name: "KTcs", market: "KOSPI" },
+      { code: "NVDA", name: "NVIDIA Corp.", market: "US-NASDAQ" },
+      { code: "AAPL", name: "Apple Inc.", market: "US-NASDAQ" },
+      { code: "MSFT", name: "Microsoft Corp.", market: "US-NASDAQ" },
+      { code: "TSLA", name: "Tesla Inc.", market: "US-NASDAQ" },
+      { code: "IREN", name: "IREN Limited", market: "US-NASDAQ" },
+      { code: "AMZN", name: "Amazon.com Inc.", market: "US-NASDAQ" },
+      { code: "GOOGL", name: "Alphabet Inc.", market: "US-NASDAQ" },
+      { code: "META", name: "Meta Platforms Inc.", market: "US-NASDAQ" },
+      { code: "AMD", name: "Advanced Micro Devices", market: "US-NASDAQ" },
+      { code: "PLTR", name: "Palantir Technologies", market: "US-NASDAQ" }
+    ];
+
+    let STOCK_CATALOG = [...SEED_STOCKS];
+    let selectedStockQuery = "";
+    let activeSuggestionIdx = -1;
+    let currentSuggestions = [];
+
     let BRIEFING_DATA = null;
     let CUSTOM_DATA = null;
     let customSha = null;
@@ -392,530 +473,99 @@
     let watchlistSha = null;
     let selectedMarket = "ALL";
 
-    function getToken() { return (localStorage.getItem(TOKEN_KEY) || "").trim(); }
-    function toggleTokenPanel() {
-      const el = document.getElementById("tokenBox");
-      el.style.display = el.style.display === "none" ? "block" : "none";
-      document.getElementById("ghTokenInput").value = getToken();
-    }
-    function saveToken() {
-      const t = document.getElementById("ghTokenInput").value.trim();
-      if (!t) return alert("토큰을 입력해 주세요.");
-      localStorage.setItem(TOKEN_KEY, t);
-      setStatus("GitHub 토큰이 브라우저에 저장되었습니다.");
-      loadWatchlistFromApi();
-      loadCustomFromApi();
-    }
-    function clearToken() {
-      localStorage.removeItem(TOKEN_KEY);
-      document.getElementById("ghTokenInput").value = "";
-      setStatus("저장된 토큰을 삭제했습니다.");
-    }
-    function setStatus(msg) { document.getElementById("toolStatus").textContent = msg; }
-    function forceReload() {
-      const url = new URL(window.location.href);
-      url.searchParams.set("v", Date.now());
-      window.location.replace(url.toString());
-    }
-    function setMarket(market, btn) {
-      selectedMarket = market;
-      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
-      if (btn) btn.classList.add("active");
-      renderAll();
-    }
-    function fmtNum(v, currency = "KRW") {
-      if (v === null || v === undefined || Number.isNaN(Number(v))) return "-";
-      if (currency === "USD") return Number(v).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-      return Number(v).toLocaleString("ko-KR");
-    }
-    function fmtMoney(v, currency = "KRW") {
-      if (v === null || v === undefined || Number.isNaN(Number(v))) return "-";
-      return currency === "USD" ? `$${fmtNum(v, "USD")}` : `${fmtNum(v, "KRW")}원`;
+    function registerStockCandidates(items) {
+      const map = new Map();
+      STOCK_CATALOG.forEach(s => map.set(`${s.market}:${s.code}`, s));
+      (items || []).forEach(s => {
+        if (!s || !s.code || !s.name) return;
+        const mkt = s.market || (/[A-Za-z]/.test(String(s.code)) ? "US" : "KOSPI");
+        const code = /[A-Za-z]/.test(String(s.code)) ? String(s.code).toUpperCase() : String(s.code).padStart(6, "0");
+        map.set(`${mkt}:${code}`, { code, name: String(s.name), market: mkt });
+      });
+      STOCK_CATALOG = Array.from(map.values());
     }
 
-    async function triggerCustomAnalysis() {
-      const q = document.getElementById("analyzeQueryInput").value.trim();
-      if (!q) return alert("분석할 종목명 또는 티커/코드를 입력해 주세요.");
-      const token = getToken();
-      if (!token) {
-        document.getElementById("tokenBox").style.display = "block";
-        return alert("먼저 [토큰/자동화 설정]에서 GitHub 토큰을 저장해 주세요.");
-      }
-      setStatus(`'${q}' 분석 워크플로우 실행 요청 중...`);
-      try {
-        const res = await fetch(
-          `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/actions/workflows/analyze.yml/dispatches`,
-          {
-            method: "POST",
-            headers: {
-              Authorization: `Bearer ${token}`,
-              Accept: "application/vnd.github+json",
-              "Content-Type": "application/json"
-            },
-            body: JSON.stringify({ ref: "main", inputs: { query: q } })
-          }
-        );
-        if (!res.ok) throw new Error(`실행 실패 (${res.status}): ${await res.text()}`);
-        setStatus(`'${q}' 분석 시작됨! 약 1~2분 뒤 [결과 새로고침]을 눌러 확인하세요.`);
-      } catch (e) { setStatus(e.message); }
+    function getMatchingStocks(query) {
+      const q = (query || "").trim().toLowerCase();
+      if (!q) return STOCK_CATALOG.slice(0, 10);
+      return STOCK_CATALOG
+        .filter(s =>
+          s.name.toLowerCase().includes(q) ||
+          s.code.toLowerCase().includes(q) ||
+          s.market.toLowerCase().includes(q)
+        )
+        .slice(0, 10);
     }
 
-    async function loadCustomFromApi() {
-      const token = getToken();
-      if (!token) return;
-      try {
-        const res = await fetch(
-          `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/custom_analysis.json`,
-          { headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json" } }
-        );
-        if (res.ok) {
-          const data = await res.json();
-          customSha = data.sha;
-          const decoded = decodeURIComponent(escape(atob(data.content.replace(/\n/g, ""))));
-          CUSTOM_DATA = JSON.parse(decoded);
-          renderCustomSection();
-        }
-      } catch (e) {}
-    }
-
-    async function deleteCustomItem(code, name) {
-      if (!confirm(`${name}(${code}) 개별 분석 결과를 삭제할까요?`)) return;
-      const token = getToken();
-      if (!token) {
-        document.getElementById("tokenBox").style.display = "block";
-        return alert("삭제를 저장하려면 먼저 [토큰/자동화 설정]에서 GitHub 토큰을 저장해 주세요.");
-      }
-      if (!customSha) await loadCustomFromApi();
-
-      const curObj = CUSTOM_DATA || { updated_at: "", latest: null, history: [] };
-      const nextHist = (curObj.history || []).filter(x => String(x.code) !== String(code));
-      const nextLatest = nextHist.length ? nextHist[0] : null;
-      const nextPayload = {
-        updated_at: curObj.updated_at || new Date().toISOString(),
-        latest: nextLatest,
-        history: nextHist
-      };
-
-      const contentStr = JSON.stringify(nextPayload, null, 2);
-      const base64Content = btoa(unescape(encodeURIComponent(contentStr)));
-      const body = {
-        message: `chore: remove ${code} from custom_analysis.json`,
-        content: base64Content,
-        branch: "main"
-      };
-      if (customSha) body.sha = customSha;
-
-      const res = await fetch(
-        `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/custom_analysis.json`,
-        {
-          method: "PUT",
-          headers: {
-            Authorization: `Bearer ${token}`,
-            Accept: "application/vnd.github+json",
-            "Content-Type": "application/json"
-          },
-          body: JSON.stringify(body)
-        }
-      );
-      if (!res.ok) {
-        return alert(`삭제 실패 (${res.status}): ${await res.text()}`);
-      }
-      const updated = await res.json();
-      customSha = updated.content.sha;
-      CUSTOM_DATA = nextPayload;
-      renderCustomSection();
-      setStatus(`${name}(${code}) 분석 결과가 삭제되었습니다.`);
-    }
-
-    async function loadWatchlistFromApi() {
-      const token = getToken();
-      if (!token) return;
-      try {
-        const res = await fetch(
-          `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/watchlist.json`,
-          { headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json" } }
-        );
-        if (res.ok) {
-          const data = await res.json();
-          watchlistSha = data.sha;
-          const decoded = decodeURIComponent(escape(atob(data.content.replace(/\n/g, ""))));
-          const parsed = JSON.parse(decoded);
-          WATCHLIST = Array.isArray(parsed) ? parsed : (parsed.items || []);
-          renderWatchlist();
-        }
-      } catch (e) {}
-    }
-
-    async function saveWatchlistToApi(nextList) {
-      const token = getToken();
-      if (!token) {
-        document.getElementById("tokenBox").style.display = "block";
-        return alert("watchlist.json 수정하려면 먼저 GitHub 토큰을 저장해 주세요.");
-      }
-      const contentStr = JSON.stringify(nextList, null, 2);
-      const base64Content = btoa(unescape(encodeURIComponent(contentStr)));
-      const body = { message: "chore: update watchlist.json from web UI", content: base64Content, branch: "main" };
-      if (watchlistSha) body.sha = watchlistSha;
-
-      const res = await fetch(
-        `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/watchlist.json`,
-        {
-          method: "PUT",
-          headers: {
-            Authorization: `Bearer ${token}`,
-            Accept: "application/vnd.github+json",
-            "Content-Type": "application/json"
-          },
-          body: JSON.stringify(body)
-        }
-      );
-      if (!res.ok) return alert(`watchlist 저장 실패 (${res.status}): ${await res.text()}`);
-      const updated = await res.json();
-      watchlistSha = updated.content.sha;
-      WATCHLIST = nextList;
-      renderWatchlist();
-      setStatus("watchlist.json이 저장소에 업데이트되었습니다.");
-    }
-
-    function addWatchItem(item) {
-      if (WATCHLIST.some(w => String(w.code) === String(item.code))) {
-        return alert(`${item.name}(${item.code})은 이미 감시 목록에 있습니다.`);
-      }
-      const next = [...WATCHLIST, {
-        code: String(item.code),
-        name: String(item.name),
-        currency: item.currency || "KRW",
-        entry_price: Number(item.price || 0),
-        target_price: Number(item.target_price || 0),
-        stop_price: Number(item.stop_price || 0)
-      }];
-      saveWatchlistToApi(next);
-    }
-
-    function addWatchManual() {
-      const code = document.getElementById("watchCode").value.trim();
-      const name = document.getElementById("watchName").value.trim();
-      const target = Number(document.getElementById("watchTarget").value || 0);
-      const stop = Number(document.getElementById("watchStop").value || 0);
-      if (!code || !name || !target || !stop) return alert("코드, 종목명, 목표가, 손절가를 모두 입력하세요.");
-      const isUs = /[A-Za-z]/.test(code);
-      addWatchItem({ code: isUs ? code.toUpperCase() : code, name, currency: isUs ? "USD" : "KRW", price: 0, target_price: target, stop_price: stop });
-    }
-
-    function removeWatchItem(code) {
-      saveWatchlistToApi(WATCHLIST.filter(w => String(w.code) !== String(code)));
-    }
-
-    function renderWatchlist() {
-      const el = document.getElementById("watchlistContainer");
-      if (!WATCHLIST.length) {
-        el.innerHTML = `<div class="empty-msg">등록된 감시 종목이 없거나 토큰이 미설정 상태입니다.</div>`;
+    function renderAutocomplete(list) {
+      const box = document.getElementById("autocompleteList");
+      currentSuggestions = list;
+      activeSuggestionIdx = -1;
+      if (!list.length) {
+        box.innerHTML = `<div class="autocomplete-item"><span class="ac-name" style="color:var(--muted)">일치하는 종목이 없습니다. 직접 입력 후 실행해도 됩니다.</span></div>`;
+        box.classList.add("open");
         return;
       }
-      el.innerHTML = WATCHLIST.map(w => {
-        const cur = w.currency || (/[A-Za-z]/.test(String(w.code)) ? "USD" : "KRW");
-        return `
-          <div class="watch-item">
-            <div>
-              <strong>${w.name}</strong> <span style="color:var(--muted)">(${w.code})</span>
-              · 목표 ${fmtMoney(w.target_price, cur)} / 손절 ${fmtMoney(w.stop_price, cur)}
-            </div>
-            <button class="btn-mini danger" onclick="removeWatchItem('${w.code}')">삭제</button>
-          </div>
-        `;
-      }).join("");
-    }
-
-    async function loadData() {
-      const bust = `?t=${Date.now()}`;
-      try { const res = await fetch(`data.json${bust}`); if (res.ok) BRIEFING_DATA = await res.json(); } catch (e) {}
-      try { const cRes = await fetch(`custom_analysis.json${bust}`); if (cRes.ok) CUSTOM_DATA = await cRes.json(); } catch (e) {}
-      try {
-        const hRes = await fetch(`history.json${bust}`);
-        if (hRes.ok) {
-          const hJson = await hRes.json();
-          HISTORY_DATA = Array.isArray(hJson) ? hJson : (hJson.records || hJson.items || []);
-        }
-      } catch (e) {}
-      try {
-        const wRes = await fetch(`watchlist.json${bust}`);
-        if (wRes.ok) {
-          const wJson = await wRes.json();
-          WATCHLIST = Array.isArray(wJson) ? wJson : (wJson.items || []);
-          renderWatchlist();
-        }
-      } catch (e) {}
-
-      if (getToken()) {
-        loadWatchlistFromApi();
-        loadCustomFromApi();
-      }
-      renderAll();
-    }
-
-    function buildFallbackReasons(s) {
-      const sc = s.scores || {};
-      const p = Number(s.price || 0);
-      const ma20 = Number(s.ma20 || 0);
-      const ma60 = Number(s.ma60 || 0);
-      const volRatio = Number(s.vol_ratio || 0);
-      const chgPct = Number(s.chg_pct || 0);
-      const track = s.track || "";
-      const bars = Array.isArray(s.recent_bars) ? s.recent_bars : [];
-
-      let ret20Text = "";
-      if (bars.length >= 2) {
-        const firstClose = Number(bars[0].close || 0);
-        const lastClose = Number(bars[bars.length - 1].close || p);
-        if (firstClose > 0) {
-          const pct = (((lastClose - firstClose) / firstClose) * 100).toFixed(1);
-          ret20Text = `최근 ${bars.length}거래일 추이 ${Number(pct) >= 0 ? "+" : ""}${pct}%, `;
-        }
-      }
-
-      const ma20Status = ma20 > 0 ? (p >= ma20 ? "20일선 상회" : "20일선 하회") : "";
-      const ma60Status = ma60 > 0 ? (p >= ma60 ? "60일선 상회" : "60일선 하회") : "";
-      const trendPos = [ma20Status, ma60Status].filter(Boolean).join(" · ") || `${track || "추세"} 지표 기준 반영`;
-
-      const volText = volRatio > 0 ? `거래량 ${volRatio.toFixed(2)}배` : "수급 지표";
-      const chgText = `당일 등락 ${chgPct >= 0 ? "+" : ""}${chgPct.toFixed(2)}%`;
-
-      return {
-        buffett: `${ret20Text}${trendPos}를 바탕으로 중장기 추세 안정성(${sc.buffett ?? "-"}점)을 평가했습니다.`,
-        lynch: `${ret20Text}${chgText} 흐름과 성장 추세 기울기를 반영해(${sc.lynch ?? "-"}점) 산출했습니다.`,
-        graham: `${trendPos} 및 단기 과열·이격 수준을 점검해 안전마진 점수(${sc.graham ?? "-"}점)를 매겼습니다.`,
-        kostolany: `${volText} 및 ${chgText} 반응으로 시장 수급·심리 점수(${sc.kostolany ?? "-"}점)를 산출했습니다.`,
-        livermore: `${track ? `[${track}] ` : ""}${trendPos} 및 ${volText} 동반 여부를 기준으로 돌파 점수(${sc.livermore ?? "-"}점)를 산출했습니다.`
-      };
-    }
-
-    function renderCustomSection() {
-      const sec = document.getElementById("customSection");
-      const grid = document.getElementById("customGrid");
-      const list = CUSTOM_DATA && Array.isArray(CUSTOM_DATA.history) ? CUSTOM_DATA.history : [];
-      if (!list.length) { sec.style.display = "none"; return; }
-      sec.style.display = "block";
-      document.getElementById("customUpdatedAt").textContent = `최근 분석: ${CUSTOM_DATA.updated_at || "-"}`;
-
-      grid.innerHTML = list.slice(0, 9).map(item => {
-        const cur = item.currency || ((item.market || "").startsWith("US") ? "USD" : "KRW");
-        const chg = Number(item.chg_pct || 0);
-        const chgClass = chg >= 0 ? "chg-pos" : "chg-neg";
-        const avgScore = (item.scores && item.scores.avg) ?? "-";
-        const cardObj = {
-          ...item,
-          currency: cur,
-          track: "개별분석",
-          target_price: item.swing_target,
-          stop_price: item.swing_stop,
-          _rr: "단기 1:2.15 / 중기 1:2.13"
-        };
-        const payload = encodeURIComponent(JSON.stringify(cardObj));
-        const addPayload = encodeURIComponent(JSON.stringify({
-          code: item.code, name: item.name, currency: cur, price: item.price,
-          target_price: item.swing_target, stop_price: item.swing_stop
-        }));
-        const safeName = String(item.name || "").replace(/'/g, "\\'");
-
-        return `
-          <div class="stock-card" onclick="openDetail('${payload}')">
-            <div class="card-top">
-              <div>
-                <div class="stock-code">${item.market || ""} · ${item.code}</div>
-                <div class="stock-name">${item.name}</div>
-              </div>
-              <span class="score-pill">평균 ${avgScore}점</span>
-            </div>
-            <div class="price-row">
-              <span class="price-now">${fmtMoney(item.price, cur)}</span>
-              <span class="${chgClass}">${chg >= 0 ? "+" : ""}${chg.toFixed(2)}%</span>
-            </div>
-            <p class="strategy-text">${item.comment || ""}</p>
-            <div class="levels">
-              <div><span>단기 목표/손절</span><strong>${fmtMoney(item.swing_target, cur)} / ${fmtMoney(item.swing_stop, cur)}</strong></div>
-              <div><span>중기 목표/손절</span><strong>${fmtMoney(item.mid_target, cur)} / ${fmtMoney(item.mid_stop, cur)}</strong></div>
-            </div>
-            <div class="card-footer">
-              <span>5대 대가 근거 보기 →</span>
-              <div class="card-actions" onclick="event.stopPropagation();">
-                <button class="btn-mini" onclick="addWatchItem(JSON.parse(decodeURIComponent('${addPayload}')))">+ 감시추가</button>
-                <button class="btn-mini danger" onclick="deleteCustomItem('${item.code}', '${safeName}')">삭제</button>
-              </div>
-            </div>
-          </div>
-        `;
-      }).join("");
-    }
-
-    function renderAll() {
-      renderCustomSection();
-      if (!BRIEFING_DATA) {
-        document.getElementById("updatedAt").textContent = "데이터 없음 (Actions 실행 필요)";
-        return;
-      }
-
-      document.getElementById("updatedAt").textContent =
-        `${BRIEFING_DATA.session || "브리핑"} 업데이트: ${BRIEFING_DATA.updated_at || "-"}`;
-
-      const m = BRIEFING_DATA.market || {};
-      document.getElementById("regimeStatus").textContent = m.status || "중립/혼조";
-      if (m.close !== undefined) {
-        const sign = Number(m.chg_pct || 0) >= 0 ? "+" : "";
-        document.getElementById("regimeDetail").textContent =
-          `${m.index_name || "KOSPI"} ${fmtNum(m.close)} (${sign}${m.chg_pct ?? 0}%) · 20일선 ${fmtNum(m.ma20)} / 60일선 ${fmtNum(m.ma60)}`;
-      }
-      document.getElementById("allocationGuide").textContent = m.guide || "단기/중기 분할 접근";
-
-      const bt = (BRIEFING_DATA.stats && BRIEFING_DATA.stats.backtest_10y) || {};
-      const sw = bt.swing || {};
-      const md = bt.mid || {};
-      document.getElementById("backtestSummary").textContent =
-        `10년 검증 · 단기 승률 ${sw.win_rate ?? 39.7}% (+${sw.avg_ret ?? 0.27}%) / 중기 승률 ${md.win_rate ?? 41.9}% (+${md.avg_ret ?? 0.91}%)`;
-
-      const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
-      const filterFn = (item) => {
-        const mktUpper = (item.market || "").toUpperCase();
-        const marketOk = selectedMarket === "ALL"
-          || (selectedMarket === "US" ? mktUpper.startsWith("US") : mktUpper === selectedMarket);
-        const textOk = !q || (item.name || "").toLowerCase().includes(q) || (item.code || "").toLowerCase().includes(q);
-        return marketOk && textOk;
-      };
-
-      renderGrid("trackAGrid", (BRIEFING_DATA.swing_picks || []).filter(filterFn), "A");
-      renderGrid("trackBGrid", (BRIEFING_DATA.mid_picks || []).filter(filterFn), "B");
-    }
-
-    function renderGrid(elId, items, trackType) {
-      const el = document.getElementById(elId);
-      if (!items.length) {
-        el.innerHTML = `<div class="empty-msg">현재 조건에 해당하는 추천 종목이 없습니다.</div>`;
-        return;
-      }
-
-      el.innerHTML = items.map((s) => {
-        const cur = s.currency || ((s.market || "").startsWith("US") ? "USD" : "KRW");
-        const chg = Number(s.chg_pct || 0);
-        const chgClass = chg >= 0 ? "chg-pos" : "chg-neg";
-        const avgScore = (s.scores && s.scores.avg) ?? "-";
-        const rr = s.rr_ratio ? `1 : ${s.rr_ratio}` : (trackType === "A" ? "1 : 2.15" : "1 : 2.13");
-        const payload = encodeURIComponent(JSON.stringify({ ...s, currency: cur, _rr: rr }));
-        const addPayload = encodeURIComponent(JSON.stringify({
-          code: s.code, name: s.name, currency: cur, price: s.price, target_price: s.target_price, stop_price: s.stop_price
-        }));
-
-        return `
-          <div class="stock-card" onclick="openDetail('${payload}')">
-            <div class="card-top">
-              <div>
-                <div class="stock-code">${s.market || "KOSPI"} · ${s.code || ""}</div>
-                <div class="stock-name">${s.name || ""}</div>
-              </div>
-              <span class="score-pill">평균 ${avgScore}점</span>
-            </div>
-            <div class="price-row">
-              <span class="price-now">${fmtMoney(s.price, cur)}</span>
-              <span class="${chgClass}">${chg >= 0 ? "+" : ""}${chg.toFixed(2)}%</span>
-            </div>
-            <p class="strategy-text">${s.comment || ""}</p>
-            <div class="levels">
-              <div><span>1차 목표가 (+${s.target_pct ?? ""}%)</span><strong>${fmtMoney(s.target_price, cur)}</strong></div>
-              <div><span>손절 기준가 (${s.stop_pct ?? ""}%)</span><strong>${fmtMoney(s.stop_price, cur)}</strong></div>
-            </div>
-            <div class="card-footer">
-              <span>거래량 ${s.vol_ratio ?? "-"}배 · 근거/상세 →</span>
-              <button class="btn-mini" onclick="event.stopPropagation(); addWatchItem(JSON.parse(decodeURIComponent('${addPayload}')))">+ 감시추가</button>
-            </div>
-          </div>
-        `;
-      }).join("");
-    }
-
-    function openDetail(encoded) {
-      const s = JSON.parse(decodeURIComponent(encoded));
-      const cur = s.currency || ((s.market || "").startsWith("US") ? "USD" : "KRW");
-      document.getElementById("modalTitle").textContent = `${s.name} (${s.code}) - ${fmtMoney(s.price, cur)}`;
-      document.getElementById("modalSub").textContent = `${s.market || ""} · ${s.track || ""} · 손익비 ${s._rr || ""}`;
-
-      const sc = s.scores || {};
-      const fallbackRs = buildFallbackReasons(s);
-      const rawRs = s.master_reasons || {};
-      const masters = [
-        ["버핏 (장기안정)", "buffett"],
-        ["린치 (성장탄력)", "lynch"],
-        ["그레이엄 (안전마진)", "graham"],
-        ["코스톨라니 (수급심리)", "kostolany"],
-        ["리버모어 (추세돌파)", "livermore"]
-      ];
-      document.getElementById("modalScores").innerHTML = masters.map(([label, key]) => `
-        <div class="score-box"><small>${label}</small><strong>${sc[key] ?? "-"}점</strong></div>
+      box.innerHTML = list.map((s, idx) => `
+        <div class="autocomplete-item" data-idx="${idx}" onclick="selectSuggestion(${idx})">
+          <span class="ac-name">${s.name}</span>
+          <span class="ac-meta">${s.code} · ${s.market}</span>
+        </div>
       `).join("");
-
-      const reasonsEl = document.getElementById("modalReasons");
-      reasonsEl.style.display = "flex";
-      reasonsEl.innerHTML = masters.map(([label, key]) => {
-        const text = rawRs[key] || fallbackRs[key];
-        return `<div><strong>• ${label} (${sc[key] ?? "-"}점):</strong> ${text}</div>`;
-      }).join("");
-
-      const commentText = s.comment
-        || `현재가 ${fmtMoney(s.price, cur)} 기준 5대 대가 평균 ${sc.avg ?? "-"}점 · 목표 ${fmtMoney(s.target_price, cur)} / 손절 ${fmtMoney(s.stop_price, cur)} 대응.`;
-      document.getElementById("modalStrategy").innerHTML = `<strong>AI 종합 코멘트:</strong> ${commentText}`;
-      document.getElementById("modalMeta").innerHTML = `
-        이동평균선: 20일선 ${fmtMoney(s.ma20, cur)} / 60일선 ${fmtMoney(s.ma60, cur)}<br/>
-        매매 기준: 현재가 ${fmtMoney(s.price, cur)} / 목표 ${fmtMoney(s.target_price, cur)} / 손절 ${fmtMoney(s.stop_price, cur)}
-      `;
-
-      const rows = Array.isArray(s.recent_bars) ? s.recent_bars : [];
-      document.getElementById("modalHistoryBody").innerHTML = rows.slice().reverse().length
-        ? rows.slice().reverse().map(r => `
-            <tr>
-              <td>${r.date || "-"}</td>
-              <td>${fmtNum(r.open, cur)}</td>
-              <td>${fmtNum(r.high, cur)}</td>
-              <td>${fmtNum(r.low, cur)}</td>
-              <td>${fmtNum(r.close, cur)}</td>
-              <td>${fmtNum(r.volume, "KRW")}</td>
-            </tr>
-          `).join("")
-        : `<tr><td colspan="6" style="text-align:center; color:var(--muted);">일별 시세 데이터가 없습니다.</td></tr>`;
-
-      document.getElementById("detailModal").classList.add("open");
+      box.classList.add("open");
     }
 
-    function closeDetail() { document.getElementById("detailModal").classList.remove("open"); }
+    function selectSuggestion(idx) {
+      const item = currentSuggestions[idx];
+      if (!item) return;
+      selectedStockQuery = item.code;
+      document.getElementById("analyzeQueryInput").value = `${item.name} (${item.code})`;
+      document.getElementById("autocompleteList").classList.remove("open");
+      setStatus(`선택됨: ${item.name} [${item.code} · ${item.market}] → [분석 실행]을 누르세요.`);
+    }
 
-    function openScorecard() {
-      const body = document.getElementById("scorecardBody");
-      if (!HISTORY_DATA.length) {
-        body.innerHTML = `<tr><td colspan="8" style="text-align:center; color:var(--muted);">아직 누적된 비교 이력이 없습니다.</td></tr>`;
-      } else {
-        body.innerHTML = HISTORY_DATA.slice().reverse().map(row => {
-          const cur = row.currency || "KRW";
-          const entry = Number(row.entry_price || 0);
-          const nowP = Number(row.current_price ?? row.entry_price ?? 0);
-          const retPct = row.actual_ret !== undefined
-            ? Number(row.actual_ret).toFixed(2)
-            : (entry > 0 ? (((nowP - entry) / entry) * 100).toFixed(2) : "0.00");
-          return `
-            <tr>
-              <td>${row.date || "-"} ${row.session || ""}</td>
-              <td>${row.name || ""} (${row.track || ""})</td>
-              <td>${fmtMoney(entry, cur)}</td>
-              <td>${fmtMoney(row.target_price, cur)} / ${fmtMoney(row.stop_price, cur)}</td>
-              <td>${fmtMoney(nowP, cur)}</td>
-              <td>${Number(retPct) >= 0 ? "+" : ""}${retPct}%</td>
-              <td>${row.max_ret ?? "-"}% / ${row.min_ret ?? "-"}%</td>
-              <td>${row.status || "진행중"}</td>
-            </tr>
-          `;
-        }).join("");
+    function onQueryInput() {
+      const val = document.getElementById("analyzeQueryInput").value;
+      selectedStockQuery = "";
+      renderAutocomplete(getMatchingStocks(val));
+    }
+
+    function onQueryKeydown(e) {
+      const box = document.getElementById("autocompleteList");
+      if (!box.classList.contains("open") || !currentSuggestions.length) {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          triggerCustomAnalysis();
+        }
+        return;
       }
-      document.getElementById("scorecardModal").classList.add("open");
+      if (e.key === "ArrowDown") {
+        e.preventDefault();
+        activeSuggestionIdx = (activeSuggestionIdx + 1) % currentSuggestions.length;
+        highlightSuggestion();
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        activeSuggestionIdx = (activeSuggestionIdx - 1 + currentSuggestions.length) % currentSuggestions.length;
+        highlightSuggestion();
+      } else if (e.key === "Enter") {
+        e.preventDefault();
+        if (activeSuggestionIdx >= 0) {
+          selectSuggestion(activeSuggestionIdx);
+        } else {
+          box.classList.remove("open");
+          triggerCustomAnalysis();
+        }
+      } else if (e.key === "Escape") {
+        box.classList.remove("open");
+      }
     }
 
-    function closeScorecard() { document.getElementById("scorecardModal").classList.remove("open"); }
+    function highlightSuggestion() {
+      const nodes = document.querySelectorAll("#autocompleteList .autocomplete-item[data-idx]");
+      nodes.forEach((el, i) => el.classList.toggle("active", i === activeSuggestionIdx));
+    }
 
-    loadData();
-  </script>
-</body>
-</html>
+    document.addEventListener("click", (e) => {
+      const wrap = document.getElementById("autocompleteWrap");
+      if (wrap && !wrap.contains(e.target)) {
+        document.getElementById("
