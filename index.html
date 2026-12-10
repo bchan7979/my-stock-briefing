@@ -14,6 +14,7 @@
       --text: #f1f5f9;
       --muted: #94a3b8;
       --accent: #3b82f6;
+      --tenbagger: #a855f7;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -21,9 +22,9 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.5;
-      padding-bottom: 64px;
+      padding-bottom: 72px;
     }
-    .container { max-width: 1180px; margin: 0 auto; padding: 20px 16px; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 20px 16px; }
     header {
       background: linear-gradient(135deg, #13223b 0%, #0f172a 100%);
       border: 1px solid var(--border);
@@ -43,6 +44,16 @@
       border-radius: 999px;
       font-size: 0.8rem;
       font-weight: 600;
+    }
+    .badge.ok {
+      background: rgba(16, 185, 129, 0.14);
+      color: #6ee7b7;
+      border-color: rgba(16, 185, 129, 0.35);
+    }
+    .badge.off {
+      background: rgba(148, 163, 184, 0.12);
+      color: #cbd5e1;
+      border-color: rgba(148, 163, 184, 0.25);
     }
     .action-bar {
       display: flex;
@@ -79,6 +90,7 @@
     }
     .btn-mini.danger { background: rgba(239, 68, 68, 0.16); color: #fca5a5; border-color: rgba(239, 68, 68, 0.35); }
     .card-actions { display: inline-flex; gap: 6px; align-items: center; }
+
     .tool-panel {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -96,7 +108,9 @@
       font-size: 0.86rem;
       min-width: 210px;
     }
-    .autocomplete-wrap { position: relative; flex: 1 1 280px; max-width: 440px; }
+    .token-input { min-width: 280px; flex: 1 1 280px; max-width: 460px; font-family: monospace; }
+
+    .autocomplete-wrap { position: relative; flex: 1 1 280px; max-width: 460px; }
     .autocomplete-wrap .input-box { width: 100%; }
     .autocomplete-list {
       display: none;
@@ -128,6 +142,33 @@
     .ac-name { font-weight: 700; color: #f8fafc; }
     .ac-meta { font-size: 0.76rem; color: #93c5fd; white-space: nowrap; }
     .status-note { font-size: 0.82rem; color: #93c5fd; margin-top: 8px; }
+
+    .issue-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .issue-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+    }
+    .issue-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .tag-us { background: rgba(59, 130, 246, 0.16); color: #93c5fd; border: 1px solid rgba(59, 130, 246, 0.35); }
+    .tag-kr { background: rgba(16, 185, 129, 0.16); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.35); }
+    .issue-title { font-size: 1rem; font-weight: 800; margin-bottom: 8px; }
+    .issue-list { padding-left: 16px; font-size: 0.85rem; color: #cbd5e1; display: flex; flex-direction: column; gap: 5px; }
+    .issue-focus { margin-top: 10px; padding-top: 8px; border-top: 1px solid rgba(148, 163, 184, 0.14); font-size: 0.8rem; color: #93c5fd; }
+
     .regime-box {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -141,6 +182,7 @@
     .regime-label { font-size: 0.78rem; color: var(--muted); margin-bottom: 4px; }
     .regime-value { font-size: 1.05rem; font-weight: 700; }
     .regime-sub { font-size: 0.84rem; color: #cbd5e1; margin-top: 4px; }
+
     .controls { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; }
     .filter-group { display: flex; flex-wrap: wrap; gap: 8px; }
     .filter-btn {
@@ -154,6 +196,7 @@
       cursor: pointer;
     }
     .filter-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
     .track-section { margin-bottom: 26px; }
     .track-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 12px; }
     .track-header h2 { font-size: 1.15rem; font-weight: 800; }
@@ -167,6 +210,7 @@
       cursor: pointer;
     }
     .stock-card:hover { border-color: #475569; background: var(--card-hover); }
+    .stock-card.tenbagger { border-color: rgba(168, 85, 247, 0.45); }
     .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 8px; }
     .stock-name { font-size: 1.08rem; font-weight: 800; }
     .stock-code { font-size: 0.78rem; color: var(--muted); }
@@ -177,6 +221,11 @@
       border-radius: 999px;
       font-size: 0.78rem;
       font-weight: 700;
+      white-space: nowrap;
+    }
+    .score-pill.purple {
+      background: rgba(168, 85, 247, 0.2);
+      color: #d8b4fe;
     }
     .price-row { display: flex; align-items: baseline; gap: 10px; margin: 8px 0 10px; }
     .price-now { font-size: 1.25rem; font-weight: 800; }
@@ -196,6 +245,7 @@
     .levels div strong { font-size: 0.88rem; }
     .card-footer { margin-top: 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.78rem; color: var(--muted); }
     .empty-msg { background: var(--surface); border: 1px dashed var(--border); border-radius: 12px; padding: 20px; text-align: center; color: var(--muted); font-size: 0.9rem; }
+
     .watch-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
     .watch-item {
       display: flex;
@@ -224,7 +274,7 @@
       border: 1px solid var(--border);
       border-radius: 16px;
       width: 100%;
-      max-width: 840px;
+      max-width: 860px;
       padding: 22px;
       margin: 24px auto;
     }
@@ -237,6 +287,7 @@
     .score-box strong { font-size: 1.15rem; color: #93c5fd; }
     .reason-list { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 12px; font-size: 0.83rem; }
     .reason-list div strong { color: #93c5fd; }
+    .fund-box { margin-bottom: 14px; background: rgba(15, 23, 42, 0.7); border: 1px solid var(--border); border-radius: 10px; padding: 12px; font-size: 0.83rem; }
     table { width: 100%; border-collapse: collapse; font-size: 0.82rem; margin-top: 10px; }
     th, td { padding: 8px 6px; border-bottom: 1px solid var(--border); text-align: right; }
     th:first-child, td:first-child { text-align: left; }
@@ -253,6 +304,8 @@
           <p>워렌 버핏 · 피터 린치 · 벤저민 그레이엄 · 앙드레 코스톨라니 · 제시 리버모어</p>
         </div>
         <div class="meta-badges">
+          <span class="badge off" id="tokenStatusBadge">토큰 미연결</span>
+          <span class="badge" id="catalogStatusBadge">종목DB 확인 중...</span>
           <span class="badge" id="updatedAt">업데이트 확인 중...</span>
           <button class="btn btn-scorecard" onclick="openScorecard()">📊 예상 vs 실제 비교 성적표</button>
         </div>
@@ -268,12 +321,14 @@
     </header>
 
     <section class="tool-panel" id="toolPanel">
-      <div id="tokenBox" style="display:none; margin-bottom:12px; padding-bottom:12px; border-bottom:1px solid var(--border);">
+      <div id="tokenBox" style="display:none; margin-bottom:14px; padding-bottom:14px; border-bottom:1px solid var(--border);">
         <strong style="font-size:0.9rem;">GitHub Personal Access Token (내 브라우저에만 저장)</strong>
         <div class="tool-row">
-          <input type="password" id="ghTokenInput" class="input-box" placeholder="github_pat_..." />
-          <button class="btn btn-primary" onclick="saveToken()">토큰 저장</button>
-          <button class="btn btn-secondary" onclick="clearToken()">삭제</button>
+          <input type="password" id="ghTokenInput" class="input-box token-input" placeholder="github_pat_..." />
+          <button class="btn btn-secondary" type="button" onclick="toggleTokenVisibility()">👁️ 보기/숨기기</button>
+          <button class="btn btn-secondary" type="button" onclick="copyTokenValue()">📋 복사</button>
+          <button class="btn btn-primary" type="button" onclick="saveToken()">토큰 저장</button>
+          <button class="btn btn-secondary" type="button" onclick="clearToken()">삭제</button>
         </div>
       </div>
 
@@ -296,6 +351,30 @@
         <button class="btn btn-secondary" onclick="loadData()">결과 새로고침</button>
       </div>
       <div class="status-note" id="toolStatus">종목명을 입력해 자동완성 목록에서 정확히 선택한 뒤 [분석 실행]을 누르세요.</div>
+    </section>
+
+    <section class="issue-grid">
+      <div class="issue-card">
+        <span class="issue-tag tag-us">🌅 장전 미국시장 이슈</span>
+        <div class="issue-title" id="usIssueTitle">미국 증시 마감 · 글로벌 매크로/AI 수급 점검</div>
+        <ul class="issue-list" id="usIssueList">
+          <li>미 연준 금리 경로 및 국채금리 변동이 성장주·밸류에이션 멀티플에 미치는 영향 점검</li>
+          <li>반도체·AI 인프라·전력/냉각 등 미국 주도 섹터의 시간외 및 간밤 주가 흐름 확인</li>
+          <li>달러 인덱스·원자재(유가/금) 움직임을 통한 국내 개장 초반 외국인 수급 방향 가늠</li>
+        </ul>
+        <div class="issue-focus" id="usIssueFocus">관점 포인트: 리버모어(주도주 추세) + 코스톨라니(유동성·심리)</div>
+      </div>
+
+      <div class="issue-card">
+        <span class="issue-tag tag-kr">🌇 장후 국내시장 이슈</span>
+        <div class="issue-title" id="krIssueTitle">국내 증시 마감 · 수급/섹터 주도주 복기</div>
+        <ul class="issue-list" id="krIssueList">
+          <li>KOSPI·KOSDAQ 지수 마감 흐름과 외국인·기관 순매수/순매도 상위 업종 점검</li>
+          <li>당일 거래량 동반 돌파 종목(트랙 A)과 20일선 지지 눌림목 종목(트랙 B) 선별</li>
+          <li>실적 성장성(ROE·영업이익 추이)과 밸류에이션이 동반되는 장기 후보(트랙 C) 점검</li>
+        </ul>
+        <div class="issue-focus" id="krIssueFocus">관점 포인트: 버핏(해자·ROE) + 린치(성장성) + 그레이엄(안전마진)</div>
+      </div>
     </section>
 
     <section class="track-section" id="customSection" style="display:none;">
@@ -332,7 +411,7 @@
     <section class="track-section">
       <div class="track-header">
         <h2>트랙 A · 단기스윙 모멘텀 · 거래량 돌파 TOP 3</h2>
-        <span>손절 -6.5% / 목표 +14.0% · 보유 12거래일 이내</span>
+        <span>손절 -6.5% / 목표 +14.0% · 리버모어·코스톨라니 비중 강화</span>
       </div>
       <div class="grid" id="trackAGrid"></div>
     </section>
@@ -340,9 +419,17 @@
     <section class="track-section">
       <div class="track-header">
         <h2>트랙 B · 중기눌림 우량 추세 · 20일선 지지 TOP 3</h2>
-        <span>손절 -7.5% / 목표 +16.0% · 보유 30거래일 이내</span>
+        <span>손절 -7.5% / 목표 +16.0% · 버핏·린치·그레이엄 밸류/추세 균형</span>
       </div>
       <div class="grid" id="trackBGrid"></div>
+    </section>
+
+    <section class="track-section">
+      <div class="track-header">
+        <h2>트랙 C · 텐버거 · 고성장 후보 (린치 · 버핏 · 리버모어 관점)</h2>
+        <span>이익 성장률·수익성·상승 추세 결합 · 장기 복리/성장 관점 점검</span>
+      </div>
+      <div class="grid" id="trackCGrid"></div>
     </section>
 
     <section class="tool-panel">
@@ -372,6 +459,7 @@
       </div>
       <div class="scores-grid" id="modalScores"></div>
       <div class="reason-list" id="modalReasons"></div>
+      <div class="fund-box" id="modalFundamentals" style="display:none;"></div>
       <div id="modalStrategy" style="margin-bottom:12px; font-size:0.9rem;"></div>
       <div id="modalMeta" style="margin-bottom:14px; font-size:0.84rem; color:var(--muted);"></div>
       <h4 style="font-size:0.95rem; margin-bottom:6px;">최근 20거래일 일자별 시세</h4>
@@ -458,6 +546,7 @@
     ];
 
     let STOCK_CATALOG = [...SEED_STOCKS];
+    let catalogLoadedCount = 0;
     let selectedStockQuery = "";
     let activeSuggestionIdx = -1;
     let currentSuggestions = [];
@@ -470,6 +559,40 @@
     let watchlistSha = null;
     let selectedMarket = "ALL";
 
+    function updateTokenBadge() {
+      const badge = document.getElementById("tokenStatusBadge");
+      const hasToken = Boolean(getToken());
+      badge.textContent = hasToken ? "토큰 연결됨" : "토큰 미연결";
+      badge.className = `badge ${hasToken ? "ok" : "off"}`;
+    }
+
+    function updateCatalogBadge() {
+      const badge = document.getElementById("catalogStatusBadge");
+      badge.textContent = catalogLoadedCount > 0
+        ? `카탈로그 ${STOCK_CATALOG.length.toLocaleString()}종목`
+        : `기본 ${STOCK_CATALOG.length}종목`;
+    }
+
+    function toggleTokenVisibility() {
+      const input = document.getElementById("ghTokenInput");
+      input.type = input.type === "password" ? "text" : "password";
+    }
+
+    async function copyTokenValue() {
+      const input = document.getElementById("ghTokenInput");
+      const val = (input.value || getToken() || "").trim();
+      if (!val) return alert("복사할 토큰이 없습니다. 먼저 입력하거나 저장해 주세요.");
+      try {
+        await navigator.clipboard.writeText(val);
+        setStatus("토큰이 클립보드에 복사되었습니다. 폰에 붙여넣어 저장하세요.");
+      } catch (e) {
+        input.type = "text";
+        input.select();
+        document.execCommand("copy");
+        setStatus("토큰을 평문으로 표시하고 복사했습니다.");
+      }
+    }
+
     function registerStockCandidates(items) {
       const map = new Map();
       STOCK_CATALOG.forEach(s => map.set(`${s.market}:${s.code}`, s));
@@ -480,18 +603,24 @@
         map.set(`${mkt}:${code}`, { code, name: String(s.name), market: mkt });
       });
       STOCK_CATALOG = Array.from(map.values());
+      updateCatalogBadge();
     }
 
     function getMatchingStocks(query) {
       const q = (query || "").trim().toLowerCase();
-      if (!q) return STOCK_CATALOG.slice(0, 10);
-      return STOCK_CATALOG
-        .filter(s =>
-          s.name.toLowerCase().includes(q) ||
-          s.code.toLowerCase().includes(q) ||
-          s.market.toLowerCase().includes(q)
-        )
-        .slice(0, 10);
+      if (!q) return STOCK_CATALOG.slice(0, 12);
+      const exact = [];
+      const prefix = [];
+      const partial = [];
+      for (const s of STOCK_CATALOG) {
+        const n = s.name.toLowerCase();
+        const c = s.code.toLowerCase();
+        const m = s.market.toLowerCase();
+        if (n === q || c === q) exact.push(s);
+        else if (n.startsWith(q) || c.startsWith(q)) prefix.push(s);
+        else if (n.includes(q) || c.includes(q) || m.includes(q)) partial.push(s);
+      }
+      return [...exact, ...prefix, ...partial].slice(0, 12);
     }
 
     function renderAutocomplete(list) {
@@ -574,11 +703,13 @@
       const el = document.getElementById("tokenBox");
       el.style.display = el.style.display === "none" ? "block" : "none";
       document.getElementById("ghTokenInput").value = getToken();
+      updateTokenBadge();
     }
     function saveToken() {
       const t = document.getElementById("ghTokenInput").value.trim();
       if (!t) return alert("토큰을 입력해 주세요.");
       localStorage.setItem(TOKEN_KEY, t);
+      updateTokenBadge();
       setStatus("GitHub 토큰이 브라우저에 저장되었습니다.");
       loadWatchlistFromApi();
       loadCustomFromApi();
@@ -586,6 +717,7 @@
     function clearToken() {
       localStorage.removeItem(TOKEN_KEY);
       document.getElementById("ghTokenInput").value = "";
+      updateTokenBadge();
       setStatus("저장된 토큰을 삭제했습니다.");
     }
     function setStatus(msg) { document.getElementById("toolStatus").textContent = msg; }
@@ -816,23 +948,46 @@
       }).join("");
     }
 
+    function renderMarketIssues() {
+      const briefs = (BRIEFING_DATA && BRIEFING_DATA.market_briefs) || {};
+      if (briefs.us) {
+        if (briefs.us.title) document.getElementById("usIssueTitle").textContent = briefs.us.title;
+        if (Array.isArray(briefs.us.bullets) && briefs.us.bullets.length) {
+          document.getElementById("usIssueList").innerHTML = briefs.us.bullets.map(b => `<li>${b}</li>`).join("");
+        }
+        if (briefs.us.focus) document.getElementById("usIssueFocus").textContent = briefs.us.focus;
+      }
+      if (briefs.kr) {
+        if (briefs.kr.title) document.getElementById("krIssueTitle").textContent = briefs.kr.title;
+        if (Array.isArray(briefs.kr.bullets) && briefs.kr.bullets.length) {
+          document.getElementById("krIssueList").innerHTML = briefs.kr.bullets.map(b => `<li>${b}</li>`).join("");
+        }
+        if (briefs.kr.focus) document.getElementById("krIssueFocus").textContent = briefs.kr.focus;
+      }
+    }
+
     async function loadData() {
+      updateTokenBadge();
       const bust = `?t=${Date.now()}`;
       try {
         const catRes = await fetch(`stocks_catalog.json${bust}`);
         if (catRes.ok) {
           const catJson = await catRes.json();
           const catItems = Array.isArray(catJson) ? catJson : (catJson.items || []);
+          catalogLoadedCount = catItems.length;
           registerStockCandidates(catItems);
         }
       } catch (e) {}
+      updateCatalogBadge();
+
       try {
         const res = await fetch(`data.json${bust}`);
         if (res.ok) {
           BRIEFING_DATA = await res.json();
           registerStockCandidates([
             ...(BRIEFING_DATA.swing_picks || []),
-            ...(BRIEFING_DATA.mid_picks || [])
+            ...(BRIEFING_DATA.mid_picks || []),
+            ...(BRIEFING_DATA.tenbagger_picks || [])
           ]);
         }
       } catch (e) {}
@@ -897,11 +1052,11 @@
       const chgText = `당일 등락 ${chgPct >= 0 ? "+" : ""}${chgPct.toFixed(2)}%`;
 
       return {
-        buffett: `${ret20Text}${trendPos}를 바탕으로 중장기 추세 안정성(${sc.buffett ?? "-"}점)을 평가했습니다.`,
-        lynch: `${ret20Text}${chgText} 흐름과 성장 추세 기울기를 반영해(${sc.lynch ?? "-"}점) 산출했습니다.`,
-        graham: `${trendPos} 및 단기 과열·이격 수준을 점검해 안전마진 점수(${sc.graham ?? "-"}점)를 매겼습니다.`,
-        kostolany: `${volText} 및 ${chgText} 반응으로 시장 수급·심리 점수(${sc.kostolany ?? "-"}점)를 산출했습니다.`,
-        livermore: `${track ? `[${track}] ` : ""}${trendPos} 및 ${volText} 동반 여부를 기준으로 돌파 점수(${sc.livermore ?? "-"}점)를 산출했습니다.`
+        buffett: `${ret20Text}${trendPos}를 바탕으로 장기 추세 안정성(${sc.buffett ?? "-"}점)을 평가했습니다 (재무 ROE·해자 데이터 연동 시 정밀화).`,
+        lynch: `${ret20Text}${chgText} 흐름과 성장 추세 기울기를 반영해(${sc.lynch ?? "-"}점) 산출했습니다 (EPS·매출 성장률·PEG 연동 가능).`,
+        graham: `${trendPos} 및 단기 과열·이격 수준을 점검해 안전마진 점수(${sc.graham ?? "-"}점)를 매겼습니다 (PER·PBR·부채비율 연동 가능).`,
+        kostolany: `${volText} 및 ${chgText} 반응으로 유동성·수급·심리 점수(${sc.kostolany ?? "-"}점)를 산출했습니다.`,
+        livermore: `${track ? `[${track}] ` : ""}${trendPos} 및 ${volText} 동반 여부를 기준으로 주도주 추세·돌파 점수(${sc.livermore ?? "-"}점)를 산출했습니다.`
       };
     }
 
@@ -964,9 +1119,13 @@
     }
 
     function renderAll() {
+      renderMarketIssues();
       renderCustomSection();
       if (!BRIEFING_DATA) {
         document.getElementById("updatedAt").textContent = "데이터 없음 (Actions 실행 필요)";
+        renderGrid("trackAGrid", [], "A");
+        renderGrid("trackBGrid", [], "B");
+        renderGrid("trackCGrid", [], "C");
         return;
       }
 
@@ -980,7 +1139,7 @@
         document.getElementById("regimeDetail").textContent =
           `${m.index_name || "KOSPI"} ${fmtNum(m.close)} (${sign}${m.chg_pct ?? 0}%) · 20일선 ${fmtNum(m.ma20)} / 60일선 ${fmtNum(m.ma60)}`;
       }
-      document.getElementById("allocationGuide").textContent = m.guide || "단기/중기 분할 접근";
+      document.getElementById("allocationGuide").textContent = m.guide || "단기/중기/텐버거 분할 접근";
 
       const bt = (BRIEFING_DATA.stats && BRIEFING_DATA.stats.backtest_10y) || {};
       const sw = bt.swing || {};
@@ -997,36 +1156,47 @@
         return marketOk && textOk;
       };
 
+      const tenbaggerList = Array.isArray(BRIEFING_DATA.tenbagger_picks) && BRIEFING_DATA.tenbagger_picks.length
+        ? BRIEFING_DATA.tenbagger_picks
+        : [...(BRIEFING_DATA.mid_picks || []), ...(BRIEFING_DATA.swing_picks || [])].filter(s => {
+            const avg = Number((s.scores && s.scores.avg) || 0);
+            const lynch = Number((s.scores && s.scores.lynch) || 0);
+            const livermore = Number((s.scores && s.scores.livermore) || 0);
+            return avg >= 70 || (lynch >= 72 && livermore >= 70);
+          });
+
       renderGrid("trackAGrid", (BRIEFING_DATA.swing_picks || []).filter(filterFn), "A");
       renderGrid("trackBGrid", (BRIEFING_DATA.mid_picks || []).filter(filterFn), "B");
+      renderGrid("trackCGrid", tenbaggerList.filter(filterFn), "C");
     }
 
     function renderGrid(elId, items, trackType) {
       const el = document.getElementById(elId);
       if (!items.length) {
-        el.innerHTML = `<div class="empty-msg">현재 조건에 해당하는 추천 종목이 없습니다.</div>`;
+        el.innerHTML = `<div class="empty-msg">현재 조건에 해당하는 종목이 없습니다.</div>`;
         return;
       }
 
+      const isTenbagger = trackType === "C";
       el.innerHTML = items.map((s) => {
         const cur = s.currency || ((s.market || "").startsWith("US") ? "USD" : "KRW");
         const chg = Number(s.chg_pct || 0);
         const chgClass = chg >= 0 ? "chg-pos" : "chg-neg";
         const avgScore = (s.scores && s.scores.avg) ?? "-";
-        const rr = s.rr_ratio ? `1 : ${s.rr_ratio}` : (trackType === "A" ? "1 : 2.15" : "1 : 2.13");
+        const rr = s.rr_ratio ? `1 : ${s.rr_ratio}` : (trackType === "A" ? "1 : 2.15" : (trackType === "B" ? "1 : 2.13" : "장기 추세·성장"));
         const payload = encodeURIComponent(JSON.stringify({ ...s, currency: cur, _rr: rr }));
         const addPayload = encodeURIComponent(JSON.stringify({
           code: s.code, name: s.name, currency: cur, price: s.price, target_price: s.target_price, stop_price: s.stop_price
         }));
 
         return `
-          <div class="stock-card" onclick="openDetail('${payload}')">
+          <div class="stock-card ${isTenbagger ? "tenbagger" : ""}" onclick="openDetail('${payload}')">
             <div class="card-top">
               <div>
                 <div class="stock-code">${s.market || "KOSPI"} · ${s.code || ""}</div>
                 <div class="stock-name">${s.name || ""}</div>
               </div>
-              <span class="score-pill">평균 ${avgScore}점</span>
+              <span class="score-pill ${isTenbagger ? "purple" : ""}">${isTenbagger ? "텐버거 후보 · " : ""}평균 ${avgScore}점</span>
             </div>
             <div class="price-row">
               <span class="price-now">${fmtMoney(s.price, cur)}</span>
@@ -1034,8 +1204,8 @@
             </div>
             <p class="strategy-text">${s.comment || ""}</p>
             <div class="levels">
-              <div><span>1차 목표가 (+${s.target_pct ?? ""}%)</span><strong>${fmtMoney(s.target_price, cur)}</strong></div>
-              <div><span>손절 기준가 (${s.stop_pct ?? ""}%)</span><strong>${fmtMoney(s.stop_price, cur)}</strong></div>
+              <div><span>1차 목표가 (${s.target_pct ? `+${s.target_pct}%` : "성장/추세"})</span><strong>${fmtMoney(s.target_price, cur)}</strong></div>
+              <div><span>손절 기준가 (${s.stop_pct ? `${s.stop_pct}%` : "리스크 관리"})</span><strong>${fmtMoney(s.stop_price, cur)}</strong></div>
             </div>
             <div class="card-footer">
               <span>거래량 ${s.vol_ratio ?? "-"}배 · 근거/상세 →</span>
@@ -1050,17 +1220,17 @@
       const s = JSON.parse(decodeURIComponent(encoded));
       const cur = s.currency || ((s.market || "").startsWith("US") ? "USD" : "KRW");
       document.getElementById("modalTitle").textContent = `${s.name} (${s.code}) - ${fmtMoney(s.price, cur)}`;
-      document.getElementById("modalSub").textContent = `${s.market || ""} · ${s.track || ""} · 손익비 ${s._rr || ""}`;
+      document.getElementById("modalSub").textContent = `${s.market || ""} · ${s.track || ""} · 손익비/기준 ${s._rr || ""}`;
 
       const sc = s.scores || {};
       const fallbackRs = buildFallbackReasons(s);
       const rawRs = s.master_reasons || {};
       const masters = [
-        ["버핏 (장기안정)", "buffett"],
-        ["린치 (성장탄력)", "lynch"],
+        ["버핏 (해자·ROE)", "buffett"],
+        ["린치 (성장·PEG)", "lynch"],
         ["그레이엄 (안전마진)", "graham"],
-        ["코스톨라니 (수급심리)", "kostolany"],
-        ["리버모어 (추세돌파)", "livermore"]
+        ["코스톨라니 (유동성·심리)", "kostolany"],
+        ["리버모어 (주도주·돌파)", "livermore"]
       ];
       document.getElementById("modalScores").innerHTML = masters.map(([label, key]) => `
         <div class="score-box"><small>${label}</small><strong>${sc[key] ?? "-"}점</strong></div>
@@ -1072,6 +1242,21 @@
         const text = rawRs[key] || fallbackRs[key];
         return `<div><strong>• ${label} (${sc[key] ?? "-"}점):</strong> ${text}</div>`;
       }).join("");
+
+      const fundEl = document.getElementById("modalFundamentals");
+      const f = s.fundamentals || {};
+      const fundParts = [];
+      if (f.per !== undefined) fundParts.push(`PER ${f.per}배`);
+      if (f.pbr !== undefined) fundParts.push(`PBR ${f.pbr}배`);
+      if (f.roe !== undefined) fundParts.push(`ROE ${f.roe}%`);
+      if (f.peg !== undefined) fundParts.push(`PEG ${f.peg}`);
+      if (f.growth_pct !== undefined) fundParts.push(`성장률 ${f.growth_pct}%`);
+      if (fundParts.length) {
+        fundEl.style.display = "block";
+        fundEl.innerHTML = `<strong>재무 펀더멘털 지표:</strong> ${fundParts.join(" · ")}`;
+      } else {
+        fundEl.style.display = "none";
+      }
 
       const commentText = s.comment
         || `현재가 ${fmtMoney(s.price, cur)} 기준 5대 대가 평균 ${sc.avg ?? "-"}점 · 목표 ${fmtMoney(s.target_price, cur)} / 손절 ${fmtMoney(s.stop_price, cur)} 대응.`;
