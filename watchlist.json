@@ -4,6 +4,7 @@
     "name": "제주반도체",
     "entry_price": 54700,
     "target_price": 62360,
-    "stop_price": 51140
+    "stop_price": 51140,
+    "alerted_stop": true
   }
 ]
