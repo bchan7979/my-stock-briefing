@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-16 17:28 KST",
-  "session": "장후 리뷰",
+  "updated_at": "2026-12-17 06:52 KST",
+  "session": "장전 브리핑",
   "market": {
     "index_name": "KOSPI",
     "close": 5039.69,
@@ -16,11 +16,11 @@
       "code": "038290",
       "name": "마크로젠",
       "market": "KOSDAQ",
-      "price": 13310,
-      "chg_pct": 3.34,
-      "vol_ratio": 3.27,
-      "ma20": 11835,
-      "ma60": 11656,
+      "price": 13250,
+      "chg_pct": 2.87,
+      "vol_ratio": 3.29,
+      "ma20": 11832,
+      "ma60": 11655,
       "scores": {
         "buffett": 99,
         "lynch": 99,
@@ -29,7 +29,7 @@
         "livermore": 90,
         "avg": 92.6
       },
-      "consecutive": false,
+      "consecutive": true,
       "recent_bars": [
         {
           "date": "2026-11-19",
@@ -188,8 +188,8 @@
           "open": 12860,
           "high": 15400,
           "low": 12400,
-          "close": 13310,
-          "volume": 2305211
+          "close": 13250,
+          "volume": 2332267
         }
       ],
       "track": "단기스윙",
@@ -197,20 +197,20 @@
       "stop_pct": -6.5,
       "target_pct": 14.0,
       "rr_ratio": 2.15,
-      "stop_price": 12440,
-      "target_price": 15170,
-      "rank_score": 95.86999999999999,
-      "comment": "거래량 3.27배 동반 단기 돌파 구간. 손절 12,440원 엄수 및 15,170원 분할 익절 전략."
+      "stop_price": 12390,
+      "target_price": 15100,
+      "rank_score": 100.89,
+      "comment": "거래량 3.29배 동반 단기 돌파 구간. 손절 12,390원 엄수 및 15,100원 분할 익절 전략."
     },
     {
       "code": "457190",
       "name": "이수스페셜티케미컬",
       "market": "KOSPI",
-      "price": 89900,
-      "chg_pct": 1.7,
-      "vol_ratio": 1.82,
-      "ma20": 82050,
-      "ma60": 77408,
+      "price": 90100,
+      "chg_pct": 1.92,
+      "vol_ratio": 1.84,
+      "ma20": 82060,
+      "ma60": 77411,
       "scores": {
         "buffett": 95,
         "lynch": 99,
@@ -219,7 +219,7 @@
         "livermore": 99,
         "avg": 89.0
       },
-      "consecutive": false,
+      "consecutive": true,
       "recent_bars": [
         {
           "date": "2026-11-19",
@@ -378,8 +378,8 @@
           "open": 86500,
           "high": 95100,
           "low": 85600,
-          "close": 89900,
-          "volume": 852188
+          "close": 90100,
+          "volume": 865119
         }
       ],
       "track": "단기스윙",
@@ -387,20 +387,20 @@
       "stop_pct": -6.5,
       "target_pct": 14.0,
       "rr_ratio": 2.15,
-      "stop_price": 84060,
-      "target_price": 102490,
-      "rank_score": 90.82,
-      "comment": "거래량 1.82배 동반 단기 돌파 구간. 손절 84,060원 엄수 및 102,490원 분할 익절 전략."
+      "stop_price": 84240,
+      "target_price": 102710,
+      "rank_score": 95.84,
+      "comment": "거래량 1.84배 동반 단기 돌파 구간. 손절 84,240원 엄수 및 102,710원 분할 익절 전략."
     },
     {
       "code": "100790",
       "name": "미래에셋벤처투자",
       "market": "KOSDAQ",
-      "price": 22150,
-      "chg_pct": 9.11,
-      "vol_ratio": 2.18,
-      "ma20": 18089,
-      "ma60": 15845,
+      "price": 22250,
+      "chg_pct": 9.61,
+      "vol_ratio": 2.21,
+      "ma20": 18094,
+      "ma60": 15847,
       "scores": {
         "buffett": 96,
         "lynch": 90,
@@ -409,7 +409,7 @@
         "livermore": 99,
         "avg": 88.0
       },
-      "consecutive": false,
+      "consecutive": true,
       "recent_bars": [
         {
           "date": "2026-11-19",
@@ -568,8 +568,8 @@
           "open": 19870,
           "high": 23950,
           "low": 19550,
-          "close": 22150,
-          "volume": 8520375
+          "close": 22250,
+          "volume": 8715233
         }
       ],
       "track": "단기스윙",
@@ -577,20 +577,210 @@
       "stop_pct": -6.5,
       "target_pct": 14.0,
       "rr_ratio": 2.15,
-      "stop_price": 20710,
-      "target_price": 25250,
-      "rank_score": 90.18,
-      "comment": "거래량 2.18배 동반 단기 돌파 구간. 손절 20,710원 엄수 및 25,250원 분할 익절 전략."
+      "stop_price": 20800,
+      "target_price": 25360,
+      "rank_score": 95.21,
+      "comment": "거래량 2.21배 동반 단기 돌파 구간. 손절 20,800원 엄수 및 25,360원 분할 익절 전략."
     }
   ],
   "mid_picks": [
+    {
+      "code": "068270",
+      "name": "셀트리온",
+      "market": "KOSPI",
+      "price": 212000,
+      "chg_pct": -1.17,
+      "vol_ratio": 0.72,
+      "ma20": 217150,
+      "ma60": 200531,
+      "scores": {
+        "buffett": 92,
+        "lynch": 80,
+        "graham": 99,
+        "kostolany": 73,
+        "livermore": 73,
+        "avg": 83.4
+      },
+      "consecutive": true,
+      "recent_bars": [
+        {
+          "date": "2026-11-19",
+          "open": 207500,
+          "high": 215000,
+          "low": 207000,
+          "close": 214500,
+          "volume": 503358
+        },
+        {
+          "date": "2026-11-20",
+          "open": 211000,
+          "high": 216500,
+          "low": 211000,
+          "close": 212500,
+          "volume": 588339
+        },
+        {
+          "date": "2026-11-23",
+          "open": 208500,
+          "high": 209000,
+          "low": 199000,
+          "close": 202500,
+          "volume": 451754
+        },
+        {
+          "date": "2026-11-24",
+          "open": 201500,
+          "high": 211000,
+          "low": 200000,
+          "close": 207000,
+          "volume": 389387
+        },
+        {
+          "date": "2026-11-25",
+          "open": 212000,
+          "high": 217000,
+          "low": 211000,
+          "close": 215000,
+          "volume": 663222
+        },
+        {
+          "date": "2026-11-26",
+          "open": 215500,
+          "high": 220000,
+          "low": 213000,
+          "close": 216500,
+          "volume": 360695
+        },
+        {
+          "date": "2026-11-27",
+          "open": 220000,
+          "high": 223000,
+          "low": 218000,
+          "close": 221000,
+          "volume": 644519
+        },
+        {
+          "date": "2026-11-30",
+          "open": 220500,
+          "high": 223000,
+          "low": 217000,
+          "close": 222000,
+          "volume": 695916
+        },
+        {
+          "date": "2026-12-01",
+          "open": 220000,
+          "high": 226000,
+          "low": 219000,
+          "close": 222000,
+          "volume": 542695
+        },
+        {
+          "date": "2026-12-02",
+          "open": 225000,
+          "high": 225000,
+          "low": 218500,
+          "close": 222000,
+          "volume": 554745
+        },
+        {
+          "date": "2026-12-03",
+          "open": 226500,
+          "high": 227500,
+          "low": 215500,
+          "close": 218000,
+          "volume": 588104
+        },
+        {
+          "date": "2026-12-04",
+          "open": 217000,
+          "high": 220000,
+          "low": 215500,
+          "close": 217500,
+          "volume": 628438
+        },
+        {
+          "date": "2026-12-07",
+          "open": 219000,
+          "high": 221500,
+          "low": 216000,
+          "close": 217500,
+          "volume": 274729
+        },
+        {
+          "date": "2026-12-08",
+          "open": 217500,
+          "high": 220000,
+          "low": 213000,
+          "close": 219500,
+          "volume": 355321
+        },
+        {
+          "date": "2026-12-09",
+          "open": 217000,
+          "high": 223000,
+          "low": 216000,
+          "close": 222000,
+          "volume": 326755
+        },
+        {
+          "date": "2026-12-10",
+          "open": 220000,
+          "high": 223000,
+          "low": 218500,
+          "close": 222000,
+          "volume": 525914
+        },
+        {
+          "date": "2026-12-11",
+          "open": 219000,
+          "high": 222000,
+          "low": 216500,
+          "close": 218500,
+          "volume": 408809
+        },
+        {
+          "date": "2026-12-14",
+          "open": 219000,
+          "high": 227000,
+          "low": 217000,
+          "close": 226500,
+          "volume": 571250
+        },
+        {
+          "date": "2026-12-15",
+          "open": 226000,
+          "high": 226500,
+          "low": 210500,
+          "close": 214500,
+          "volume": 740300
+        },
+        {
+          "date": "2026-12-16",
+          "open": 212000,
+          "high": 215000,
+          "low": 206000,
+          "close": 212000,
+          "volume": 379291
+        }
+      ],
+      "track": "중기눌림",
+      "hold_days": 30,
+      "stop_pct": -7.5,
+      "target_pct": 16.0,
+      "rr_ratio": 2.13,
+      "stop_price": 196100,
+      "target_price": 245920,
+      "rank_score": 88.4,
+      "comment": "60일 상승 추세 내 20일선 지지 눌림목. 손절 196,100원 기준 손익비 1:2.13 유리 구간."
+    },
     {
       "code": "003490",
       "name": "대한항공",
       "market": "KOSPI",
       "price": 30550,
       "chg_pct": -0.49,
-      "vol_ratio": 0.64,
+      "vol_ratio": 0.65,
       "ma20": 31185,
       "ma60": 30049,
       "scores": {
@@ -601,7 +791,7 @@
         "livermore": 63,
         "avg": 81.2
       },
-      "consecutive": false,
+      "consecutive": true,
       "recent_bars": [
         {
           "date": "2026-11-19",
@@ -761,7 +951,7 @@
           "high": 31250,
           "low": 30200,
           "close": 30550,
-          "volume": 2044599
+          "volume": 2112728
         }
       ],
       "track": "중기눌림",
@@ -771,205 +961,15 @@
       "rr_ratio": 2.13,
       "stop_price": 28260,
       "target_price": 35440,
-      "rank_score": 81.2,
+      "rank_score": 86.2,
       "comment": "60일 상승 추세 내 20일선 지지 눌림목. 손절 28,260원 기준 손익비 1:2.13 유리 구간."
-    },
-    {
-      "code": "068270",
-      "name": "셀트리온",
-      "market": "KOSPI",
-      "price": 212500,
-      "chg_pct": -0.93,
-      "vol_ratio": 0.72,
-      "ma20": 217175,
-      "ma60": 200540,
-      "scores": {
-        "buffett": 92,
-        "lynch": 80,
-        "graham": 85,
-        "kostolany": 73,
-        "livermore": 73,
-        "avg": 80.6
-      },
-      "consecutive": false,
-      "recent_bars": [
-        {
-          "date": "2026-11-19",
-          "open": 207500,
-          "high": 215000,
-          "low": 207000,
-          "close": 214500,
-          "volume": 503358
-        },
-        {
-          "date": "2026-11-20",
-          "open": 211000,
-          "high": 216500,
-          "low": 211000,
-          "close": 212500,
-          "volume": 588339
-        },
-        {
-          "date": "2026-11-23",
-          "open": 208500,
-          "high": 209000,
-          "low": 199000,
-          "close": 202500,
-          "volume": 451754
-        },
-        {
-          "date": "2026-11-24",
-          "open": 201500,
-          "high": 211000,
-          "low": 200000,
-          "close": 207000,
-          "volume": 389387
-        },
-        {
-          "date": "2026-11-25",
-          "open": 212000,
-          "high": 217000,
-          "low": 211000,
-          "close": 215000,
-          "volume": 663222
-        },
-        {
-          "date": "2026-11-26",
-          "open": 215500,
-          "high": 220000,
-          "low": 213000,
-          "close": 216500,
-          "volume": 360695
-        },
-        {
-          "date": "2026-11-27",
-          "open": 220000,
-          "high": 223000,
-          "low": 218000,
-          "close": 221000,
-          "volume": 644519
-        },
-        {
-          "date": "2026-11-30",
-          "open": 220500,
-          "high": 223000,
-          "low": 217000,
-          "close": 222000,
-          "volume": 695916
-        },
-        {
-          "date": "2026-12-01",
-          "open": 220000,
-          "high": 226000,
-          "low": 219000,
-          "close": 222000,
-          "volume": 542695
-        },
-        {
-          "date": "2026-12-02",
-          "open": 225000,
-          "high": 225000,
-          "low": 218500,
-          "close": 222000,
-          "volume": 554745
-        },
-        {
-          "date": "2026-12-03",
-          "open": 226500,
-          "high": 227500,
-          "low": 215500,
-          "close": 218000,
-          "volume": 588104
-        },
-        {
-          "date": "2026-12-04",
-          "open": 217000,
-          "high": 220000,
-          "low": 215500,
-          "close": 217500,
-          "volume": 628438
-        },
-        {
-          "date": "2026-12-07",
-          "open": 219000,
-          "high": 221500,
-          "low": 216000,
-          "close": 217500,
-          "volume": 274729
-        },
-        {
-          "date": "2026-12-08",
-          "open": 217500,
-          "high": 220000,
-          "low": 213000,
-          "close": 219500,
-          "volume": 355321
-        },
-        {
-          "date": "2026-12-09",
-          "open": 217000,
-          "high": 223000,
-          "low": 216000,
-          "close": 222000,
-          "volume": 326755
-        },
-        {
-          "date": "2026-12-10",
-          "open": 220000,
-          "high": 223000,
-          "low": 218500,
-          "close": 222000,
-          "volume": 525914
-        },
-        {
-          "date": "2026-12-11",
-          "open": 219000,
-          "high": 222000,
-          "low": 216500,
-          "close": 218500,
-          "volume": 408809
-        },
-        {
-          "date": "2026-12-14",
-          "open": 219000,
-          "high": 227000,
-          "low": 217000,
-          "close": 226500,
-          "volume": 571250
-        },
-        {
-          "date": "2026-12-15",
-          "open": 226000,
-          "high": 226500,
-          "low": 210500,
-          "close": 214500,
-          "volume": 740300
-        },
-        {
-          "date": "2026-12-16",
-          "open": 212000,
-          "high": 215000,
-          "low": 206000,
-          "close": 212500,
-          "volume": 376313
-        }
-      ],
-      "track": "중기눌림",
-      "hold_days": 30,
-      "stop_pct": -7.5,
-      "target_pct": 16.0,
-      "rr_ratio": 2.13,
-      "stop_price": 196560,
-      "target_price": 246500,
-      "rank_score": 80.6,
-      "comment": "60일 상승 추세 내 20일선 지지 눌림목. 손절 196,560원 기준 손익비 1:2.13 유리 구간."
     }
   ],
   "stats": {
-    "total_tracked": 61,
+    "total_tracked": 66,
     "closed_count": 26,
-    "win_rate": 21.3,
-    "avg_ret": -1.53,
+    "win_rate": 19.7,
+    "avg_ret": -1.34,
     "backtest_10y": {
       "swing": {
         "win_rate": 39.7,
