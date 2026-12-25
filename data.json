@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-25 06:50 KST",
-  "session": "장전 브리핑",
+  "updated_at": "2026-12-25 17:28 KST",
+  "session": "장후 리뷰",
   "market": {
     "index_name": "KOSPI",
     "close": 5248.66,
@@ -409,7 +409,7 @@
         "livermore": 99,
         "avg": 88.8
       },
-      "consecutive": false,
+      "consecutive": true,
       "recent_bars": [
         {
           "date": "2026-11-27",
@@ -579,7 +579,7 @@
       "rr_ratio": 2.15,
       "stop_price": 12190,
       "target_price": 14870,
-      "rank_score": 91.3,
+      "rank_score": 96.3,
       "comment": "거래량 2.5배 동반 단기 돌파 구간. 손절 12,190원 엄수 및 14,870원 분할 익절 전략."
     }
   ],
@@ -1156,10 +1156,10 @@
     }
   ],
   "stats": {
-    "total_tracked": 112,
+    "total_tracked": 118,
     "closed_count": 58,
-    "win_rate": 25.9,
-    "avg_ret": -1.72,
+    "win_rate": 24.6,
+    "avg_ret": -1.63,
     "backtest_10y": {
       "swing": {
         "win_rate": 39.7,
