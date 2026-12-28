@@ -1,385 +1,195 @@
 {
-  "updated_at": "2026-12-28 06:45 KST",
-  "session": "장전 브리핑",
+  "updated_at": "2026-12-28 17:45 KST",
+  "session": "장후 리뷰",
   "market": {
     "index_name": "KOSPI",
-    "close": 5246.43,
-    "chg_pct": 0.44,
-    "ma20": 5208.87,
-    "ma60": 5501.85,
-    "status": "중립/혼조 (선별 접근)",
-    "level": "NEUTRAL",
-    "guide": "중기눌림(트랙 B) 비중 60% 우선 · 장후·장전 연속 포착 종목 위주 분할 진입"
+    "close": 5139.09,
+    "chg_pct": -2.05,
+    "ma20": 5220.04,
+    "ma60": 5473.53,
+    "status": "하락 경계 (방어/현금 확대)",
+    "level": "BEAR",
+    "guide": "코스피 60일선 이탈 · 현금 비중 50% 이상 유지 · 신규 진입 최소화 및 손절 엄수"
   },
   "swing_picks": [
     {
-      "code": "100790",
-      "name": "미래에셋벤처투자",
+      "code": "032620",
+      "name": "GC메디아이",
       "market": "KOSDAQ",
-      "price": 23350,
-      "chg_pct": 8.1,
-      "vol_ratio": 2.86,
-      "ma20": 20248,
-      "ma60": 16288,
+      "price": 4430,
+      "chg_pct": 8.05,
+      "vol_ratio": 4.05,
+      "ma20": 3502,
+      "ma60": 3142,
       "scores": {
-        "buffett": 98,
-        "lynch": 99,
-        "graham": 70,
-        "kostolany": 90,
-        "livermore": 99,
-        "avg": 91.2
-      },
-      "consecutive": true,
-      "recent_bars": [
-        {
-          "date": "2026-11-27",
-          "open": 19420,
-          "high": 20450,
-          "low": 18820,
-          "close": 19740,
-          "volume": 6608668
-        },
-        {
-          "date": "2026-11-30",
-          "open": 19400,
-          "high": 19800,
-          "low": 18240,
-          "close": 19790,
-          "volume": 3262355
-        },
-        {
-          "date": "2026-12-01",
-          "open": 20000,
-          "high": 20500,
-          "low": 19050,
-          "close": 19560,
-          "volume": 2926456
-        },
-        {
-          "date": "2026-12-02",
-          "open": 19700,
-          "high": 21150,
-          "low": 18810,
-          "close": 18870,
-          "volume": 4378838
-        },
-        {
-          "date": "2026-12-03",
-          "open": 19290,
-          "high": 23000,
-          "low": 19050,
-          "close": 21900,
-          "volume": 6478569
-        },
-        {
-          "date": "2026-12-04",
-          "open": 21800,
-          "high": 22000,
-          "low": 19370,
-          "close": 19850,
-          "volume": 2383344
-        },
-        {
-          "date": "2026-12-07",
-          "open": 19970,
-          "high": 19970,
-          "low": 18250,
-          "close": 18290,
-          "volume": 1318882
-        },
-        {
-          "date": "2026-12-08",
-          "open": 17270,
-          "high": 18560,
-          "low": 16360,
-          "close": 18280,
-          "volume": 1653075
-        },
-        {
-          "date": "2026-12-09",
-          "open": 18280,
-          "high": 18630,
-          "low": 17300,
-          "close": 17420,
-          "volume": 886144
-        },
-        {
-          "date": "2026-12-10",
-          "open": 18060,
-          "high": 19770,
-          "low": 17430,
-          "close": 19530,
-          "volume": 3428909
-        },
-        {
-          "date": "2026-12-11",
-          "open": 18500,
-          "high": 19440,
-          "low": 18190,
-          "close": 18580,
-          "volume": 1583900
-        },
-        {
-          "date": "2026-12-14",
-          "open": 20500,
-          "high": 21800,
-          "low": 19740,
-          "close": 19950,
-          "volume": 4513869
-        },
-        {
-          "date": "2026-12-15",
-          "open": 20050,
-          "high": 20700,
-          "low": 19100,
-          "close": 20300,
-          "volume": 1453452
-        },
-        {
-          "date": "2026-12-16",
-          "open": 19870,
-          "high": 23950,
-          "low": 19550,
-          "close": 22250,
-          "volume": 8715233
-        },
-        {
-          "date": "2026-12-17",
-          "open": 21900,
-          "high": 23350,
-          "low": 21550,
-          "close": 22350,
-          "volume": 3031549
-        },
-        {
-          "date": "2026-12-18",
-          "open": 22450,
-          "high": 22450,
-          "low": 20450,
-          "close": 20850,
-          "volume": 1540544
-        },
-        {
-          "date": "2026-12-21",
-          "open": 20900,
-          "high": 21400,
-          "low": 20300,
-          "close": 20750,
-          "volume": 1093344
-        },
-        {
-          "date": "2026-12-22",
-          "open": 20850,
-          "high": 22200,
-          "low": 20350,
-          "close": 21750,
-          "volume": 2455031
-        },
-        {
-          "date": "2026-12-23",
-          "open": 21500,
-          "high": 22500,
-          "low": 20800,
-          "close": 21600,
-          "volume": 1369407
-        },
-        {
-          "date": "2026-12-24",
-          "open": 21900,
-          "high": 24800,
-          "low": 21550,
-          "close": 23350,
-          "volume": 8621143
-        }
-      ],
-      "track": "단기스윙",
-      "hold_days": 12,
-      "stop_pct": -6.5,
-      "target_pct": 14.0,
-      "rr_ratio": 2.15,
-      "stop_price": 21830,
-      "target_price": 26620,
-      "rank_score": 99.06,
-      "comment": "거래량 2.86배 동반 단기 돌파 구간. 손절 21,830원 엄수 및 26,620원 분할 익절 전략."
-    },
-    {
-      "code": "126640",
-      "name": "화신정공",
-      "market": "KOSDAQ",
-      "price": 4260,
-      "chg_pct": 10.65,
-      "vol_ratio": 2.97,
-      "ma20": 3320,
-      "ma60": 3125,
-      "scores": {
-        "buffett": 98,
+        "buffett": 99,
         "lynch": 90,
         "graham": 70,
         "kostolany": 90,
         "livermore": 99,
-        "avg": 89.4
+        "avg": 89.6
       },
-      "consecutive": true,
+      "consecutive": false,
       "recent_bars": [
         {
-          "date": "2026-11-27",
-          "open": 2365,
-          "high": 2545,
-          "low": 2360,
-          "close": 2500,
-          "volume": 825172
-        },
-        {
           "date": "2026-11-30",
-          "open": 2545,
-          "high": 2665,
-          "low": 2500,
-          "close": 2650,
-          "volume": 905558
+          "open": 2895,
+          "high": 2920,
+          "low": 2790,
+          "close": 2890,
+          "volume": 57938
         },
         {
           "date": "2026-12-01",
-          "open": 2630,
-          "high": 2635,
-          "low": 2510,
-          "close": 2575,
-          "volume": 715712
+          "open": 2885,
+          "high": 2940,
+          "low": 2870,
+          "close": 2905,
+          "volume": 32463
         },
         {
           "date": "2026-12-02",
-          "open": 2645,
-          "high": 3130,
-          "low": 2635,
-          "close": 2665,
-          "volume": 4799825
+          "open": 2910,
+          "high": 2945,
+          "low": 2890,
+          "close": 2925,
+          "volume": 27330
         },
         {
           "date": "2026-12-03",
-          "open": 2680,
-          "high": 2820,
-          "low": 2635,
-          "close": 2795,
-          "volume": 1522899
+          "open": 2920,
+          "high": 3030,
+          "low": 2900,
+          "close": 3020,
+          "volume": 64909
         },
         {
           "date": "2026-12-04",
-          "open": 2845,
-          "high": 2850,
-          "low": 2550,
-          "close": 2585,
-          "volume": 1495444
+          "open": 2975,
+          "high": 3040,
+          "low": 2900,
+          "close": 2960,
+          "volume": 52605
         },
         {
           "date": "2026-12-07",
-          "open": 2600,
-          "high": 2665,
-          "low": 2495,
-          "close": 2565,
-          "volume": 538125
+          "open": 2915,
+          "high": 3030,
+          "low": 2915,
+          "close": 3010,
+          "volume": 44013
         },
         {
           "date": "2026-12-08",
-          "open": 2535,
-          "high": 2555,
-          "low": 2420,
-          "close": 2550,
-          "volume": 946259
+          "open": 3020,
+          "high": 3055,
+          "low": 2955,
+          "close": 3020,
+          "volume": 86864
         },
         {
           "date": "2026-12-09",
-          "open": 2515,
-          "high": 2765,
-          "low": 2480,
-          "close": 2710,
-          "volume": 1403147
+          "open": 2990,
+          "high": 3120,
+          "low": 2990,
+          "close": 3120,
+          "volume": 76908
         },
         {
           "date": "2026-12-10",
-          "open": 2765,
-          "high": 3450,
-          "low": 2675,
-          "close": 3450,
-          "volume": 7602910
+          "open": 3120,
+          "high": 3150,
+          "low": 3070,
+          "close": 3120,
+          "volume": 29200
         },
         {
           "date": "2026-12-11",
-          "open": 3480,
-          "high": 3825,
-          "low": 3260,
-          "close": 3610,
-          "volume": 22851834
+          "open": 3070,
+          "high": 3090,
+          "low": 2945,
+          "close": 3035,
+          "volume": 58630
         },
         {
           "date": "2026-12-14",
-          "open": 3670,
-          "high": 4525,
-          "low": 3520,
-          "close": 4170,
-          "volume": 39619601
+          "open": 3025,
+          "high": 3095,
+          "low": 3010,
+          "close": 3085,
+          "volume": 26014
         },
         {
           "date": "2026-12-15",
-          "open": 4195,
-          "high": 4230,
-          "low": 4010,
-          "close": 4190,
-          "volume": 4378939
+          "open": 3030,
+          "high": 3225,
+          "low": 3030,
+          "close": 3200,
+          "volume": 87703
         },
         {
           "date": "2026-12-16",
-          "open": 4130,
-          "high": 4355,
-          "low": 3780,
-          "close": 3800,
-          "volume": 6115232
+          "open": 3160,
+          "high": 3800,
+          "low": 3160,
+          "close": 3630,
+          "volume": 4488857
         },
         {
           "date": "2026-12-17",
-          "open": 3820,
-          "high": 4150,
-          "low": 3730,
-          "close": 3870,
-          "volume": 7529342
+          "open": 3665,
+          "high": 4145,
+          "low": 3610,
+          "close": 4125,
+          "volume": 3636053
         },
         {
           "date": "2026-12-18",
-          "open": 3890,
-          "high": 4095,
-          "low": 3695,
-          "close": 3735,
-          "volume": 2403419
+          "open": 4105,
+          "high": 4500,
+          "low": 4055,
+          "close": 4300,
+          "volume": 3100341
         },
         {
           "date": "2026-12-21",
-          "open": 3770,
-          "high": 4085,
-          "low": 3735,
-          "close": 3885,
-          "volume": 6614053
+          "open": 4370,
+          "high": 4750,
+          "low": 4370,
+          "close": 4555,
+          "volume": 3715590
         },
         {
           "date": "2026-12-22",
-          "open": 4030,
-          "high": 4300,
-          "low": 3880,
-          "close": 3985,
-          "volume": 5622535
+          "open": 4595,
+          "high": 4595,
+          "low": 4340,
+          "close": 4340,
+          "volume": 492180
         },
         {
           "date": "2026-12-23",
-          "open": 4035,
-          "high": 4055,
-          "low": 3795,
-          "close": 3850,
-          "volume": 1949707
+          "open": 4270,
+          "high": 4275,
+          "low": 4135,
+          "close": 4275,
+          "volume": 552593
         },
         {
           "date": "2026-12-24",
-          "open": 3890,
-          "high": 4550,
-          "low": 3845,
-          "close": 4260,
-          "volume": 24243226
+          "open": 4220,
+          "high": 4310,
+          "low": 4100,
+          "close": 4100,
+          "volume": 395157
+        },
+        {
+          "date": "2026-12-28",
+          "open": 4175,
+          "high": 5000,
+          "low": 3775,
+          "close": 4430,
+          "volume": 21870171
         }
       ],
       "track": "단기스윙",
@@ -387,589 +197,398 @@
       "stop_pct": -6.5,
       "target_pct": 14.0,
       "rr_ratio": 2.15,
-      "stop_price": 3980,
-      "target_price": 4860,
-      "rank_score": 97.37,
-      "comment": "거래량 2.97배 동반 단기 돌파 구간. 손절 3,980원 엄수 및 4,860원 분할 익절 전략."
+      "stop_price": 4140,
+      "target_price": 5050,
+      "rank_score": 93.64999999999999,
+      "comment": "거래량 4.05배 동반 단기 돌파 구간. 손절 4,140원 엄수 및 5,050원 분할 익절 전략."
     },
     {
-      "code": "067920",
-      "name": "이글루",
+      "code": "158430",
+      "name": "아톤",
       "market": "KOSDAQ",
-      "price": 13040,
-      "chg_pct": 9.76,
-      "vol_ratio": 2.5,
-      "ma20": 10596,
-      "ma60": 7619,
+      "price": 8860,
+      "chg_pct": 8.58,
+      "vol_ratio": 2.17,
+      "ma20": 8094,
+      "ma60": 6046,
       "scores": {
-        "buffett": 97,
-        "lynch": 90,
-        "graham": 70,
-        "kostolany": 88,
-        "livermore": 99,
-        "avg": 88.8
-      },
-      "consecutive": true,
-      "recent_bars": [
-        {
-          "date": "2026-11-27",
-          "open": 6970,
-          "high": 7530,
-          "low": 6780,
-          "close": 7100,
-          "volume": 732688
-        },
-        {
-          "date": "2026-11-30",
-          "open": 7130,
-          "high": 7770,
-          "low": 7050,
-          "close": 7450,
-          "volume": 790360
-        },
-        {
-          "date": "2026-12-01",
-          "open": 7520,
-          "high": 7990,
-          "low": 7300,
-          "close": 7640,
-          "volume": 695028
-        },
-        {
-          "date": "2026-12-02",
-          "open": 7760,
-          "high": 7760,
-          "low": 7050,
-          "close": 7170,
-          "volume": 423995
-        },
-        {
-          "date": "2026-12-03",
-          "open": 7270,
-          "high": 7940,
-          "low": 7140,
-          "close": 7870,
-          "volume": 644006
-        },
-        {
-          "date": "2026-12-04",
-          "open": 8040,
-          "high": 8860,
-          "low": 7280,
-          "close": 7550,
-          "volume": 1100954
-        },
-        {
-          "date": "2026-12-07",
-          "open": 7750,
-          "high": 9680,
-          "low": 7580,
-          "close": 9680,
-          "volume": 3861264
-        },
-        {
-          "date": "2026-12-08",
-          "open": 9680,
-          "high": 12580,
-          "low": 9090,
-          "close": 12580,
-          "volume": 11061183
-        },
-        {
-          "date": "2026-12-09",
-          "open": 12530,
-          "high": 14430,
-          "low": 11770,
-          "close": 12590,
-          "volume": 7336721
-        },
-        {
-          "date": "2026-12-10",
-          "open": 12450,
-          "high": 13690,
-          "low": 12120,
-          "close": 13240,
-          "volume": 1146622
-        },
-        {
-          "date": "2026-12-11",
-          "open": 13000,
-          "high": 13140,
-          "low": 12500,
-          "close": 13100,
-          "volume": 299278
-        },
-        {
-          "date": "2026-12-14",
-          "open": 13390,
-          "high": 14130,
-          "low": 12700,
-          "close": 13200,
-          "volume": 972486
-        },
-        {
-          "date": "2026-12-15",
-          "open": 13450,
-          "high": 13880,
-          "low": 11010,
-          "close": 11730,
-          "volume": 885416
-        },
-        {
-          "date": "2026-12-16",
-          "open": 12000,
-          "high": 12100,
-          "low": 10750,
-          "close": 10750,
-          "volume": 455852
-        },
-        {
-          "date": "2026-12-17",
-          "open": 10900,
-          "high": 11650,
-          "low": 10570,
-          "close": 11220,
-          "volume": 562994
-        },
-        {
-          "date": "2026-12-18",
-          "open": 11100,
-          "high": 11500,
-          "low": 10000,
-          "close": 10650,
-          "volume": 912308
-        },
-        {
-          "date": "2026-12-21",
-          "open": 11200,
-          "high": 12320,
-          "low": 10740,
-          "close": 11280,
-          "volume": 1033950
-        },
-        {
-          "date": "2026-12-22",
-          "open": 11350,
-          "high": 12610,
-          "low": 10930,
-          "close": 12200,
-          "volume": 650438
-        },
-        {
-          "date": "2026-12-23",
-          "open": 12370,
-          "high": 12370,
-          "low": 10850,
-          "close": 11880,
-          "volume": 473680
-        },
-        {
-          "date": "2026-12-24",
-          "open": 11500,
-          "high": 14790,
-          "low": 11100,
-          "close": 13040,
-          "volume": 3081915
-        }
-      ],
-      "track": "단기스윙",
-      "hold_days": 12,
-      "stop_pct": -6.5,
-      "target_pct": 14.0,
-      "rr_ratio": 2.15,
-      "stop_price": 12190,
-      "target_price": 14870,
-      "rank_score": 96.3,
-      "comment": "거래량 2.5배 동반 단기 돌파 구간. 손절 12,190원 엄수 및 14,870원 분할 익절 전략."
-    }
-  ],
-  "mid_picks": [
-    {
-      "code": "068270",
-      "name": "셀트리온",
-      "market": "KOSPI",
-      "price": 212000,
-      "chg_pct": -1.4,
-      "vol_ratio": 0.59,
-      "ma20": 217375,
-      "ma60": 203821,
-      "scores": {
-        "buffett": 91,
-        "lynch": 80,
-        "graham": 99,
-        "kostolany": 72,
-        "livermore": 73,
-        "avg": 83.0
-      },
-      "consecutive": true,
-      "recent_bars": [
-        {
-          "date": "2026-11-27",
-          "open": 220000,
-          "high": 223000,
-          "low": 218000,
-          "close": 221000,
-          "volume": 644519
-        },
-        {
-          "date": "2026-11-30",
-          "open": 220500,
-          "high": 223000,
-          "low": 217000,
-          "close": 222000,
-          "volume": 695916
-        },
-        {
-          "date": "2026-12-01",
-          "open": 220000,
-          "high": 226000,
-          "low": 219000,
-          "close": 222000,
-          "volume": 542695
-        },
-        {
-          "date": "2026-12-02",
-          "open": 225000,
-          "high": 225000,
-          "low": 218500,
-          "close": 222000,
-          "volume": 554745
-        },
-        {
-          "date": "2026-12-03",
-          "open": 226500,
-          "high": 227500,
-          "low": 215500,
-          "close": 218000,
-          "volume": 588104
-        },
-        {
-          "date": "2026-12-04",
-          "open": 217000,
-          "high": 220000,
-          "low": 215500,
-          "close": 217500,
-          "volume": 628438
-        },
-        {
-          "date": "2026-12-07",
-          "open": 219000,
-          "high": 221500,
-          "low": 216000,
-          "close": 217500,
-          "volume": 274729
-        },
-        {
-          "date": "2026-12-08",
-          "open": 217500,
-          "high": 220000,
-          "low": 213000,
-          "close": 219500,
-          "volume": 355321
-        },
-        {
-          "date": "2026-12-09",
-          "open": 217000,
-          "high": 223000,
-          "low": 216000,
-          "close": 222000,
-          "volume": 326755
-        },
-        {
-          "date": "2026-12-10",
-          "open": 220000,
-          "high": 223000,
-          "low": 218500,
-          "close": 222000,
-          "volume": 525914
-        },
-        {
-          "date": "2026-12-11",
-          "open": 219000,
-          "high": 222000,
-          "low": 216500,
-          "close": 218500,
-          "volume": 408809
-        },
-        {
-          "date": "2026-12-14",
-          "open": 219000,
-          "high": 227000,
-          "low": 217000,
-          "close": 226500,
-          "volume": 571250
-        },
-        {
-          "date": "2026-12-15",
-          "open": 226000,
-          "high": 226500,
-          "low": 210500,
-          "close": 214500,
-          "volume": 740300
-        },
-        {
-          "date": "2026-12-16",
-          "open": 212000,
-          "high": 215000,
-          "low": 206000,
-          "close": 212000,
-          "volume": 379793
-        },
-        {
-          "date": "2026-12-17",
-          "open": 213000,
-          "high": 214500,
-          "low": 210500,
-          "close": 213500,
-          "volume": 275069
-        },
-        {
-          "date": "2026-12-18",
-          "open": 215500,
-          "high": 217000,
-          "low": 207500,
-          "close": 211000,
-          "volume": 714825
-        },
-        {
-          "date": "2026-12-21",
-          "open": 212000,
-          "high": 213000,
-          "low": 205000,
-          "close": 207500,
-          "volume": 472052
-        },
-        {
-          "date": "2026-12-22",
-          "open": 208500,
-          "high": 214000,
-          "low": 207000,
-          "close": 213500,
-          "volume": 431976
-        },
-        {
-          "date": "2026-12-23",
-          "open": 215500,
-          "high": 216500,
-          "low": 212000,
-          "close": 215000,
-          "volume": 356907
-        },
-        {
-          "date": "2026-12-24",
-          "open": 216000,
-          "high": 216500,
-          "low": 211500,
-          "close": 212000,
-          "volume": 265520
-        }
-      ],
-      "track": "중기눌림",
-      "hold_days": 30,
-      "stop_pct": -7.5,
-      "target_pct": 16.0,
-      "rr_ratio": 2.13,
-      "stop_price": 196100,
-      "target_price": 245920,
-      "rank_score": 88.0,
-      "comment": "60일 상승 추세 내 20일선 지지 눌림목. 손절 196,100원 기준 손익비 1:2.13 유리 구간."
-    },
-    {
-      "code": "192820",
-      "name": "코스맥스",
-      "market": "KOSPI",
-      "price": 343500,
-      "chg_pct": -1.58,
-      "vol_ratio": 1.0,
-      "ma20": 338725,
-      "ma60": 297633,
-      "scores": {
-        "buffett": 92,
+        "buffett": 96,
         "lynch": 90,
         "graham": 85,
-        "kostolany": 75,
-        "livermore": 73,
-        "avg": 83.0
+        "kostolany": 85,
+        "livermore": 99,
+        "avg": 91.0
       },
-      "consecutive": true,
+      "consecutive": false,
       "recent_bars": [
         {
-          "date": "2026-11-27",
-          "open": 335500,
-          "high": 339000,
-          "low": 311000,
-          "close": 314000,
-          "volume": 214847
-        },
-        {
           "date": "2026-11-30",
-          "open": 312000,
-          "high": 323000,
-          "low": 306000,
-          "close": 322500,
-          "volume": 160708
+          "open": 5400,
+          "high": 6720,
+          "low": 5300,
+          "close": 6630,
+          "volume": 11441840
         },
         {
           "date": "2026-12-01",
-          "open": 321000,
-          "high": 331000,
-          "low": 315500,
-          "close": 327000,
-          "volume": 113837
+          "open": 6310,
+          "high": 6530,
+          "low": 6040,
+          "close": 6380,
+          "volume": 3407785
         },
         {
           "date": "2026-12-02",
-          "open": 325500,
-          "high": 338000,
-          "low": 319500,
-          "close": 338000,
-          "volume": 104824
+          "open": 6330,
+          "high": 6640,
+          "low": 5670,
+          "close": 5700,
+          "volume": 3277303
         },
         {
           "date": "2026-12-03",
-          "open": 335000,
-          "high": 338000,
-          "low": 321000,
-          "close": 333500,
-          "volume": 82615
+          "open": 6010,
+          "high": 7440,
+          "low": 5810,
+          "close": 7400,
+          "volume": 17367067
         },
         {
           "date": "2026-12-04",
-          "open": 331000,
-          "high": 342000,
-          "low": 322500,
-          "close": 327000,
-          "volume": 107767
+          "open": 7540,
+          "high": 8300,
+          "low": 6750,
+          "close": 7140,
+          "volume": 14266888
         },
         {
           "date": "2026-12-07",
-          "open": 333500,
-          "high": 339500,
-          "low": 322500,
-          "close": 329500,
-          "volume": 54120
+          "open": 7500,
+          "high": 9170,
+          "low": 7480,
+          "close": 9170,
+          "volume": 28246632
         },
         {
           "date": "2026-12-08",
-          "open": 330500,
-          "high": 331000,
-          "low": 311000,
-          "close": 319000,
-          "volume": 108371
+          "open": 8720,
+          "high": 9590,
+          "low": 8180,
+          "close": 9190,
+          "volume": 15060845
         },
         {
           "date": "2026-12-09",
-          "open": 319000,
-          "high": 337000,
-          "low": 317500,
-          "close": 330500,
-          "volume": 64400
+          "open": 9150,
+          "high": 10850,
+          "low": 8610,
+          "close": 9020,
+          "volume": 22044287
         },
         {
           "date": "2026-12-10",
-          "open": 329500,
-          "high": 345000,
-          "low": 327500,
-          "close": 343500,
-          "volume": 89959
+          "open": 9060,
+          "high": 10920,
+          "low": 8820,
+          "close": 9710,
+          "volume": 25016439
         },
         {
           "date": "2026-12-11",
-          "open": 335500,
-          "high": 347000,
-          "low": 325500,
-          "close": 344000,
-          "volume": 65367
+          "open": 9290,
+          "high": 9670,
+          "low": 8930,
+          "close": 9010,
+          "volume": 2834020
         },
         {
           "date": "2026-12-14",
-          "open": 343500,
-          "high": 358500,
-          "low": 341500,
-          "close": 352000,
-          "volume": 72016
+          "open": 8940,
+          "high": 9670,
+          "low": 8890,
+          "close": 9030,
+          "volume": 3733937
         },
         {
           "date": "2026-12-15",
-          "open": 352000,
-          "high": 367000,
-          "low": 349500,
-          "close": 356000,
-          "volume": 92871
+          "open": 9250,
+          "high": 9450,
+          "low": 8030,
+          "close": 8340,
+          "volume": 3222696
         },
         {
           "date": "2026-12-16",
-          "open": 356500,
-          "high": 368000,
-          "low": 345500,
-          "close": 350000,
-          "volume": 75238
+          "open": 8500,
+          "high": 8650,
+          "low": 7300,
+          "close": 7380,
+          "volume": 3052788
         },
         {
           "date": "2026-12-17",
-          "open": 347000,
-          "high": 359500,
-          "low": 344000,
-          "close": 353000,
-          "volume": 57670
+          "open": 7530,
+          "high": 8020,
+          "low": 7330,
+          "close": 7730,
+          "volume": 2739404
         },
         {
           "date": "2026-12-18",
-          "open": 358000,
-          "high": 361000,
-          "low": 344000,
-          "close": 348500,
-          "volume": 57061
+          "open": 7770,
+          "high": 8140,
+          "low": 7590,
+          "close": 8020,
+          "volume": 1647431
         },
         {
           "date": "2026-12-21",
-          "open": 347000,
-          "high": 349500,
-          "low": 339000,
-          "close": 345000,
-          "volume": 85181
+          "open": 8390,
+          "high": 9350,
+          "low": 8270,
+          "close": 8720,
+          "volume": 4514106
         },
         {
           "date": "2026-12-22",
-          "open": 343000,
-          "high": 352000,
-          "low": 337000,
-          "close": 349000,
-          "volume": 59602
+          "open": 8750,
+          "high": 8800,
+          "low": 8210,
+          "close": 8320,
+          "volume": 1569151
         },
         {
           "date": "2026-12-23",
-          "open": 349000,
-          "high": 355500,
-          "low": 345000,
-          "close": 349000,
-          "volume": 47419
+          "open": 8300,
+          "high": 8320,
+          "low": 7480,
+          "close": 7970,
+          "volume": 1471775
         },
         {
           "date": "2026-12-24",
-          "open": 351000,
-          "high": 351000,
-          "low": 340000,
-          "close": 343500,
-          "volume": 62034
+          "open": 7790,
+          "high": 8340,
+          "low": 7650,
+          "close": 8160,
+          "volume": 1324346
+        },
+        {
+          "date": "2026-12-28",
+          "open": 8200,
+          "high": 9420,
+          "low": 8160,
+          "close": 8860,
+          "volume": 6791092
         }
       ],
-      "track": "중기눌림",
-      "hold_days": 30,
-      "stop_pct": -7.5,
-      "target_pct": 16.0,
-      "rr_ratio": 2.13,
-      "stop_price": 317740,
-      "target_price": 398460,
-      "rank_score": 88.0,
-      "comment": "60일 상승 추세 내 20일선 지지 눌림목. 손절 317,740원 기준 손익비 1:2.13 유리 구간."
+      "track": "단기스윙",
+      "hold_days": 12,
+      "stop_pct": -6.5,
+      "target_pct": 14.0,
+      "rr_ratio": 2.15,
+      "stop_price": 8280,
+      "target_price": 10100,
+      "rank_score": 93.17,
+      "comment": "거래량 2.17배 동반 단기 돌파 구간. 손절 8,280원 엄수 및 10,100원 분할 익절 전략."
+    },
+    {
+      "code": "0015G0",
+      "name": "그린광학",
+      "market": "KOSDAQ",
+      "price": 15230,
+      "chg_pct": 4.89,
+      "vol_ratio": 2.18,
+      "ma20": 10972,
+      "ma60": 10784,
+      "scores": {
+        "buffett": 86,
+        "lynch": 90,
+        "graham": 70,
+        "kostolany": 85,
+        "livermore": 99,
+        "avg": 86.0
+      },
+      "consecutive": false,
+      "recent_bars": [
+        {
+          "date": "2026-11-30",
+          "open": 9470,
+          "high": 9800,
+          "low": 9440,
+          "close": 9730,
+          "volume": 42025
+        },
+        {
+          "date": "2026-12-01",
+          "open": 9800,
+          "high": 10100,
+          "low": 9690,
+          "close": 9880,
+          "volume": 41084
+        },
+        {
+          "date": "2026-12-02",
+          "open": 10190,
+          "high": 10320,
+          "low": 9890,
+          "close": 9960,
+          "volume": 38948
+        },
+        {
+          "date": "2026-12-03",
+          "open": 10100,
+          "high": 10790,
+          "low": 9970,
+          "close": 10650,
+          "volume": 50905
+        },
+        {
+          "date": "2026-12-04",
+          "open": 10650,
+          "high": 11500,
+          "low": 9790,
+          "close": 9990,
+          "volume": 50437
+        },
+        {
+          "date": "2026-12-07",
+          "open": 10300,
+          "high": 10300,
+          "low": 9730,
+          "close": 10010,
+          "volume": 23264
+        },
+        {
+          "date": "2026-12-08",
+          "open": 9630,
+          "high": 10450,
+          "low": 9540,
+          "close": 10270,
+          "volume": 26789
+        },
+        {
+          "date": "2026-12-09",
+          "open": 10200,
+          "high": 10550,
+          "low": 10060,
+          "close": 10180,
+          "volume": 29866
+        },
+        {
+          "date": "2026-12-10",
+          "open": 10230,
+          "high": 10710,
+          "low": 10230,
+          "close": 10520,
+          "volume": 39117
+        },
+        {
+          "date": "2026-12-11",
+          "open": 10340,
+          "high": 10890,
+          "low": 9960,
+          "close": 10370,
+          "volume": 18187
+        },
+        {
+          "date": "2026-12-14",
+          "open": 10370,
+          "high": 11170,
+          "low": 10220,
+          "close": 10800,
+          "volume": 21924
+        },
+        {
+          "date": "2026-12-15",
+          "open": 10600,
+          "high": 10830,
+          "low": 10250,
+          "close": 10670,
+          "volume": 22778
+        },
+        {
+          "date": "2026-12-16",
+          "open": 10470,
+          "high": 10570,
+          "low": 10220,
+          "close": 10500,
+          "volume": 15457
+        },
+        {
+          "date": "2026-12-17",
+          "open": 10410,
+          "high": 10780,
+          "low": 10300,
+          "close": 10600,
+          "volume": 16318
+        },
+        {
+          "date": "2026-12-18",
+          "open": 10570,
+          "high": 10740,
+          "low": 10430,
+          "close": 10690,
+          "volume": 20743
+        },
+        {
+          "date": "2026-12-21",
+          "open": 10730,
+          "high": 11000,
+          "low": 10720,
+          "close": 10990,
+          "volume": 38549
+        },
+        {
+          "date": "2026-12-22",
+          "open": 10980,
+          "high": 11500,
+          "low": 10720,
+          "close": 11090,
+          "volume": 51495
+        },
+        {
+          "date": "2026-12-23",
+          "open": 11360,
+          "high": 14110,
+          "low": 11350,
+          "close": 12800,
+          "volume": 2269536
+        },
+        {
+          "date": "2026-12-24",
+          "open": 12320,
+          "high": 16440,
+          "low": 12230,
+          "close": 14520,
+          "volume": 3013000
+        },
+        {
+          "date": "2026-12-28",
+          "open": 14510,
+          "high": 17780,
+          "low": 13780,
+          "close": 15230,
+          "volume": 4165887
+        }
+      ],
+      "track": "단기스윙",
+      "hold_days": 12,
+      "stop_pct": -6.5,
+      "target_pct": 14.0,
+      "rr_ratio": 2.15,
+      "stop_price": 14240,
+      "target_price": 17360,
+      "rank_score": 88.18,
+      "comment": "거래량 2.18배 동반 단기 돌파 구간. 손절 14,240원 엄수 및 17,360원 분할 익절 전략."
     }
   ],
+  "mid_picks": [],
   "stats": {
-    "total_tracked": 123,
-    "closed_count": 58,
-    "win_rate": 23.6,
-    "avg_ret": -1.56,
+    "total_tracked": 126,
+    "closed_count": 67,
+    "win_rate": 30.2,
+    "avg_ret": -1.84,
     "backtest_10y": {
       "swing": {
         "win_rate": 39.7,
