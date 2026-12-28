@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-28 17:45 KST",
-  "session": "장후 리뷰",
+  "updated_at": "2026-12-29 06:52 KST",
+  "session": "장전 브리핑",
   "market": {
     "index_name": "KOSPI",
     "close": 5139.09,
@@ -16,11 +16,11 @@
       "code": "032620",
       "name": "GC메디아이",
       "market": "KOSDAQ",
-      "price": 4430,
-      "chg_pct": 8.05,
-      "vol_ratio": 4.05,
-      "ma20": 3502,
-      "ma60": 3142,
+      "price": 4475,
+      "chg_pct": 9.15,
+      "vol_ratio": 4.07,
+      "ma20": 3504,
+      "ma60": 3143,
       "scores": {
         "buffett": 99,
         "lynch": 90,
@@ -29,7 +29,7 @@
         "livermore": 99,
         "avg": 89.6
       },
-      "consecutive": false,
+      "consecutive": true,
       "recent_bars": [
         {
           "date": "2026-11-30",
@@ -188,8 +188,8 @@
           "open": 4175,
           "high": 5000,
           "low": 3775,
-          "close": 4430,
-          "volume": 21870171
+          "close": 4475,
+          "volume": 22496137
         }
       ],
       "track": "단기스윙",
@@ -197,20 +197,20 @@
       "stop_pct": -6.5,
       "target_pct": 14.0,
       "rr_ratio": 2.15,
-      "stop_price": 4140,
-      "target_price": 5050,
-      "rank_score": 93.64999999999999,
-      "comment": "거래량 4.05배 동반 단기 돌파 구간. 손절 4,140원 엄수 및 5,050원 분할 익절 전략."
+      "stop_price": 4180,
+      "target_price": 5100,
+      "rank_score": 98.66999999999999,
+      "comment": "거래량 4.07배 동반 단기 돌파 구간. 손절 4,180원 엄수 및 5,100원 분할 익절 전략."
     },
     {
       "code": "158430",
       "name": "아톤",
       "market": "KOSDAQ",
-      "price": 8860,
-      "chg_pct": 8.58,
-      "vol_ratio": 2.17,
+      "price": 8870,
+      "chg_pct": 8.7,
+      "vol_ratio": 2.23,
       "ma20": 8094,
-      "ma60": 6046,
+      "ma60": 6047,
       "scores": {
         "buffett": 96,
         "lynch": 90,
@@ -219,7 +219,7 @@
         "livermore": 99,
         "avg": 91.0
       },
-      "consecutive": false,
+      "consecutive": true,
       "recent_bars": [
         {
           "date": "2026-11-30",
@@ -378,8 +378,8 @@
           "open": 8200,
           "high": 9420,
           "low": 8160,
-          "close": 8860,
-          "volume": 6791092
+          "close": 8870,
+          "volume": 7130032
         }
       ],
       "track": "단기스윙",
@@ -387,29 +387,29 @@
       "stop_pct": -6.5,
       "target_pct": 14.0,
       "rr_ratio": 2.15,
-      "stop_price": 8280,
-      "target_price": 10100,
-      "rank_score": 93.17,
-      "comment": "거래량 2.17배 동반 단기 돌파 구간. 손절 8,280원 엄수 및 10,100원 분할 익절 전략."
+      "stop_price": 8290,
+      "target_price": 10110,
+      "rank_score": 98.23,
+      "comment": "거래량 2.23배 동반 단기 돌파 구간. 손절 8,290원 엄수 및 10,110원 분할 익절 전략."
     },
     {
       "code": "0015G0",
       "name": "그린광학",
       "market": "KOSDAQ",
-      "price": 15230,
-      "chg_pct": 4.89,
-      "vol_ratio": 2.18,
-      "ma20": 10972,
-      "ma60": 10784,
+      "price": 14960,
+      "chg_pct": 3.03,
+      "vol_ratio": 2.2,
+      "ma20": 10959,
+      "ma60": 10780,
       "scores": {
         "buffett": 86,
         "lynch": 90,
-        "graham": 70,
+        "graham": 85,
         "kostolany": 85,
         "livermore": 99,
-        "avg": 86.0
+        "avg": 89.0
       },
-      "consecutive": false,
+      "consecutive": true,
       "recent_bars": [
         {
           "date": "2026-11-30",
@@ -568,8 +568,8 @@
           "open": 14510,
           "high": 17780,
           "low": 13780,
-          "close": 15230,
-          "volume": 4165887
+          "close": 14960,
+          "volume": 4214103
         }
       ],
       "track": "단기스윙",
@@ -577,18 +577,209 @@
       "stop_pct": -6.5,
       "target_pct": 14.0,
       "rr_ratio": 2.15,
-      "stop_price": 14240,
-      "target_price": 17360,
-      "rank_score": 88.18,
-      "comment": "거래량 2.18배 동반 단기 돌파 구간. 손절 14,240원 엄수 및 17,360원 분할 익절 전략."
+      "stop_price": 13990,
+      "target_price": 17050,
+      "rank_score": 96.2,
+      "comment": "거래량 2.2배 동반 단기 돌파 구간. 손절 13,990원 엄수 및 17,050원 분할 익절 전략."
     }
   ],
-  "mid_picks": [],
+  "mid_picks": [
+    {
+      "code": "192820",
+      "name": "코스맥스",
+      "market": "KOSPI",
+      "price": 332500,
+      "chg_pct": -3.2,
+      "vol_ratio": 1.09,
+      "ma20": 339650,
+      "ma60": 298691,
+      "scores": {
+        "buffett": 93,
+        "lynch": 80,
+        "graham": 85,
+        "kostolany": 76,
+        "livermore": 73,
+        "avg": 81.4
+      },
+      "consecutive": false,
+      "recent_bars": [
+        {
+          "date": "2026-11-30",
+          "open": 312000,
+          "high": 323000,
+          "low": 306000,
+          "close": 322500,
+          "volume": 160708
+        },
+        {
+          "date": "2026-12-01",
+          "open": 321000,
+          "high": 331000,
+          "low": 315500,
+          "close": 327000,
+          "volume": 113837
+        },
+        {
+          "date": "2026-12-02",
+          "open": 325500,
+          "high": 338000,
+          "low": 319500,
+          "close": 338000,
+          "volume": 104824
+        },
+        {
+          "date": "2026-12-03",
+          "open": 335000,
+          "high": 338000,
+          "low": 321000,
+          "close": 333500,
+          "volume": 82615
+        },
+        {
+          "date": "2026-12-04",
+          "open": 331000,
+          "high": 342000,
+          "low": 322500,
+          "close": 327000,
+          "volume": 107767
+        },
+        {
+          "date": "2026-12-07",
+          "open": 333500,
+          "high": 339500,
+          "low": 322500,
+          "close": 329500,
+          "volume": 54120
+        },
+        {
+          "date": "2026-12-08",
+          "open": 330500,
+          "high": 331000,
+          "low": 311000,
+          "close": 319000,
+          "volume": 108371
+        },
+        {
+          "date": "2026-12-09",
+          "open": 319000,
+          "high": 337000,
+          "low": 317500,
+          "close": 330500,
+          "volume": 64400
+        },
+        {
+          "date": "2026-12-10",
+          "open": 329500,
+          "high": 345000,
+          "low": 327500,
+          "close": 343500,
+          "volume": 89959
+        },
+        {
+          "date": "2026-12-11",
+          "open": 335500,
+          "high": 347000,
+          "low": 325500,
+          "close": 344000,
+          "volume": 65367
+        },
+        {
+          "date": "2026-12-14",
+          "open": 343500,
+          "high": 358500,
+          "low": 341500,
+          "close": 352000,
+          "volume": 72016
+        },
+        {
+          "date": "2026-12-15",
+          "open": 352000,
+          "high": 367000,
+          "low": 349500,
+          "close": 356000,
+          "volume": 92871
+        },
+        {
+          "date": "2026-12-16",
+          "open": 356500,
+          "high": 368000,
+          "low": 345500,
+          "close": 350000,
+          "volume": 75238
+        },
+        {
+          "date": "2026-12-17",
+          "open": 347000,
+          "high": 359500,
+          "low": 344000,
+          "close": 353000,
+          "volume": 57670
+        },
+        {
+          "date": "2026-12-18",
+          "open": 358000,
+          "high": 361000,
+          "low": 344000,
+          "close": 348500,
+          "volume": 57061
+        },
+        {
+          "date": "2026-12-21",
+          "open": 347000,
+          "high": 349500,
+          "low": 339000,
+          "close": 345000,
+          "volume": 85181
+        },
+        {
+          "date": "2026-12-22",
+          "open": 343000,
+          "high": 352000,
+          "low": 337000,
+          "close": 349000,
+          "volume": 59602
+        },
+        {
+          "date": "2026-12-23",
+          "open": 349000,
+          "high": 355500,
+          "low": 345000,
+          "close": 349000,
+          "volume": 47419
+        },
+        {
+          "date": "2026-12-24",
+          "open": 351000,
+          "high": 351000,
+          "low": 340000,
+          "close": 343500,
+          "volume": 62034
+        },
+        {
+          "date": "2026-12-28",
+          "open": 343500,
+          "high": 348500,
+          "low": 329000,
+          "close": 332500,
+          "volume": 71093
+        }
+      ],
+      "track": "중기눌림",
+      "hold_days": 30,
+      "stop_pct": -7.5,
+      "target_pct": 16.0,
+      "rr_ratio": 2.13,
+      "stop_price": 307560,
+      "target_price": 385700,
+      "rank_score": 81.4,
+      "comment": "60일 상승 추세 내 20일선 지지 눌림목. 손절 307,560원 기준 손익비 1:2.13 유리 구간."
+    }
+  ],
   "stats": {
-    "total_tracked": 126,
+    "total_tracked": 130,
     "closed_count": 67,
-    "win_rate": 30.2,
-    "avg_ret": -1.84,
+    "win_rate": 30.0,
+    "avg_ret": -1.75,
     "backtest_10y": {
       "swing": {
         "win_rate": 39.7,
