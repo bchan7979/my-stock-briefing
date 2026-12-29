@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-29 17:31 KST",
-  "session": "장후 리뷰",
+  "updated_at": "2026-12-30 06:53 KST",
+  "session": "장전 브리핑",
   "market": {
     "index_name": "KOSPI",
     "close": 5238.44,
@@ -16,20 +16,20 @@
       "code": "170920",
       "name": "엘티씨",
       "market": "KOSDAQ",
-      "price": 42900,
-      "chg_pct": 10.0,
-      "vol_ratio": 2.22,
-      "ma20": 37750,
-      "ma60": 35162,
+      "price": 42800,
+      "chg_pct": 9.74,
+      "vol_ratio": 2.29,
+      "ma20": 37745,
+      "ma60": 35160,
       "scores": {
         "buffett": 96,
         "lynch": 99,
         "graham": 70,
-        "kostolany": 85,
+        "kostolany": 86,
         "livermore": 99,
-        "avg": 89.8
+        "avg": 90.0
       },
-      "consecutive": false,
+      "consecutive": true,
       "recent_bars": [
         {
           "date": "2026-12-01",
@@ -188,8 +188,8 @@
           "open": 40400,
           "high": 48000,
           "low": 40350,
-          "close": 42900,
-          "volume": 947392
+          "close": 42800,
+          "volume": 997923
         }
       ],
       "track": "단기스윙",
@@ -197,29 +197,29 @@
       "stop_pct": -6.5,
       "target_pct": 14.0,
       "rr_ratio": 2.15,
-      "stop_price": 40110,
-      "target_price": 48910,
-      "rank_score": 92.02,
-      "comment": "거래량 2.22배 동반 단기 돌파 구간. 손절 40,110원 엄수 및 48,910원 분할 익절 전략."
+      "stop_price": 40020,
+      "target_price": 48790,
+      "rank_score": 97.29,
+      "comment": "거래량 2.29배 동반 단기 돌파 구간. 손절 40,020원 엄수 및 48,790원 분할 익절 전략."
     },
     {
       "code": "002990",
       "name": "금호건설",
       "market": "KOSPI",
-      "price": 11140,
-      "chg_pct": 9.43,
-      "vol_ratio": 2.34,
-      "ma20": 10170,
+      "price": 11170,
+      "chg_pct": 9.72,
+      "vol_ratio": 2.39,
+      "ma20": 10171,
       "ma60": 9923,
       "scores": {
         "buffett": 72,
         "lynch": 99,
         "graham": 85,
-        "kostolany": 96,
+        "kostolany": 97,
         "livermore": 90,
-        "avg": 88.4
+        "avg": 88.6
       },
-      "consecutive": false,
+      "consecutive": true,
       "recent_bars": [
         {
           "date": "2026-12-01",
@@ -378,8 +378,8 @@
           "open": 10340,
           "high": 11230,
           "low": 10230,
-          "close": 11140,
-          "volume": 2044808
+          "close": 11170,
+          "volume": 2127735
         }
       ],
       "track": "단기스윙",
@@ -387,20 +387,20 @@
       "stop_pct": -6.5,
       "target_pct": 14.0,
       "rr_ratio": 2.15,
-      "stop_price": 10420,
-      "target_price": 12700,
-      "rank_score": 90.74000000000001,
-      "comment": "거래량 2.34배 동반 단기 돌파 구간. 손절 10,420원 엄수 및 12,700원 분할 익절 전략."
+      "stop_price": 10440,
+      "target_price": 12730,
+      "rank_score": 95.99,
+      "comment": "거래량 2.39배 동반 단기 돌파 구간. 손절 10,440원 엄수 및 12,730원 분할 익절 전략."
     },
     {
       "code": "272210",
       "name": "한화시스템",
       "market": "KOSPI",
-      "price": 79000,
-      "chg_pct": 10.18,
-      "vol_ratio": 2.23,
-      "ma20": 68030,
-      "ma60": 64315,
+      "price": 79100,
+      "chg_pct": 10.32,
+      "vol_ratio": 2.25,
+      "ma20": 68035,
+      "ma60": 64317,
       "scores": {
         "buffett": 86,
         "lynch": 99,
@@ -409,7 +409,7 @@
         "livermore": 99,
         "avg": 87.8
       },
-      "consecutive": false,
+      "consecutive": true,
       "recent_bars": [
         {
           "date": "2026-12-01",
@@ -568,8 +568,8 @@
           "open": 70300,
           "high": 81000,
           "low": 70200,
-          "close": 79000,
-          "volume": 1400890
+          "close": 79100,
+          "volume": 1416060
         }
       ],
       "track": "단기스윙",
@@ -577,10 +577,10 @@
       "stop_pct": -6.5,
       "target_pct": 14.0,
       "rr_ratio": 2.15,
-      "stop_price": 73860,
-      "target_price": 90060,
-      "rank_score": 90.03,
-      "comment": "거래량 2.23배 동반 단기 돌파 구간. 손절 73,860원 엄수 및 90,060원 분할 익절 전략."
+      "stop_price": 73960,
+      "target_price": 90170,
+      "rank_score": 95.05,
+      "comment": "거래량 2.25배 동반 단기 돌파 구간. 손절 73,960원 엄수 및 90,170원 분할 익절 전략."
     }
   ],
   "mid_picks": [
@@ -588,11 +588,11 @@
       "code": "277810",
       "name": "레인보우로보틱스",
       "market": "KOSDAQ",
-      "price": 539000,
-      "chg_pct": 0.56,
-      "vol_ratio": 0.89,
-      "ma20": 548350,
-      "ma60": 442383,
+      "price": 542000,
+      "chg_pct": 1.12,
+      "vol_ratio": 0.93,
+      "ma20": 548500,
+      "ma60": 442433,
       "scores": {
         "buffett": 92,
         "lynch": 80,
@@ -601,7 +601,7 @@
         "livermore": 73,
         "avg": 81.0
       },
-      "consecutive": false,
+      "consecutive": true,
       "recent_bars": [
         {
           "date": "2026-12-01",
@@ -760,8 +760,8 @@
           "open": 539000,
           "high": 550000,
           "low": 533000,
-          "close": 539000,
-          "volume": 97086
+          "close": 542000,
+          "volume": 101918
         }
       ],
       "track": "중기눌림",
@@ -769,17 +769,17 @@
       "stop_pct": -7.5,
       "target_pct": 16.0,
       "rr_ratio": 2.13,
-      "stop_price": 498580,
-      "target_price": 625240,
-      "rank_score": 81.0,
-      "comment": "60일 상승 추세 내 20일선 지지 눌림목. 손절 498,580원 기준 손익비 1:2.13 유리 구간."
+      "stop_price": 501350,
+      "target_price": 628720,
+      "rank_score": 86.0,
+      "comment": "60일 상승 추세 내 20일선 지지 눌림목. 손절 501,350원 기준 손익비 1:2.13 유리 구간."
     }
   ],
   "stats": {
-    "total_tracked": 134,
+    "total_tracked": 138,
     "closed_count": 73,
-    "win_rate": 35.1,
-    "avg_ret": -1.39,
+    "win_rate": 34.8,
+    "avg_ret": -1.32,
     "backtest_10y": {
       "swing": {
         "win_rate": 39.7,
