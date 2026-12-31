@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-31 06:53 KST",
-  "session": "장전 브리핑",
+  "updated_at": "2026-12-31 17:28 KST",
+  "session": "장후 리뷰",
   "market": {
     "index_name": "KOSPI",
     "close": 5177.8,
@@ -776,10 +776,10 @@
     }
   ],
   "stats": {
-    "total_tracked": 146,
+    "total_tracked": 150,
     "closed_count": 86,
-    "win_rate": 38.4,
-    "avg_ret": -0.32,
+    "win_rate": 37.3,
+    "avg_ret": -0.31,
     "backtest_10y": {
       "swing": {
         "win_rate": 39.7,
